@@ -11,7 +11,7 @@ list-systems:
 # List all secret files
 # Usage: $ just list-secrets
 list-secrets:
-  ls secrets | sed 's/.yaml//g'
+  ls secrets | sed 's/\.yaml$//'
 
 # Run flake checks
 # Usage: $ just check
@@ -29,7 +29,7 @@ format:
   nix fmt
 
 # Switch to a new configuration without adding boot menu entry
-# Usage: $ sudo just test
+# Usage: $ sudo just test <system>
 test system:
   nixos-rebuild test --flake .#{{system}} --show-trace --verbose
 
@@ -85,7 +85,7 @@ history:
 # Remove all generations older than 7 days
 # Usage: $ sudo just clean
 clean:
-  nix profile wipe-history --profile /nix/var/nix/profiles/system  --older-than 7d
+  nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 7d
 
 # Garbage collect all unused nix store entries
 # Usage: $ sudo just gc
