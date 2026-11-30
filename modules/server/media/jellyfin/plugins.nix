@@ -1,13 +1,6 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.jellyfin-plugins =
     {
-      config,
-      lib,
       pkgs,
       ...
     }:

@@ -1,22 +1,19 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.shelfmark =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.shelfmark-images
-        inputs.self.modules.nixos.shelfmark-persistence
-        inputs.self.modules.nixos.shelfmark-deployment
-        inputs.self.modules.nixos.shelfmark-services
+        self.modules.nixos.shelfmark-images
+        self.modules.nixos.shelfmark-persistence
+        self.modules.nixos.shelfmark-deployment
+        self.modules.nixos.shelfmark-services
       ];
 
       options.media-server.shelfmark = {

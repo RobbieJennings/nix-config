@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.media-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

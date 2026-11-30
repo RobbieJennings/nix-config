@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.kdenlive =
     {
-      pkgs,
       lib,
       config,
       ...

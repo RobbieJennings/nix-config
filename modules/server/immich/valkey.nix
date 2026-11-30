@@ -1,7 +1,5 @@
 {
   self,
-  inputs,
-  lib,
   ...
 }:
 {
@@ -9,13 +7,12 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.immich = {
         valkeyResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.cache;
           description = "Resource profile for Immich's cache";
         };

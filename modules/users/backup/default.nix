@@ -1,18 +1,16 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.homeManager.backup =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.homeManager.restic
+        self.modules.homeManager.restic
       ];
 
       config = {

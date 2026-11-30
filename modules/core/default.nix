@@ -1,31 +1,30 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.nixos.core =
     {
-      config,
       lib,
       pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.settings
-        inputs.self.modules.nixos.auto-upgrade
-        inputs.self.modules.nixos.garbage-collection
-        inputs.self.modules.nixos.fwupd
-        inputs.self.modules.nixos.bootloader
-        inputs.self.modules.nixos.networking
-        inputs.self.modules.nixos.ssh
-        inputs.self.modules.nixos.netbird
-        inputs.self.modules.nixos.docker
-        inputs.self.modules.nixos.localisation
-        inputs.self.modules.nixos.zsh
-        inputs.self.modules.nixos.theme
-        inputs.self.modules.nixos.impermanence
-        inputs.self.modules.nixos.secrets
+        self.modules.nixos.settings
+        self.modules.nixos.auto-upgrade
+        self.modules.nixos.garbage-collection
+        self.modules.nixos.fwupd
+        self.modules.nixos.bootloader
+        self.modules.nixos.networking
+        self.modules.nixos.ssh
+        self.modules.nixos.netbird
+        self.modules.nixos.docker
+        self.modules.nixos.localisation
+        self.modules.nixos.zsh
+        self.modules.nixos.theme
+        self.modules.nixos.impermanence
+        self.modules.nixos.secrets
       ];
 
       config = {
@@ -51,8 +50,8 @@
         home-manager.sharedModules = [
           {
             imports = [
-              inputs.self.modules.homeManager.theme
-              inputs.self.modules.homeManager.secrets
+              self.modules.homeManager.theme
+              self.modules.homeManager.secrets
             ];
 
             theme.enable = lib.mkDefault true;

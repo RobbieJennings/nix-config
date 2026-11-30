@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.obsidian =
     {
-      pkgs,
       lib,
       config,
       ...

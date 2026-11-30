@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.longhorn-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

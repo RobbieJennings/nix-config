@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -12,7 +11,6 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
@@ -34,7 +32,7 @@
 
           home-manager.users."${username}" = {
             imports = [
-              inputs.self.modules.homeManager.oh-my-posh
+              self.modules.homeManager.oh-my-posh
             ];
             oh-my-posh.enable = true;
           };

@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,13 +7,12 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.freshrss = {
         resources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appSmall;
           description = "Resource profile for FreshRSS";
         };

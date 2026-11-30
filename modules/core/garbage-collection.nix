@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.garbage-collection =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

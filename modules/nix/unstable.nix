@@ -1,10 +1,9 @@
 {
   inputs,
-  self,
   ...
 }:
 {
-  flake.overlays.unstable-packages = final: prev: {
+  flake.overlays.unstable-packages = final: _prev: {
     unstable = import inputs.nixpkgs-unstable {
       system = final.stdenv.hostPlatform.system;
       config.allowUnfree = final.config.allowUnfree;

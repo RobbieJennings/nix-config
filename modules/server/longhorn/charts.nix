@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.longhorn-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.forgejo-secrets =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

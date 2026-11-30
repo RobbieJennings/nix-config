@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.immich-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

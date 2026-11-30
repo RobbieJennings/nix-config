@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.kolourpaint =
     {
-      pkgs,
       lib,
       config,
       ...

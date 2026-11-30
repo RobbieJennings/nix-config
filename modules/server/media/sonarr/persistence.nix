@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.sonarr-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

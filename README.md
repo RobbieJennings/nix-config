@@ -77,7 +77,7 @@ These secrets can then be edited by generating age keys using `sudo just generat
 With SSH keys and secrets in place, setting `secrets.enable=true` in a configuration will load decrypted secrets on installation whose filepaths are then consumed by various modules in this project.
 
 ### Enabling Impermanence
-Setting `ìmpermenance.enable = true` in a system configuration will cause the deletion of all files outside the nix store at boot time to ensure a clean environment on every startup. To persist files between boots add their paths to the persistence config option.
+Setting `impermanence.enable = true` in a system configuration will cause the deletion of all files outside the nix store at boot time to ensure a clean environment on every startup. To persist files between boots add their paths to the persistence config option.
 
 ### Adding Git Hooks
 To add git hooks to your development environment run `just hooks` to enter the default development shell for this project which will automatically add formatting and static code analysis checks. Once hooks are installed, the nix shell will be closed automatically.

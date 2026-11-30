@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.shelfmark-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

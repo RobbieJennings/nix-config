@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.networking =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

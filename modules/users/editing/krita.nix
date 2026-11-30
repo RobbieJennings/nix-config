@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.krita =
     {
-      pkgs,
       lib,
       config,
       ...

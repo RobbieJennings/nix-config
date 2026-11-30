@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.lidarr-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

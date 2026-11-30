@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -31,7 +31,7 @@
       options.intel-device-plugins = {
         operator.enable = lib.mkEnableOption "Intel Device Plugins Operator";
         operatorResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraSmall;
           description = "Resource profile for Intel device plugin operator";
         };

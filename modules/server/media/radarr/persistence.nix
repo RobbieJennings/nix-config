@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.radarr-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

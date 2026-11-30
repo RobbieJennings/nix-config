@@ -1,23 +1,21 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.homeManager.editing =
     {
-      pkgs,
       lib,
-      config,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.homeManager.vuescan
-        inputs.self.modules.homeManager.darktable
-        inputs.self.modules.homeManager.krita
-        inputs.self.modules.homeManager.gimp
-        inputs.self.modules.homeManager.kdenlive
-        inputs.self.modules.homeManager.audacity
+        self.modules.homeManager.vuescan
+        self.modules.homeManager.darktable
+        self.modules.homeManager.krita
+        self.modules.homeManager.gimp
+        self.modules.homeManager.kdenlive
+        self.modules.homeManager.audacity
       ];
 
       config = {

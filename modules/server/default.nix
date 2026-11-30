@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -7,30 +7,29 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.k3s
-        inputs.self.modules.nixos.resource-profiles
-        inputs.self.modules.nixos.metallb
-        inputs.self.modules.nixos.longhorn
-        inputs.self.modules.nixos.garage
-        inputs.self.modules.nixos.postgres
-        inputs.self.modules.nixos.valkey-operator
-        inputs.self.modules.nixos.node-feature-discovery
-        inputs.self.modules.nixos.cert-manager
-        inputs.self.modules.nixos.intel-device-plugins
-        inputs.self.modules.nixos.monitoring
-        inputs.self.modules.nixos.nextcloud
-        inputs.self.modules.nixos.forgejo
-        inputs.self.modules.nixos.immich
-        inputs.self.modules.nixos.freshrss
-        inputs.self.modules.nixos.homepage
-        inputs.self.modules.nixos.blog
-        inputs.self.modules.nixos.media-server
-        inputs.self.modules.nixos.netbird-operator
+        self.modules.nixos.k3s
+        self.modules.nixos.resource-profiles
+        self.modules.nixos.metallb
+        self.modules.nixos.longhorn
+        self.modules.nixos.garage
+        self.modules.nixos.postgres
+        self.modules.nixos.valkey-operator
+        self.modules.nixos.node-feature-discovery
+        self.modules.nixos.cert-manager
+        self.modules.nixos.intel-device-plugins
+        self.modules.nixos.monitoring
+        self.modules.nixos.nextcloud
+        self.modules.nixos.forgejo
+        self.modules.nixos.immich
+        self.modules.nixos.freshrss
+        self.modules.nixos.homepage
+        self.modules.nixos.blog
+        self.modules.nixos.media-server
+        self.modules.nixos.netbird-operator
       ];
 
       config = lib.mkMerge [

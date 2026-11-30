@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.blog-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

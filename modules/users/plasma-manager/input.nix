@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.plasma-manager-input =
     {
-      pkgs,
       lib,
       config,
       ...

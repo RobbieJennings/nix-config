@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.heroic =
     {
-      pkgs,
       lib,
       config,
       ...

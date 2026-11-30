@@ -1,24 +1,22 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.homeManager.utilities =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.homeManager.vlc
-        inputs.self.modules.homeManager.office
-        inputs.self.modules.homeManager.spotify
-        inputs.self.modules.homeManager.calibre
-        inputs.self.modules.homeManager.obsidian
-        inputs.self.modules.homeManager.obs
-        inputs.self.modules.homeManager.kolourpaint
+        self.modules.homeManager.vlc
+        self.modules.homeManager.office
+        self.modules.homeManager.spotify
+        self.modules.homeManager.calibre
+        self.modules.homeManager.obsidian
+        self.modules.homeManager.obs
+        self.modules.homeManager.kolourpaint
       ];
 
       config = {

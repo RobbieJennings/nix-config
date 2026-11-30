@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.grafana-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

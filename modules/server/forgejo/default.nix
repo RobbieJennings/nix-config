@@ -1,26 +1,23 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.forgejo =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.forgejo-charts
-        inputs.self.modules.nixos.forgejo-images
-        inputs.self.modules.nixos.forgejo-settings
-        inputs.self.modules.nixos.forgejo-postgres
-        inputs.self.modules.nixos.forgejo-valkey
-        inputs.self.modules.nixos.forgejo-services
-        inputs.self.modules.nixos.forgejo-persistence
-        inputs.self.modules.nixos.forgejo-secrets
+        self.modules.nixos.forgejo-charts
+        self.modules.nixos.forgejo-images
+        self.modules.nixos.forgejo-settings
+        self.modules.nixos.forgejo-postgres
+        self.modules.nixos.forgejo-valkey
+        self.modules.nixos.forgejo-services
+        self.modules.nixos.forgejo-persistence
+        self.modules.nixos.forgejo-secrets
       ];
 
       options.forgejo = {

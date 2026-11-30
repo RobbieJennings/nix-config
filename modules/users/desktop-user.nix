@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -12,7 +11,6 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
@@ -34,12 +32,12 @@
 
           home-manager.users."${username}" = {
             imports = [
-              inputs.self.modules.homeManager.development
-              inputs.self.modules.homeManager.utilities
-              inputs.self.modules.homeManager.web
-              inputs.self.modules.homeManager.gaming
-              inputs.self.modules.homeManager.editing
-              inputs.self.modules.homeManager.backup
+              self.modules.homeManager.development
+              self.modules.homeManager.utilities
+              self.modules.homeManager.web
+              self.modules.homeManager.gaming
+              self.modules.homeManager.editing
+              self.modules.homeManager.backup
             ];
           };
         }

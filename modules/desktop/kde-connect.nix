@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.kde-connect =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

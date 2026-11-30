@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.netbird =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

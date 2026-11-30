@@ -1,26 +1,23 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.nextcloud =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.nextcloud-charts
-        inputs.self.modules.nixos.nextcloud-images
-        inputs.self.modules.nixos.nextcloud-settings
-        inputs.self.modules.nixos.nextcloud-postgres
-        inputs.self.modules.nixos.nextcloud-valkey
-        inputs.self.modules.nixos.nextcloud-services
-        inputs.self.modules.nixos.nextcloud-persistence
-        inputs.self.modules.nixos.nextcloud-secrets
+        self.modules.nixos.nextcloud-charts
+        self.modules.nixos.nextcloud-images
+        self.modules.nixos.nextcloud-settings
+        self.modules.nixos.nextcloud-postgres
+        self.modules.nixos.nextcloud-valkey
+        self.modules.nixos.nextcloud-services
+        self.modules.nixos.nextcloud-persistence
+        self.modules.nixos.nextcloud-secrets
       ];
 
       options.nextcloud = {

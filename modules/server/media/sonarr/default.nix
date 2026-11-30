@@ -1,22 +1,19 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.sonarr =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.sonarr-images
-        inputs.self.modules.nixos.sonarr-persistence
-        inputs.self.modules.nixos.sonarr-deployment
-        inputs.self.modules.nixos.sonarr-services
+        self.modules.nixos.sonarr-images
+        self.modules.nixos.sonarr-persistence
+        self.modules.nixos.sonarr-deployment
+        self.modules.nixos.sonarr-services
       ];
 
       options.media-server.sonarr = {

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.garage-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

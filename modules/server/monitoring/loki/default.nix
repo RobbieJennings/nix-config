@@ -1,24 +1,21 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.loki =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.loki-charts
-        inputs.self.modules.nixos.loki-images
-        inputs.self.modules.nixos.loki-settings
-        inputs.self.modules.nixos.loki-services
-        inputs.self.modules.nixos.loki-persistence
-        inputs.self.modules.nixos.loki-secrets
+        self.modules.nixos.loki-charts
+        self.modules.nixos.loki-images
+        self.modules.nixos.loki-settings
+        self.modules.nixos.loki-services
+        self.modules.nixos.loki-persistence
+        self.modules.nixos.loki-secrets
       ];
 
       options.monitoring.loki = {

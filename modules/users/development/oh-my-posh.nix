@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.oh-my-posh =
     {
-      pkgs,
       lib,
       config,
       ...

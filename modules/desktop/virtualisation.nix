@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.virtualisation =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

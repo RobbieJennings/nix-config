@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.netbird-operator-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

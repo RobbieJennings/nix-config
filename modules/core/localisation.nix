@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.localisation =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

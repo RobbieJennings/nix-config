@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.jellyfin-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

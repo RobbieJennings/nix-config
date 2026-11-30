@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,23 +7,22 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.cert-manager = {
         certManagerResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraMedium;
           description = "Resource profile for cert-manager";
         };
         webhookResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraMedium;
           description = "Resource profile for cert-manager's webhook";
         };
         cainjectorResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraSmall;
           description = "Resource profile for cert-manager's ca-injector";
         };

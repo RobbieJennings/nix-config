@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.audacity =
     {
-      pkgs,
       lib,
       config,
       ...

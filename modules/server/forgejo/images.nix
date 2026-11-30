@@ -1,9 +1,4 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.forgejo-images =
     {
       config,

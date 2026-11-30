@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.prowlarr-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

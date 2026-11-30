@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.spotify =
     {
-      pkgs,
       lib,
       config,
       ...

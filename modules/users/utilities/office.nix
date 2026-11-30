@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.office =
     {
-      pkgs,
       lib,
       config,
       ...

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.loki-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

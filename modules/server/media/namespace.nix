@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.media-namespace =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

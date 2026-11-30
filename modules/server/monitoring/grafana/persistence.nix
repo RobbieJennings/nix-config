@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.grafana-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

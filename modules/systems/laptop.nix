@@ -6,9 +6,9 @@
 {
   flake.nixosConfigurations.xps15 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      inputs.self.modules.nixos.xps15
-      inputs.self.modules.nixos.core
-      inputs.self.modules.nixos.desktop
+      self.modules.nixos.xps15
+      self.modules.nixos.core
+      self.modules.nixos.desktop
       {
         desktopEnvironment = "cosmic";
         impermanence.enable = true;

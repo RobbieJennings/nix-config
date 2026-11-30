@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.cosmic-manager-compositor =
     {
-      pkgs,
       lib,
       cosmicLib,
       config,

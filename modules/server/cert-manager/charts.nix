@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.cert-manager-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.longhorn-secrets =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

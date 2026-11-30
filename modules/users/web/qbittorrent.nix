@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.qbittorrent =
     {
-      pkgs,
       lib,
       config,
       ...

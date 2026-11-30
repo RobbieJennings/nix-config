@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.darktable =
     {
-      pkgs,
       lib,
       config,
       ...

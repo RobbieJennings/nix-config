@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -45,7 +45,7 @@
       options.valkey-operator = {
         enable = lib.mkEnableOption "valkey-operator helm chart on k3s";
         operatorResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Valkey operator";
         };

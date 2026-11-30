@@ -1,11 +1,6 @@
 # Factory module for use when valkey-cluster is not supported
 # as operator cannot be used to deploy standalone valkey instances
 {
-  self,
-  inputs,
-  ...
-}:
-{
   config.flake.factory.valkey =
     {
       moduleName,
@@ -14,7 +9,6 @@
     }:
     {
       lib,
-      pkgs,
       config,
       ...
     }:

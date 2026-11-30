@@ -1,23 +1,20 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.netbird-operator =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.netbird-operator-charts
-        inputs.self.modules.nixos.netbird-operator-images
-        inputs.self.modules.nixos.netbird-operator-settings
-        inputs.self.modules.nixos.netbird-operator-secrets
-        inputs.self.modules.nixos.netbird-operator-router
+        self.modules.nixos.netbird-operator-charts
+        self.modules.nixos.netbird-operator-images
+        self.modules.nixos.netbird-operator-settings
+        self.modules.nixos.netbird-operator-secrets
+        self.modules.nixos.netbird-operator-router
       ];
 
       options.netbird-operator = {

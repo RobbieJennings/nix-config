@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.alloy-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

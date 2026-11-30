@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.xps15-hardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

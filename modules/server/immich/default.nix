@@ -1,26 +1,23 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.immich =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.immich-charts
-        inputs.self.modules.nixos.immich-images
-        inputs.self.modules.nixos.immich-settings
-        inputs.self.modules.nixos.immich-postgres
-        inputs.self.modules.nixos.immich-valkey
-        inputs.self.modules.nixos.immich-services
-        inputs.self.modules.nixos.immich-persistence
-        inputs.self.modules.nixos.immich-secrets
+        self.modules.nixos.immich-charts
+        self.modules.nixos.immich-images
+        self.modules.nixos.immich-settings
+        self.modules.nixos.immich-postgres
+        self.modules.nixos.immich-valkey
+        self.modules.nixos.immich-services
+        self.modules.nixos.immich-persistence
+        self.modules.nixos.immich-secrets
       ];
 
       options.immich = {

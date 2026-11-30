@@ -1,11 +1,11 @@
 {
+  self,
   inputs,
   ...
 }:
 {
   flake.modules.homeManager.cosmic-manager =
     {
-      pkgs,
       lib,
       config,
       ...
@@ -17,12 +17,12 @@
 
       imports = [
         inputs.cosmic-manager.homeManagerModules.cosmic-manager
-        inputs.self.modules.homeManager.cosmic-manager-appearance
-        inputs.self.modules.homeManager.cosmic-manager-applets
-        inputs.self.modules.homeManager.cosmic-manager-compositor
-        inputs.self.modules.homeManager.cosmic-manager-panels
-        inputs.self.modules.homeManager.cosmic-manager-shortcuts
-        inputs.self.modules.homeManager.cosmic-manager-wallpapers
+        self.modules.homeManager.cosmic-manager-appearance
+        self.modules.homeManager.cosmic-manager-applets
+        self.modules.homeManager.cosmic-manager-compositor
+        self.modules.homeManager.cosmic-manager-panels
+        self.modules.homeManager.cosmic-manager-shortcuts
+        self.modules.homeManager.cosmic-manager-wallpapers
       ];
 
       config = lib.mkMerge [

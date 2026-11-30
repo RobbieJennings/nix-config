@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.fwupd =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

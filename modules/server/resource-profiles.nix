@@ -1,13 +1,11 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.nixos.resource-profiles =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     let
@@ -33,7 +31,7 @@
     in
     {
       options.server.resources.profiles = lib.mkOption {
-        type = lib.types.attrsOf inputs.self.lib.types.resourceProfile;
+        type = lib.types.attrsOf self.lib.types.resourceProfile;
         default = resourceProfiles;
         description = "Kubernetes resource profiles";
       };

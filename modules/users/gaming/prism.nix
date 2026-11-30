@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.prism =
     {
-      pkgs,
       lib,
       config,
       ...

@@ -1,21 +1,18 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.metallb =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.metallb-charts
-        inputs.self.modules.nixos.metallb-images
-        inputs.self.modules.nixos.metallb-settings
+        self.modules.nixos.metallb-charts
+        self.modules.nixos.metallb-images
+        self.modules.nixos.metallb-settings
       ];
 
       options.metallb = {

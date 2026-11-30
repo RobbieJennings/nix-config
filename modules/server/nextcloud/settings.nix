@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,23 +7,22 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.nextcloud = {
         nextcloudResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appLarge;
           description = "Resource profile for Nextcloud";
         };
         collaboraResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appLarge;
           description = "Resource profile for Nextcloud's Collabora instance";
         };
         cronJobResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appMini;
           description = "Resource profile for Nextcloud's cron jobs";
         };

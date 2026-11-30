@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.homepage-secrets =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

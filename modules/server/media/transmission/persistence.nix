@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.transmission-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

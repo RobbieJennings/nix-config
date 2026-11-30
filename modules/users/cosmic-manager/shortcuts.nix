@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.cosmic-manager-shortcuts =
     {
-      pkgs,
       lib,
       cosmicLib,
       config,

@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.steam =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

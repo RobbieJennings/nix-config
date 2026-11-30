@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.prowlarr-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

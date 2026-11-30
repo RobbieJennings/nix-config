@@ -1,8 +1,4 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.cosmic-manager-wallpapers =
     {
       pkgs,

@@ -5,9 +5,6 @@
 {
   flake.modules.nixos.optiplex3070-disk =
     {
-      config,
-      lib,
-      pkgs,
       ...
     }:
     {

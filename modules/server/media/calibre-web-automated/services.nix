@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.calibre-web-automated-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

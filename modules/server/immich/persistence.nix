@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.immich-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

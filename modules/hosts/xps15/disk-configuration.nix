@@ -5,9 +5,6 @@
 {
   flake.modules.nixos.xps15-disk =
     {
-      config,
-      lib,
-      pkgs,
       ...
     }:
     {

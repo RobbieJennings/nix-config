@@ -1,15 +1,14 @@
 {
   self,
   inputs,
-  lib,
   ...
 }:
 {
   flake.nixosConfigurations.optiplex3070 = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      inputs.self.modules.nixos.optiplex3070
-      inputs.self.modules.nixos.core
-      inputs.self.modules.nixos.server
+      self.modules.nixos.optiplex3070
+      self.modules.nixos.core
+      self.modules.nixos.server
       {
         impermanence.enable = true;
         secrets = {

@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,7 +7,6 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
@@ -25,12 +23,12 @@
           description = "Name of Barman source server (must match previous backup server name)";
         };
         postgresResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.dbSmall;
           description = "Resource profile for Forgejo's CNPG database";
         };
         barmanResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Forgejo's Barman backup sidecar";
         };

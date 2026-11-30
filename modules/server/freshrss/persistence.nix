@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.freshrss-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

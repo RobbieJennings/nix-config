@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.longhorn-backup-job =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

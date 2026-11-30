@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -36,7 +36,7 @@
 
         home-manager.sharedModules = [
           {
-            imports = [ inputs.self.modules.homeManager.cosmic-manager ];
+            imports = [ self.modules.homeManager.cosmic-manager ];
 
             services.flatpak = {
               remotes = lib.mkOptionDefault [
@@ -62,7 +62,7 @@
         nixpkgs.overlays = [
           # Override all cosmic packages with unstable versions
           (
-            final: prev:
+            _final: prev:
             lib.mapAttrs (name: _: prev.pkgs.unstable.${name}) (
               lib.filterAttrs (name: _: lib.hasPrefix "cosmic-" name) prev
             )
@@ -73,7 +73,7 @@
           )
 
           # Don't want applet in system tray
-          (final: prev: {
+          (_final: prev: {
             networkmanagerapplet = prev.networkmanagerapplet.overrideAttrs (old: {
               mesonFlags = (lib.lists.remove "-Dappindicator=yes" (old.mesonFlags or [ ])) ++ [
                 "-Dappindicator=no"

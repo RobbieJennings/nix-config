@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.radarr-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

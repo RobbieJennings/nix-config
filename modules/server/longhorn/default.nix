@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -13,12 +12,12 @@
     }:
     {
       imports = [
-        inputs.self.modules.nixos.longhorn-charts
-        inputs.self.modules.nixos.longhorn-images
-        inputs.self.modules.nixos.longhorn-settings
-        inputs.self.modules.nixos.longhorn-services
-        inputs.self.modules.nixos.longhorn-secrets
-        inputs.self.modules.nixos.longhorn-backup-job
+        self.modules.nixos.longhorn-charts
+        self.modules.nixos.longhorn-images
+        self.modules.nixos.longhorn-settings
+        self.modules.nixos.longhorn-services
+        self.modules.nixos.longhorn-secrets
+        self.modules.nixos.longhorn-backup-job
       ];
 
       options.longhorn = {

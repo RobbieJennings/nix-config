@@ -1,21 +1,18 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.node-feature-discovery =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.node-feature-discovery-charts
-        inputs.self.modules.nixos.node-feature-discovery-images
-        inputs.self.modules.nixos.node-feature-discovery-settings
+        self.modules.nixos.node-feature-discovery-charts
+        self.modules.nixos.node-feature-discovery-images
+        self.modules.nixos.node-feature-discovery-settings
       ];
 
       options.node-feature-discovery = {

@@ -1,13 +1,7 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.vm-hardware =
     {
-      config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

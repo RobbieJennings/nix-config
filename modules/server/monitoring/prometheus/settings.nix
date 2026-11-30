@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,38 +7,37 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.monitoring.prometheus = {
         prometheusResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appMedium;
           description = "Resource profile for Prometheus";
         };
         thanosResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Prometheus's Thanos sidecar";
         };
         alertManagerResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appSmall;
           description = "Resource profile for Alert Manager";
         };
         kubeMetricsResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Prometheus's kube-state-metrics agent";
         };
         nodeExporterResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Prometheus's node exporter";
         };
         operatorResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Prometheus's operator";
         };

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.forgejo-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
@@ -44,7 +38,6 @@
             };
             spec = {
               type = "LoadBalancer";
-              inherit (config.forgejo.loadBalancerIP) ;
               selector = {
                 "app.kubernetes.io/name" = "forgejo";
                 "app.kubernetes.io/instance" = "forgejo";

@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.lutris =
     {
-      pkgs,
       lib,
       config,
       ...

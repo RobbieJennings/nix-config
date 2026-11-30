@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.calibre =
     {
-      pkgs,
       lib,
       config,
       ...

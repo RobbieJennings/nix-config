@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.transmission-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

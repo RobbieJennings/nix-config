@@ -1,21 +1,19 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.homeManager.development =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.homeManager.vscode
-        inputs.self.modules.homeManager.cursor
-        inputs.self.modules.homeManager.neovim
-        inputs.self.modules.homeManager.oh-my-posh
+        self.modules.homeManager.vscode
+        self.modules.homeManager.cursor
+        self.modules.homeManager.neovim
+        self.modules.homeManager.oh-my-posh
       ];
 
       config = {

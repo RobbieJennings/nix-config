@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -7,15 +7,14 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.prometheus
-        inputs.self.modules.nixos.loki
-        inputs.self.modules.nixos.alloy
-        inputs.self.modules.nixos.grafana
+        self.modules.nixos.prometheus
+        self.modules.nixos.loki
+        self.modules.nixos.alloy
+        self.modules.nixos.grafana
       ];
 
       options = {

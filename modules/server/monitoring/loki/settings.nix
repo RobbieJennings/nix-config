@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,18 +7,17 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.monitoring.loki = {
         lokiResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appSmall;
           description = "Resource profile for Loki";
         };
         lokiCanaryResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.appMini;
           description = "Resource profile for Loki Canary";
         };

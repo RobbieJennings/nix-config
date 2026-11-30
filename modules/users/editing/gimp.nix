@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.gimp =
     {
-      pkgs,
       lib,
       config,
       ...

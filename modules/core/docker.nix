@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.docker =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.node-feature-discovery-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

@@ -1,27 +1,24 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.homepage =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.homepage-images
-        inputs.self.modules.nixos.homepage-namespace
-        inputs.self.modules.nixos.homepage-deployment
-        inputs.self.modules.nixos.homepage-homepage-settings
-        inputs.self.modules.nixos.homepage-homepage-widgets
-        inputs.self.modules.nixos.homepage-homepage-services
-        inputs.self.modules.nixos.homepage-homepage-bookmarks
-        inputs.self.modules.nixos.homepage-services
-        inputs.self.modules.nixos.homepage-secrets
+        self.modules.nixos.homepage-images
+        self.modules.nixos.homepage-namespace
+        self.modules.nixos.homepage-deployment
+        self.modules.nixos.homepage-homepage-settings
+        self.modules.nixos.homepage-homepage-widgets
+        self.modules.nixos.homepage-homepage-services
+        self.modules.nixos.homepage-homepage-bookmarks
+        self.modules.nixos.homepage-services
+        self.modules.nixos.homepage-secrets
       ];
 
       options.homepage = {

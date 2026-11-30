@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.obs =
     {
-      pkgs,
       lib,
       config,
       ...

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.audiobookshelf-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

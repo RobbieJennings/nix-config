@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.grafana-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

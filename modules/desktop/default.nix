@@ -1,4 +1,5 @@
 {
+  self,
   inputs,
   ...
 }:
@@ -7,21 +8,20 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.audio
-        inputs.self.modules.nixos.bluetooth
-        inputs.self.modules.nixos.cosmic-desktop
-        inputs.self.modules.nixos.kde-plasma
-        inputs.self.modules.nixos.kde-connect
-        inputs.self.modules.nixos.printing
-        inputs.self.modules.nixos.scanning
-        inputs.self.modules.nixos.steam
-        inputs.self.modules.nixos.virtualisation
-        inputs.self.modules.nixos.qmk
+        self.modules.nixos.audio
+        self.modules.nixos.bluetooth
+        self.modules.nixos.cosmic-desktop
+        self.modules.nixos.kde-plasma
+        self.modules.nixos.kde-connect
+        self.modules.nixos.printing
+        self.modules.nixos.scanning
+        self.modules.nixos.steam
+        self.modules.nixos.virtualisation
+        self.modules.nixos.qmk
       ];
 
       options = {

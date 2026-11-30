@@ -1,20 +1,18 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.homeManager.gaming =
     {
-      pkgs,
       lib,
-      config,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.homeManager.heroic
-        inputs.self.modules.homeManager.lutris
-        inputs.self.modules.homeManager.prism
+        self.modules.homeManager.heroic
+        self.modules.homeManager.lutris
+        self.modules.homeManager.prism
       ];
 
       config = {

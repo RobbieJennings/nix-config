@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.bootloader =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

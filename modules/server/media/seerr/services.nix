@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.seerr-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

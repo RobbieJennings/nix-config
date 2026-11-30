@@ -6,9 +6,6 @@
 {
   flake.modules.nixos.settings =
     {
-      config,
-      lib,
-      pkgs,
       ...
     }:
     {

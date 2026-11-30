@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.k3s =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

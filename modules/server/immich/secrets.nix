@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.immich-secrets =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

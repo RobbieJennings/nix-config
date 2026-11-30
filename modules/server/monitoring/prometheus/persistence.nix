@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.prometheus-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

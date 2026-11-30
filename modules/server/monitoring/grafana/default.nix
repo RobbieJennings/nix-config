@@ -1,24 +1,21 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.grafana =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.grafana-charts
-        inputs.self.modules.nixos.grafana-images
-        inputs.self.modules.nixos.grafana-settings
-        inputs.self.modules.nixos.grafana-services
-        inputs.self.modules.nixos.grafana-persistence
-        inputs.self.modules.nixos.grafana-secrets
+        self.modules.nixos.grafana-charts
+        self.modules.nixos.grafana-images
+        self.modules.nixos.grafana-settings
+        self.modules.nixos.grafana-services
+        self.modules.nixos.grafana-persistence
+        self.modules.nixos.grafana-secrets
       ];
 
       options.monitoring.grafana = {

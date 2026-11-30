@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,18 +7,17 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.nextcloud = {
         valkeyResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.cache;
           description = "Resource profile for Nextcloud's cache";
         };
         redisExporterResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraSmall;
           description = "Resource profile for Nextcloud's cache metrics exporter";
         };

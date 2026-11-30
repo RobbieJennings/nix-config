@@ -1,8 +1,4 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.intel-gpu-plugin =
     {
       config,

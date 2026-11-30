@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.forgejo-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

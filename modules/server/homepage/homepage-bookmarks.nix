@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.homepage-homepage-bookmarks =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

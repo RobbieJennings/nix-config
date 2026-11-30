@@ -1,22 +1,20 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
   flake.modules.homeManager.web =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.homeManager.firefox
-        inputs.self.modules.homeManager.chrome
-        inputs.self.modules.homeManager.brave
-        inputs.self.modules.homeManager.thunderbird
-        inputs.self.modules.homeManager.qbittorrent
+        self.modules.homeManager.firefox
+        self.modules.homeManager.chrome
+        self.modules.homeManager.brave
+        self.modules.homeManager.thunderbird
+        self.modules.homeManager.qbittorrent
       ];
 
       config = {

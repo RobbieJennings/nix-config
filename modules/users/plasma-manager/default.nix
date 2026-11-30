@@ -1,11 +1,11 @@
 {
+  self,
   inputs,
   ...
 }:
 {
   flake.modules.homeManager.plasma-manager =
     {
-      pkgs,
       lib,
       config,
       ...
@@ -17,9 +17,9 @@
 
       imports = [
         inputs.plasma-manager.homeModules.plasma-manager
-        inputs.self.modules.homeManager.plasma-manager-input
-        inputs.self.modules.homeManager.plasma-manager-look-and-feel
-        inputs.self.modules.homeManager.plasma-manager-panels
+        self.modules.homeManager.plasma-manager-input
+        self.modules.homeManager.plasma-manager-look-and-feel
+        self.modules.homeManager.plasma-manager-panels
       ];
 
       config = lib.mkMerge [

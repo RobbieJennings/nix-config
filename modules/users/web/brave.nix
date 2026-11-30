@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.brave =
     {
-      pkgs,
       lib,
       config,
       ...

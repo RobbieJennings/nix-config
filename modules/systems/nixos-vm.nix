@@ -1,15 +1,14 @@
 {
   self,
   inputs,
-  lib,
   ...
 }:
 {
   flake.nixosConfigurations.nixos-vm = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      inputs.self.modules.nixos.vm
-      inputs.self.modules.nixos.core
-      inputs.self.modules.nixos.desktop
+      self.modules.nixos.vm
+      self.modules.nixos.core
+      self.modules.nixos.desktop
       { impermanence.enable = true; }
       {
         imports = [

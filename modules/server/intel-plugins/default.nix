@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -7,13 +7,12 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.intel-device-plugins-operator
-        inputs.self.modules.nixos.intel-gpu-plugin
+        self.modules.nixos.intel-device-plugins-operator
+        self.modules.nixos.intel-gpu-plugin
       ];
 
       options = {

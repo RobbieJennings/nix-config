@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.nextcloud-secrets =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

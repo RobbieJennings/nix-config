@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.bluetooth =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

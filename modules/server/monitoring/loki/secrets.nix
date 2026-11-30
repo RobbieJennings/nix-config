@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.loki-secrets =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

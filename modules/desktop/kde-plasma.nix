@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -52,7 +52,7 @@
         stylix.targets.qt.enable = lib.mkForce false;
         home-manager.sharedModules = [
           {
-            imports = [ inputs.self.modules.homeManager.plasma-manager ];
+            imports = [ self.modules.homeManager.plasma-manager ];
             stylix.targets.qt.enable = lib.mkForce false;
           }
         ];

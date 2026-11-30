@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.qmk =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

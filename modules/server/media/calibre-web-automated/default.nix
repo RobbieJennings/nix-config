@@ -1,22 +1,19 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.calibre-web-automated =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.calibre-web-automated-images
-        inputs.self.modules.nixos.calibre-web-automated-persistence
-        inputs.self.modules.nixos.calibre-web-automated-deployment
-        inputs.self.modules.nixos.calibre-web-automated-services
+        self.modules.nixos.calibre-web-automated-images
+        self.modules.nixos.calibre-web-automated-persistence
+        self.modules.nixos.calibre-web-automated-deployment
+        self.modules.nixos.calibre-web-automated-services
       ];
 
       options.media-server.calibre-web-automated = {

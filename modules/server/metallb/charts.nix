@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.metallb-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

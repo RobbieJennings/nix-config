@@ -1,5 +1,5 @@
 {
-  inputs,
+  self,
   ...
 }:
 {
@@ -7,25 +7,24 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.media-namespace
-        inputs.self.modules.nixos.media-persistence
-        inputs.self.modules.nixos.media-secrets
-        inputs.self.modules.nixos.jellyfin
-        inputs.self.modules.nixos.transmission
-        inputs.self.modules.nixos.flaresolverr
-        inputs.self.modules.nixos.prowlarr
-        inputs.self.modules.nixos.radarr
-        inputs.self.modules.nixos.sonarr
-        inputs.self.modules.nixos.lidarr
-        inputs.self.modules.nixos.seerr
-        inputs.self.modules.nixos.calibre-web-automated
-        inputs.self.modules.nixos.audiobookshelf
-        inputs.self.modules.nixos.shelfmark
+        self.modules.nixos.media-namespace
+        self.modules.nixos.media-persistence
+        self.modules.nixos.media-secrets
+        self.modules.nixos.jellyfin
+        self.modules.nixos.transmission
+        self.modules.nixos.flaresolverr
+        self.modules.nixos.prowlarr
+        self.modules.nixos.radarr
+        self.modules.nixos.sonarr
+        self.modules.nixos.lidarr
+        self.modules.nixos.seerr
+        self.modules.nixos.calibre-web-automated
+        self.modules.nixos.audiobookshelf
+        self.modules.nixos.shelfmark
       ];
 
       options.media-server = {

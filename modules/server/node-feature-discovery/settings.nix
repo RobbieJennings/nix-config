@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -8,23 +7,22 @@
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
       options.node-feature-discovery = {
         masterResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraMini;
           description = "Resource profile for Node Feature Discovery's master instance";
         };
         workerResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraMini;
           description = "Resource profile for Node Feature Discovery's worker instance";
         };
         gcResources = lib.mkOption {
-          type = inputs.self.lib.types.resourceProfile;
+          type = self.lib.types.resourceProfile;
           default = config.server.resources.profiles.infraMini;
           description = "Resource profile for Node Feature Discovery's garbage collector instance";
         };

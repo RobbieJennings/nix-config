@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.audio =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

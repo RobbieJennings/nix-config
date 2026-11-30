@@ -1,22 +1,19 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.transmission =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.transmission-images
-        inputs.self.modules.nixos.transmission-persistence
-        inputs.self.modules.nixos.transmission-deployment
-        inputs.self.modules.nixos.transmission-services
+        self.modules.nixos.transmission-images
+        self.modules.nixos.transmission-persistence
+        self.modules.nixos.transmission-deployment
+        self.modules.nixos.transmission-services
       ];
 
       options.media-server.transmission = {

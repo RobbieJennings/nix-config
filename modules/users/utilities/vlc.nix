@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.vlc =
     {
-      pkgs,
       lib,
       config,
       ...

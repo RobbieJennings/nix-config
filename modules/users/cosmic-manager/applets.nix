@@ -1,13 +1,7 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.cosmic-manager-applets =
     {
-      pkgs,
       lib,
-      cosmicLib,
       config,
       ...
     }:

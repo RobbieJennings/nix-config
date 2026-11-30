@@ -1,22 +1,19 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.seerr =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.seerr-images
-        inputs.self.modules.nixos.seerr-persistence
-        inputs.self.modules.nixos.seerr-deployment
-        inputs.self.modules.nixos.seerr-services
+        self.modules.nixos.seerr-images
+        self.modules.nixos.seerr-persistence
+        self.modules.nixos.seerr-deployment
+        self.modules.nixos.seerr-services
       ];
 
       options.media-server.seerr = {

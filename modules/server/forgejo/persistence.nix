@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.forgejo-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.loki-persistence =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

@@ -5,9 +5,6 @@
 {
   flake.modules.nixos.vm-disk =
     {
-      config,
-      lib,
-      pkgs,
       ...
     }:
     {

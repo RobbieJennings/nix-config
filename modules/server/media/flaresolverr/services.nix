@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.flaresolverr-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

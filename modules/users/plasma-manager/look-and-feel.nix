@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.plasma-manager-look-and-feel =
     {
-      pkgs,
       lib,
       config,
       ...

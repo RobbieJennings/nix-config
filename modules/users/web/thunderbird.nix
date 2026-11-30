@@ -1,11 +1,6 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.homeManager.thunderbird =
     {
-      pkgs,
       lib,
       config,
       ...

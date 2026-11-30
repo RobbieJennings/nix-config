@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.alloy-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

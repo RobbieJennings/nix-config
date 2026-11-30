@@ -1,21 +1,18 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.cert-manager =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.cert-manager-charts
-        inputs.self.modules.nixos.cert-manager-images
-        inputs.self.modules.nixos.cert-manager-settings
+        self.modules.nixos.cert-manager-charts
+        self.modules.nixos.cert-manager-images
+        self.modules.nixos.cert-manager-settings
       ];
 
       options.cert-manager = {

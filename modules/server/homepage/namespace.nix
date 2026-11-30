@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.homepage-namespace =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

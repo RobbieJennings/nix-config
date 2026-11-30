@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.printing =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

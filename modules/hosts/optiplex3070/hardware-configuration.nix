@@ -1,13 +1,8 @@
 {
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.optiplex3070-hardware =
     {
       config,
       lib,
-      pkgs,
       modulesPath,
       ...
     }:

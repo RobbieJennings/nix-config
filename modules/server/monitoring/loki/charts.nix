@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.loki-charts =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     let

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.homepage-homepage-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {

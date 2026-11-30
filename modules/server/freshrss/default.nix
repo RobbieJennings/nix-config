@@ -1,25 +1,22 @@
 {
   self,
-  inputs,
   ...
 }:
 {
   flake.modules.nixos.freshrss =
     {
-      config,
       lib,
-      pkgs,
       ...
     }:
     {
       imports = [
-        inputs.self.modules.nixos.freshrss-namespace
-        inputs.self.modules.nixos.freshrss-images
-        inputs.self.modules.nixos.freshrss-deployment
-        inputs.self.modules.nixos.freshrss-services
-        inputs.self.modules.nixos.freshrss-persistence
-        inputs.self.modules.nixos.freshrss-secrets
-        inputs.self.modules.nixos.freshrss-cronjob
+        self.modules.nixos.freshrss-namespace
+        self.modules.nixos.freshrss-images
+        self.modules.nixos.freshrss-deployment
+        self.modules.nixos.freshrss-services
+        self.modules.nixos.freshrss-persistence
+        self.modules.nixos.freshrss-secrets
+        self.modules.nixos.freshrss-cronjob
       ];
 
       options.freshrss = {

@@ -1,14 +1,8 @@
 {
-  self,
-  inputs,
-  ...
-}:
-{
   flake.modules.nixos.freshrss-services =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
