@@ -1,7 +1,6 @@
 {
   flake.modules.homeManager.cosmic-manager-wallpapers =
     {
-      pkgs,
       lib,
       cosmicLib,
       config,
@@ -22,7 +21,7 @@
             sampling_method = cosmicLib.cosmic.mkRON "enum" "Alphanumeric";
             scaling_mode = cosmicLib.cosmic.mkRON "enum" "Zoom";
             source = cosmicLib.cosmic.mkRON "enum" {
-              value = [ "${(pkgs.fetchurl config.theme.image)}" ];
+              value = [ "${config.stylix.image}" ];
               variant = "Path";
             };
           }
