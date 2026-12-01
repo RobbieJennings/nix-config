@@ -40,7 +40,7 @@
         ++ lib.optional config.theme.enable (
           pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
             [General]
-            background=${(pkgs.fetchurl config.theme.image)}
+            background=${config.stylix.image}
           ''
         );
 
