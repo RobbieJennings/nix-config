@@ -29,11 +29,9 @@
 
         sops = {
           defaultSopsFile = lib.mkDefault ../../secrets/${config.networking.hostName}.yaml;
-          age.sshKeyPaths =
-            if config.impermanence.enable then
-              lib.mkDefault [ "/persist/root/.ssh/id_ed25519" ]
-            else
-              lib.mkDefault [ "/root/.ssh/id_ed25519" ];
+          age.sshKeyPaths = lib.mkDefault [
+            (if config.impermanence.enable then "/persist/root/.ssh/id_ed25519" else "/root/.ssh/id_ed25519")
+          ];
         };
       };
     };
@@ -54,7 +52,7 @@
       config = lib.mkIf config.secrets.enable {
         sops = {
           defaultSopsFile = ../../secrets/${config.home.username}.yaml;
-          age.sshKeyPaths = [ "/home/${config.home.username}/.ssh/id_ed25519" ];
+          age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
         };
       };
     };

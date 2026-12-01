@@ -47,8 +47,8 @@
             "com.system76.cosmicFiles"
             "com.system76.cosmicStore"
           ]
-          ++ (if config.brave.enable then [ "Brave-browser" ] else [ ])
-          ++ (if config.cursor.enable then [ "cursor" ] else [ ]);
+          ++ lib.optional config.brave.enable "Brave-browser"
+          ++ lib.optional config.cursor.enable "cursor";
         };
       };
     };

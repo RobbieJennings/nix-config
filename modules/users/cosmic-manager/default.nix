@@ -11,10 +11,6 @@
       ...
     }:
     {
-      options = {
-        cosmic-manager.enable = lib.mkEnableOption "cosmic-manager";
-      };
-
       imports = [
         inputs.cosmic-manager.homeManagerModules.cosmic-manager
         self.modules.homeManager.cosmic-manager-appearance
@@ -24,6 +20,10 @@
         self.modules.homeManager.cosmic-manager-shortcuts
         self.modules.homeManager.cosmic-manager-wallpapers
       ];
+
+      options = {
+        cosmic-manager.enable = lib.mkEnableOption "cosmic-manager";
+      };
 
       config = lib.mkMerge [
         {

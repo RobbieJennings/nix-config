@@ -18,9 +18,12 @@
           })
         ];
         home-manager.users.robbie = {
-          programs.git.settings.user = {
-            name = "robbiejennings";
-            email = "robbie.jennings97@gmail.com";
+          programs.git = {
+            enable = true;
+            settings.user = {
+              name = "robbiejennings";
+              email = "robbie.jennings97@gmail.com";
+            };
           };
         };
       }

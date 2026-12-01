@@ -63,12 +63,11 @@
           # Override all cosmic packages with unstable versions
           (
             _final: prev:
-            lib.mapAttrs (name: _: prev.pkgs.unstable.${name}) (
+            lib.mapAttrs (name: _: _final.unstable.${name}) (
               lib.filterAttrs (name: _: lib.hasPrefix "cosmic-" name) prev
             )
             // {
-              pop-launcher = prev.pkgs.unstable.pop-launcher;
-              xdg-desktop-portal-cosmic = prev.pkgs.unstable.xdg-desktop-portal-cosmic;
+              inherit (_final.unstable) pop-launcher xdg-desktop-portal-cosmic;
             }
           )
 

@@ -14,9 +14,9 @@
 
       config = lib.mkMerge [
         (lib.mkIf config.restic.enable {
-          home.packages = with pkgs; [
-            restic
-            restic-browser
+          home.packages = [
+            pkgs.restic
+            pkgs.restic-browser
           ];
         })
 

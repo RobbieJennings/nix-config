@@ -30,8 +30,8 @@
                     "applications:org.kde.dolphin.desktop"
                     "applications:org.kde.discover.desktop"
                   ]
-                  ++ (if config.brave.enable then [ "applications:com.brave.Browser.desktop" ] else [ ])
-                  ++ (if config.cursor.enable then [ "applications:cursor.desktop" ] else [ ]);
+                  ++ lib.optional config.brave.enable "applications:com.brave.Browser.desktop"
+                  ++ lib.optional config.cursor.enable "applications:cursor.desktop";
                 };
               }
               "org.kde.plasma.marginsseparator"

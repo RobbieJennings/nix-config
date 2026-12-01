@@ -16,7 +16,7 @@
     {
       config = lib.mkMerge [
         {
-          users.users."${username}" = {
+          users.users.${username} = {
             initialPassword = lib.mkDefault "password";
             isNormalUser = true;
             home = "/home/${username}";
@@ -30,7 +30,7 @@
             ];
           };
 
-          home-manager.users."${username}" = {
+          home-manager.users.${username} = {
             imports = [
               self.modules.homeManager.oh-my-posh
             ];

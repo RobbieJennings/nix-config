@@ -37,16 +37,11 @@
           pkgs.kdePackages.isoimagewriter
           pkgs.kdePackages.filelight
         ]
-        ++ (
-          if config.theme.enable then
-            [
-              (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
-                [General]
-                background=${(pkgs.fetchurl config.theme.image)}
-              '')
-            ]
-          else
-            [ ]
+        ++ lib.optional config.theme.enable (
+          pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
+            [General]
+            background=${(pkgs.fetchurl config.theme.image)}
+          ''
         );
 
         stylix.targets.qt.enable = lib.mkForce false;
