@@ -88,7 +88,7 @@
       };
     in
     {
-      config = lib.mkIf config.longhorn.enable {
+      config = {
         _module.args.longhornImages = longhornImages;
         services.k3s = lib.mkIf config.longhorn.enable {
           images = builtins.attrValues longhornImages;

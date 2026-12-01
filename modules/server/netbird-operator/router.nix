@@ -31,10 +31,12 @@
               dnsZoneRef.name = "homelab";
               workloadOverride = {
                 replicas = 1;
-                podTemplate.spec = {
-                  containers = [ { name = "netbird"; } ];
-                  resources = config.netbird-operator.routerResources;
-                };
+                podTemplate.spec.containers = [
+                  {
+                    name = "netbird";
+                    resources = config.netbird-operator.routerResources;
+                  }
+                ];
               };
             };
           }

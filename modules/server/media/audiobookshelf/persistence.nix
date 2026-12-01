@@ -7,7 +7,7 @@
     }:
     {
       options.media-server.audiobookshelf = {
-        audioBookshelfVolumeSize = lib.mkOption {
+        audiobookshelfVolumeSize = lib.mkOption {
           type = lib.types.str;
           default = "5Gi";
           description = "Volume size for Audiobookshelf";
@@ -23,7 +23,7 @@
               name = "audiobookshelf-pv";
             };
             spec = {
-              capacity.storage = config.media-server.audiobookshelf.audioBookshelfVolumeSize;
+              capacity.storage = config.media-server.audiobookshelf.audiobookshelfVolumeSize;
               volumeMode = "Filesystem";
               accessModes = [ "ReadWriteOnce" ];
               persistentVolumeReclaimPolicy = "Retain";
@@ -46,7 +46,7 @@
               namespace = "media";
             };
             spec = {
-              resources.requests.storage = config.media-server.audiobookshelf.audioBookshelfVolumeSize;
+              resources.requests.storage = config.media-server.audiobookshelf.audiobookshelfVolumeSize;
               accessModes = [ "ReadWriteOnce" ];
               volumeName = "audiobookshelf-pv";
             };

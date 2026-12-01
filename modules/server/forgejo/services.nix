@@ -38,6 +38,7 @@
             };
             spec = {
               type = "LoadBalancer";
+              inherit (config.forgejo) loadBalancerIP;
               selector = {
                 "app.kubernetes.io/name" = "forgejo";
                 "app.kubernetes.io/instance" = "forgejo";

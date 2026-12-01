@@ -49,6 +49,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "GRAFANA_USERNAME";
+                            optional = true;
                           };
                         }
                         {
@@ -56,6 +57,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "GRAFANA_PASSWORD";
+                            optional = true;
                           };
                         }
                         {
@@ -63,6 +65,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "NEXTCLOUD_USERNAME";
+                            optional = true;
                           };
                         }
                         {
@@ -70,6 +73,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "NEXTCLOUD_PASSWORD";
+                            optional = true;
                           };
                         }
                         {
@@ -77,6 +81,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "FORGEJO_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -84,6 +89,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "IMMICH_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -91,6 +97,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "FRESHRSS_USERNAME";
+                            optional = true;
                           };
                         }
                         {
@@ -98,6 +105,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "FRESHRSS_PASSWORD";
+                            optional = true;
                           };
                         }
                         {
@@ -105,6 +113,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "JELLYFIN_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -112,6 +121,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "CALIBRE_USERNAME";
+                            optional = true;
                           };
                         }
                         {
@@ -119,6 +129,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "CALIBRE_PASSWORD";
+                            optional = true;
                           };
                         }
                         {
@@ -126,6 +137,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "AUDIOBOOKSHELF_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -133,6 +145,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "PROWLARR_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -140,6 +153,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "RADARR_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -147,6 +161,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "SONARR_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -154,6 +169,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "LIDARR_KEY";
+                            optional = true;
                           };
                         }
                         {
@@ -161,6 +177,7 @@
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
                             key = "SEERR_KEY";
+                            optional = true;
                           };
                         }
                       ];

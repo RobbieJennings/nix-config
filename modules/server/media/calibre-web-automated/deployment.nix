@@ -49,7 +49,6 @@
                         ''
                       ];
                       securityContext = {
-                        fsGroup = 1000;
                         runAsUser = 1000;
                         runAsGroup = 1000;
                         readOnlyRootFilesystem = true;

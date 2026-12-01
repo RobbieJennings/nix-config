@@ -14,8 +14,8 @@
         };
         nextcloudDataVolumeSize = lib.mkOption {
           type = lib.types.str;
-          default = "10Gi";
-          description = "Volume size for Nextcloud's Collabora instance";
+          default = "25Gi";
+          description = "Volume size for Nextcloud's data directory";
         };
         postgresVolumeSize = lib.mkOption {
           type = lib.types.str;
@@ -95,7 +95,7 @@
             };
             spec = {
               volumeName = "nextcloud-data-pv";
-              resources.requests.storage = "25Gi";
+              resources.requests.storage = config.nextcloud.nextcloudDataVolumeSize;
               accessModes = [ "ReadWriteOnce" ];
             };
           }

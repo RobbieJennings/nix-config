@@ -15,7 +15,7 @@
         loadBalancerPort = lib.mkOption {
           type = lib.types.int;
           default = 8080;
-          description = "MetalLB port for Forgejo";
+          description = "MetalLB port for Nextcloud";
         };
       };
 

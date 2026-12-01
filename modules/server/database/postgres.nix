@@ -89,7 +89,7 @@
                   repository = postgresImages.operatorImage.imageName;
                   tag = postgresImages.operatorImage.imageTag;
                 };
-                resources = config.server.resources.profiles.infraLarge;
+                resources = config.postgres.operatorResources;
               };
               extraDeploy = [
                 {
@@ -129,7 +129,7 @@
                   repository = postgresImages.barmanPluginImage.imageName;
                   tag = postgresImages.barmanPluginImage.imageTag;
                 };
-                resources = config.server.resources.profiles.infraLarge;
+                resources = config.postgres.barmanPluginResources;
               };
             };
           };

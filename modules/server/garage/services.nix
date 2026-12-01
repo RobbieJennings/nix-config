@@ -57,19 +57,19 @@
               ports = [
                 {
                   name = "api";
-                  port = 3900;
+                  port = config.garage.loadBalancerApiPort;
                   targetPort = 3900;
                   protocol = "TCP";
                 }
                 {
                   name = "web";
-                  port = 3902;
+                  port = config.garage.loadBalancerWebPort;
                   targetPort = 3902;
                   protocol = "TCP";
                 }
                 {
                   name = "admin";
-                  port = 3903;
+                  port = config.garage.loadBalancerAdminPort;
                   targetPort = 3903;
                   protocol = "TCP";
                 }
@@ -105,7 +105,7 @@
             };
             spec = {
               type = "LoadBalancer";
-              loadBalancerIP = "192.168.1.208";
+              inherit (config.garage) loadBalancerIP;
               selector = {
                 "app" = "garage-web-ui";
               };

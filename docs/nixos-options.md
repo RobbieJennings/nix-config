@@ -3602,7 +3602,7 @@ true
 
 
 
-## media-server\.audiobookshelf\.audioBookshelfVolumeSize
+## media-server\.audiobookshelf\.audiobookshelfVolumeSize
 
 
 
@@ -8119,7 +8119,7 @@ string
 
 
 
-MetalLB port for Forgejo
+MetalLB port for Nextcloud
 
 
 
@@ -8143,7 +8143,7 @@ signed integer
 
 
 
-Volume size for Nextcloud’s Collabora instance
+Volume size for Nextcloud’s data directory
 
 
 
@@ -8155,7 +8155,7 @@ string
 *Default:*
 
 ```nix
-"10Gi"
+"25Gi"
 ```
 
 *Declared by:*
