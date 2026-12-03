@@ -60,17 +60,6 @@
         ];
 
         nixpkgs.overlays = [
-          # Override all cosmic packages with unstable versions
-          (
-            _final: prev:
-            lib.mapAttrs (name: _: _final.unstable.${name}) (
-              lib.filterAttrs (name: _: lib.hasPrefix "cosmic-" name) prev
-            )
-            // {
-              inherit (_final.unstable) pop-launcher xdg-desktop-portal-cosmic;
-            }
-          )
-
           # Don't want applet in system tray
           (_final: prev: {
             networkmanagerapplet = prev.networkmanagerapplet.overrideAttrs (old: {

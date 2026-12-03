@@ -118,8 +118,8 @@
               dark = themeShape;
               light = themeShape;
             };
-            configFile."com.system76.CosmicTheme.Dark" = frostedGlass;
-            configFile."com.system76.CosmicTheme.Light" = frostedGlass;
+            configFile."com.system76.CosmicTheme.Dark.Builder" = frostedGlass;
+            configFile."com.system76.CosmicTheme.Light.Builder" = frostedGlass;
           };
         })
 

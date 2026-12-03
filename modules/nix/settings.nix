@@ -26,7 +26,7 @@
 
       home-manager.sharedModules = [ self.modules.homeManager.settings ];
       users.mutableUsers = false;
-      system.stateVersion = "26.05";
+      system.stateVersion = "26.11";
     };
 
   flake.modules.homeManager.settings = {
@@ -35,6 +35,6 @@
       overlays = [ self.overlays.unstable-packages ];
     };
 
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
   };
 }
