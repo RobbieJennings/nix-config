@@ -21,14 +21,12 @@
         environment.systemPackages = [
           pkgs.seahorse # key management
           pkgs.file-roller # archive management
-          pkgs.loupe # image viewer
           pkgs.simple-scan # document scanner
           pkgs.system-config-printer # printer setup
           pkgs.gnome-characters # emojis
           pkgs.baobab # disk analysis
           pkgs.gnome-disk-utility # disk formatting
           pkgs.popsicle # iso flashing
-          pkgs.gnome-system-monitor # system monitor
           pkgs.networkmanagerapplet # advanced network configuration
           pkgs.gnome-connections # remote desktop client
           pkgs.pavucontrol # volume control
