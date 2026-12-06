@@ -3,6 +3,7 @@
     {
       config,
       lib,
+      pkgs,
       ...
     }:
     {
@@ -11,7 +12,12 @@
       };
 
       config = lib.mkIf config.networking.enable {
-        networking.networkmanager.enable = true;
+        networking.networkmanager = {
+          enable = true;
+          plugins = [
+            pkgs.networkmanager-openvpn
+          ];
+        };
       };
     };
 }
