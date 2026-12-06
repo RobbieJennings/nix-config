@@ -15,6 +15,7 @@
         enable = lib.mkIf config.vscode.enable true;
         package = pkgs.unstable.vscodium;
         profiles.default = {
+          mutableUserSettings = true;
           extensions = with pkgs.unstable.vscode-extensions; [
             golang.go
             bbenoist.nix
