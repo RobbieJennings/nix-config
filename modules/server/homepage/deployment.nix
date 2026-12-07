@@ -173,6 +173,14 @@
                           };
                         }
                         {
+                          name = "HOMEPAGE_VAR_BAZARR_KEY";
+                          valueFrom.secretKeyRef = {
+                            name = "homepage-secrets";
+                            key = "BAZARR_KEY";
+                            optional = true;
+                          };
+                        }
+                        {
                           name = "HOMEPAGE_VAR_SEERR_KEY";
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";

@@ -202,6 +202,19 @@
                     };
                   }
                   {
+                    Bazarr = {
+                      href = "http://bazarr.media.homelab/";
+                      description = "Subtitle Management";
+                      widgets = [
+                        {
+                          type = "bazarr";
+                          url = "http://192.168.1.202:6767";
+                          key = "{{HOMEPAGE_VAR_BAZARR_KEY}}";
+                        }
+                      ];
+                    };
+                  }
+                  {
                     Shelfmark = {
                       href = "http://shelfmark.media.homelab/";
                       description = "E-Book & Audiobook Management";

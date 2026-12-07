@@ -21,6 +21,7 @@
               "radarr/key" = { };
               "sonarr/key" = { };
               "lidarr/key" = { };
+              "bazarr/key" = { };
               "prowlarr/key" = { };
               "seerr/key" = { };
             };

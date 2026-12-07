@@ -22,6 +22,7 @@
         self.modules.nixos.sonarr
         self.modules.nixos.lidarr
         self.modules.nixos.seerr
+        self.modules.nixos.bazarr
         self.modules.nixos.calibre-web-automated
         self.modules.nixos.audiobookshelf
         self.modules.nixos.shelfmark
@@ -41,6 +42,7 @@
           sonarr.enable = lib.mkDefault true;
           lidarr.enable = lib.mkDefault true;
           seerr.enable = lib.mkDefault true;
+          bazarr.enable = lib.mkDefault true;
           calibre-web-automated.enable = lib.mkDefault true;
           audiobookshelf.enable = lib.mkDefault true;
           shelfmark.enable = lib.mkDefault true;

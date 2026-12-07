@@ -3771,6 +3771,207 @@ string
 
 
 
+## media-server\.bazarr\.enable
+
+
+
+Whether to enable Bazarr deployment on k3s\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/media/bazarr/default\.nix](../modules/server/media/bazarr/default.nix)
+
+
+
+## media-server\.bazarr\.bazarrVolumeSize
+
+
+
+Volume size for Bazarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"5Gi"
+```
+
+*Declared by:*
+ - [modules/server/media/bazarr/persistence\.nix](../modules/server/media/bazarr/persistence.nix)
+
+
+
+## media-server\.bazarr\.loadBalancerIP
+
+
+
+MetalLB IP address for Bazarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"192.168.1.202"
+```
+
+*Declared by:*
+ - [modules/server/media/bazarr/services\.nix](../modules/server/media/bazarr/services.nix)
+
+
+
+## media-server\.bazarr\.loadBalancerPort
+
+
+
+MetalLB port for Bazarr
+
+
+
+*Type:*
+signed integer
+
+
+
+*Default:*
+
+```nix
+6767
+```
+
+*Declared by:*
+ - [modules/server/media/bazarr/services\.nix](../modules/server/media/bazarr/services.nix)
+
+
+
+## media-server\.bazarr\.resources
+
+
+
+Resource profile for Bazarr
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "1000m";
+    memory = "512Mi";
+  };
+  requests = {
+    cpu = "20m";
+    memory = "128Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/media/bazarr/deployment\.nix](../modules/server/media/bazarr/deployment.nix)
+
+
+
+## media-server\.bazarr\.resources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/media/bazarr/deployment\.nix](../modules/server/media/bazarr/deployment.nix)
+
+
+
+## media-server\.bazarr\.resources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/media/bazarr/deployment\.nix](../modules/server/media/bazarr/deployment.nix)
+
+
+
+## media-server\.bazarr\.resources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/media/bazarr/deployment\.nix](../modules/server/media/bazarr/deployment.nix)
+
+
+
+## media-server\.bazarr\.resources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/media/bazarr/deployment\.nix](../modules/server/media/bazarr/deployment.nix)
+
+
+
 ## media-server\.calibre-web-automated\.enable
 
 
@@ -4376,8 +4577,6 @@ string
 
 ## media-server\.lidarr\.enable
 
-
-
 Whether to enable Lidarr deployment on k3s\.
 
 
@@ -4576,6 +4775,8 @@ string
 
 
 ## media-server\.mediaVolumeSize
+
+
 
 Volume size for media files
 
@@ -6651,8 +6852,6 @@ true
 
 ## monitoring\.prometheus\.alertManagerResources
 
-
-
 Resource profile for Alert Manager
 
 
@@ -6820,6 +7019,8 @@ string
 
 
 ## monitoring\.prometheus\.kubeMetricsResources\.limits\.memory
+
+
 
 Memory limit
 
@@ -8714,8 +8915,6 @@ submodule
 
 ## node-feature-discovery\.gcResources\.limits\.cpu
 
-
-
 CPU core percentage limit
 
 
@@ -8874,6 +9073,8 @@ string
 
 
 ## node-feature-discovery\.workerResources
+
+
 
 Resource profile for Node Feature Discovery’s worker instance
 

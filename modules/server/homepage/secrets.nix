@@ -67,6 +67,9 @@
                   // lib.optionalAttrs (config.media-server.lidarr.enable && config.secrets.media-server.enable) {
                     LIDARR_KEY = config.sops.placeholder."lidarr/key";
                   }
+                  // lib.optionalAttrs (config.media-server.bazarr.enable && config.secrets.media-server.enable) {
+                    BAZARR_KEY = config.sops.placeholder."bazarr/key";
+                  }
                   // lib.optionalAttrs (config.monitoring.grafana.enable && config.secrets.grafana.enable) {
                     GRAFANA_USERNAME = config.sops.placeholder."grafana/username";
                     GRAFANA_PASSWORD = config.sops.placeholder."grafana/password";
