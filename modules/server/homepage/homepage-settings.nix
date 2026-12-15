@@ -19,7 +19,8 @@
               title = "Homelab";
               theme = "dark";
               providers = {
-                longhorn.url = "http://192.168.1.201";
+                longhorn.url = "http://longhorn.longhorn-system.svc.cluster.local";
+
               };
             };
           }

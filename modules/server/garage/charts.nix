@@ -9,8 +9,8 @@
     let
       src = pkgs.fetchgit {
         url = "https://git.deuxfleurs.fr/Deuxfleurs/garage.git";
-        rev = "v2.4.1";
-        hash = "sha256-+3w4R0IGxc7GCVW3t7Izt6Y5PVUjxHsdLrr74ckR9Mg=";
+        rev = "v2.6.0";
+        hash = "sha256-Tabc1LHCY5vAmRba5YsOPh+bKhU+Xn8Fc3LUdVgIuFE=";
       };
       chart =
         pkgs.runCommand "garage-chart.tgz"

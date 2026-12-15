@@ -17,10 +17,26 @@
           default = 80;
           description = "MetalLB port for Homepage";
         };
+        host = lib.mkOption {
+          type = lib.types.str;
+          default = "homepage.${config.netbird-operator.dnsZone}";
+          description = "Hostname for Homepage";
+        };
       };
 
-      config = lib.mkIf config.homepage.enable {
-        services.k3s.manifests.homepage.content = [
+      config.services.k3s = lib.mkIf config.homepage.enable {
+        traefikHelmValues = {
+          ports.homepage-http = {
+            port = 9080;
+            exposedPort = 80;
+            expose = {
+              default = false;
+              homepage = true;
+            };
+          };
+          service.additionalServices.homepage.spec.type = "ClusterIP";
+        };
+        manifests.homepage.content = [
           {
             apiVersion = "v1";
             kind = "Service";
@@ -35,7 +51,7 @@
               type = "LoadBalancer";
               loadBalancerIP = config.homepage.loadBalancerIP;
               selector = {
-                "app" = "homepage";
+                app = "homepage";
               };
               ports = [
                 {
@@ -56,7 +72,7 @@
             spec = {
               type = "ClusterIP";
               selector = {
-                "app" = "homepage";
+                app = "homepage";
               };
               ports = [
                 {
@@ -69,18 +85,43 @@
             };
           }
           {
+            apiVersion = "traefik.io/v1alpha1";
+            kind = "IngressRoute";
+            metadata = {
+              name = "homepage";
+              namespace = "homepage";
+            };
+            spec = {
+              entryPoints = [ "homepage-http" ];
+              routes = [
+                {
+                  match = "Host(`${config.homepage.host}`)";
+                  kind = "Rule";
+                  # middlewares = [ { name = "your-middleware"; } ];
+                  services = [
+                    {
+                      name = "homepage";
+                      port = 80;
+                    }
+                  ];
+                }
+              ];
+              # tls.secretName = "your-secret-name";
+            };
+          }
+          {
             apiVersion = "netbird.io/v1alpha1";
             kind = "NetworkResource";
             metadata = {
               name = "homepage";
-              namespace = "homepage";
+              namespace = "kube-system";
             };
             spec = {
               networkRouterRef = {
                 name = "homelab";
                 namespace = "netbird";
               };
-              serviceRef.name = "homepage";
+              serviceRef.name = "traefik-homepage";
               groups = [ { name = "All"; } ];
             };
           }

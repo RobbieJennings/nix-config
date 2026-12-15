@@ -17,10 +17,26 @@
           default = 9696;
           description = "MetalLB port for Prowlarr";
         };
+        host = lib.mkOption {
+          type = lib.types.str;
+          default = "prowlarr.${config.netbird-operator.dnsZone}";
+          description = "Hostname for Prowlarr";
+        };
       };
 
-      config = lib.mkIf (config.media-server.enable && config.media-server.prowlarr.enable) {
-        services.k3s.manifests.prowlarr.content = [
+      config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.prowlarr.enable) {
+        traefikHelmValues = {
+          ports.prowlarr-http = {
+            port = 9200;
+            exposedPort = 80;
+            expose = {
+              default = false;
+              prowlarr = true;
+            };
+          };
+          service.additionalServices.prowlarr.spec.type = "ClusterIP";
+        };
+        manifests.prowlarr.content = [
           {
             apiVersion = "v1";
             kind = "Service";
@@ -36,7 +52,7 @@
               type = "LoadBalancer";
               loadBalancerIP = config.media-server.prowlarr.loadBalancerIP;
               selector = {
-                "app" = "prowlarr";
+                app = "prowlarr";
               };
               ports = [
                 {
@@ -58,7 +74,7 @@
             spec = {
               type = "ClusterIP";
               selector = {
-                "app" = "prowlarr";
+                app = "prowlarr";
               };
               ports = [
                 {
@@ -71,18 +87,43 @@
             };
           }
           {
+            apiVersion = "traefik.io/v1alpha1";
+            kind = "IngressRoute";
+            metadata = {
+              name = "prowlarr";
+              namespace = "media";
+            };
+            spec = {
+              entryPoints = [ "prowlarr-http" ];
+              routes = [
+                {
+                  match = "Host(`${config.media-server.prowlarr.host}`)";
+                  kind = "Rule";
+                  # middlewares = [ { name = "your-middleware"; } ];
+                  services = [
+                    {
+                      name = "prowlarr";
+                      port = 80;
+                    }
+                  ];
+                }
+              ];
+              # tls.secretName = "your-secret-name";
+            };
+          }
+          {
             apiVersion = "netbird.io/v1alpha1";
             kind = "NetworkResource";
             metadata = {
               name = "prowlarr";
-              namespace = "media";
+              namespace = "kube-system";
             };
             spec = {
               networkRouterRef = {
                 name = "homelab";
                 namespace = "netbird";
               };
-              serviceRef.name = "prowlarr";
+              serviceRef.name = "traefik-prowlarr";
               groups = [ { name = "All"; } ];
             };
           }

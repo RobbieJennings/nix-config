@@ -17,10 +17,26 @@
           default = 8096;
           description = "MetalLB port for Jellyfin";
         };
+        host = lib.mkOption {
+          type = lib.types.str;
+          default = "jellyfin.${config.netbird-operator.dnsZone}";
+          description = "Hostname for Jellyfin";
+        };
       };
 
-      config = lib.mkIf (config.media-server.enable && config.media-server.jellyfin.enable) {
-        services.k3s.manifests.jellyfin.content = [
+      config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.jellyfin.enable) {
+        traefikHelmValues = {
+          ports.jellyfin-http = {
+            port = 9098;
+            exposedPort = 80;
+            expose = {
+              default = false;
+              jellyfin = true;
+            };
+          };
+          service.additionalServices.jellyfin.spec.type = "ClusterIP";
+        };
+        manifests.jellyfin.content = [
           {
             apiVersion = "v1";
             kind = "Service";
@@ -36,7 +52,7 @@
               type = "LoadBalancer";
               loadBalancerIP = config.media-server.jellyfin.loadBalancerIP;
               selector = {
-                "app" = "jellyfin";
+                app = "jellyfin";
               };
               ports = [
                 {
@@ -58,7 +74,7 @@
             spec = {
               type = "ClusterIP";
               selector = {
-                "app" = "jellyfin";
+                app = "jellyfin";
               };
               ports = [
                 {
@@ -71,18 +87,43 @@
             };
           }
           {
+            apiVersion = "traefik.io/v1alpha1";
+            kind = "IngressRoute";
+            metadata = {
+              name = "jellyfin";
+              namespace = "media";
+            };
+            spec = {
+              entryPoints = [ "jellyfin-http" ];
+              routes = [
+                {
+                  match = "Host(`${config.media-server.jellyfin.host}`)";
+                  kind = "Rule";
+                  # middlewares = [ { name = "your-middleware"; } ];
+                  services = [
+                    {
+                      name = "jellyfin";
+                      port = 80;
+                    }
+                  ];
+                }
+              ];
+              # tls.secretName = "your-secret-name";
+            };
+          }
+          {
             apiVersion = "netbird.io/v1alpha1";
             kind = "NetworkResource";
             metadata = {
               name = "jellyfin";
-              namespace = "media";
+              namespace = "kube-system";
             };
             spec = {
               networkRouterRef = {
                 name = "homelab";
                 namespace = "netbird";
               };
-              serviceRef.name = "jellyfin";
+              serviceRef.name = "traefik-jellyfin";
               groups = [ { name = "All"; } ];
             };
           }

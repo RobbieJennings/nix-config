@@ -9,7 +9,7 @@
       options.nextcloud = {
         nextcloudVolumeSize = lib.mkOption {
           type = lib.types.str;
-          default = "10Gi";
+          default = "8Gi";
           description = "Volume size for Nextcloud";
         };
         nextcloudDataVolumeSize = lib.mkOption {

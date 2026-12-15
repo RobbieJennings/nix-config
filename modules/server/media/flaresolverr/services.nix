@@ -36,7 +36,7 @@
               type = "LoadBalancer";
               loadBalancerIP = config.media-server.flaresolverr.loadBalancerIP;
               selector = {
-                "app" = "flaresolverr";
+                app = "flaresolverr";
               };
               ports = [
                 {

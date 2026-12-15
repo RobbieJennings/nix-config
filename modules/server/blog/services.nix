@@ -17,10 +17,26 @@
           default = 8080;
           description = "MetalLB port for Blog";
         };
+        host = lib.mkOption {
+          type = lib.types.str;
+          default = "blog.${config.netbird-operator.dnsZone}";
+          description = "Hostname for Blog";
+        };
       };
 
-      config = lib.mkIf config.blog.enable {
-        services.k3s.manifests.blog.content = [
+      config.services.k3s = lib.mkIf config.blog.enable {
+        traefikHelmValues = {
+          ports.blog-http = {
+            port = 9081;
+            exposedPort = 80;
+            expose = {
+              default = false;
+              blog = true;
+            };
+          };
+          service.additionalServices.blog.spec.type = "ClusterIP";
+        };
+        manifests.blog.content = [
           {
             apiVersion = "v1";
             kind = "Service";
@@ -35,7 +51,7 @@
               type = "LoadBalancer";
               loadBalancerIP = config.blog.loadBalancerIP;
               selector = {
-                "app" = "blog";
+                app = "blog";
               };
               ports = [
                 {
@@ -57,7 +73,7 @@
             spec = {
               type = "ClusterIP";
               selector = {
-                "app" = "blog";
+                app = "blog";
               };
               ports = [
                 {
@@ -70,18 +86,43 @@
             };
           }
           {
+            apiVersion = "traefik.io/v1alpha1";
+            kind = "IngressRoute";
+            metadata = {
+              name = "blog";
+              namespace = "website";
+            };
+            spec = {
+              entryPoints = [ "blog-http" ];
+              routes = [
+                {
+                  match = "Host(`${config.blog.host}`)";
+                  kind = "Rule";
+                  # middlewares = [ { name = "your-middleware"; } ];
+                  services = [
+                    {
+                      name = "blog";
+                      port = 80;
+                    }
+                  ];
+                }
+              ];
+              # tls.secretName = "your-secret-name";
+            };
+          }
+          {
             apiVersion = "netbird.io/v1alpha1";
             kind = "NetworkResource";
             metadata = {
               name = "blog";
-              namespace = "website";
+              namespace = "kube-system";
             };
             spec = {
               networkRouterRef = {
                 name = "homelab";
                 namespace = "netbird";
               };
-              serviceRef.name = "blog";
+              serviceRef.name = "traefik-blog";
               groups = [ { name = "All"; } ];
             };
           }

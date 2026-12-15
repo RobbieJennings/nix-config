@@ -92,6 +92,30 @@ true
 
 
 
+## blog\.host
+
+
+
+Hostname for Blog
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"blog.homelab"
+```
+
+*Declared by:*
+ - [modules/server/blog/services\.nix](../modules/server/blog/services.nix)
+
+
+
 ## blog\.loadBalancerIP
 
 
@@ -1014,6 +1038,30 @@ string
 
 
 
+## forgejo\.host
+
+
+
+Hostname for Forgejo
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"forgejo.homelab"
+```
+
+*Declared by:*
+ - [modules/server/forgejo/services\.nix](../modules/server/forgejo/services.nix)
+
+
+
 ## forgejo\.initdb\.enable
 
 
@@ -1634,6 +1682,30 @@ string
 
 
 
+## freshrss\.host
+
+
+
+Hostname for FreshRSS
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"freshrss.homelab"
+```
+
+*Declared by:*
+ - [modules/server/freshrss/services\.nix](../modules/server/freshrss/services.nix)
+
+
+
 ## freshrss\.loadBalancerIP
 
 
@@ -1964,6 +2036,30 @@ string
 
 
 
+## garage\.host
+
+
+
+Hostname for Garage S3 API
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"garage.homelab"
+```
+
+*Declared by:*
+ - [modules/server/garage/services\.nix](../modules/server/garage/services.nix)
+
+
+
 ## garage\.loadBalancerAdminPort
 
 
@@ -2029,30 +2125,6 @@ string
 
 ```nix
 "192.168.1.208"
-```
-
-*Declared by:*
- - [modules/server/garage/services\.nix](../modules/server/garage/services.nix)
-
-
-
-## garage\.loadBalancerUIPort
-
-
-
-MetalLB port for Garage Web UI
-
-
-
-*Type:*
-signed integer
-
-
-
-*Default:*
-
-```nix
-3909
 ```
 
 *Declared by:*
@@ -2205,101 +2277,6 @@ string
 
 
 
-## garage\.webUiResources
-
-
-
-Resource profile for Garage Web UI
-
-
-
-*Type:*
-submodule
-
-
-
-*Default:*
-
-```nix
-{
-  limits = {
-    cpu = "1000m";
-    memory = "512Mi";
-  };
-  requests = {
-    cpu = "20m";
-    memory = "128Mi";
-  };
-}
-```
-
-*Declared by:*
- - [modules/server/garage/web-ui\.nix](../modules/server/garage/web-ui.nix)
-
-
-
-## garage\.webUiResources\.limits\.cpu
-
-
-
-CPU core percentage limit
-
-
-
-*Type:*
-string
-
-*Declared by:*
- - [modules/server/garage/web-ui\.nix](../modules/server/garage/web-ui.nix)
-
-
-
-## garage\.webUiResources\.limits\.memory
-
-
-
-Memory limit
-
-
-
-*Type:*
-string
-
-*Declared by:*
- - [modules/server/garage/web-ui\.nix](../modules/server/garage/web-ui.nix)
-
-
-
-## garage\.webUiResources\.requests\.cpu
-
-
-
-Requested CPU core percentage
-
-
-
-*Type:*
-string
-
-*Declared by:*
- - [modules/server/garage/web-ui\.nix](../modules/server/garage/web-ui.nix)
-
-
-
-## garage\.webUiResources\.requests\.memory
-
-Requested memory
-
-
-
-*Type:*
-string
-
-*Declared by:*
- - [modules/server/garage/web-ui\.nix](../modules/server/garage/web-ui.nix)
-
-
-
 ## garbage-collection\.enable
 
 
@@ -2334,8 +2311,6 @@ true
 
 ## homepage\.enable
 
-
-
 Whether to enable Homepage deployment on k3s\.
 
 
@@ -2361,6 +2336,30 @@ true
 
 *Declared by:*
  - [modules/server/homepage/default\.nix](../modules/server/homepage/default.nix)
+
+
+
+## homepage\.host
+
+
+
+Hostname for Homepage
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"homepage.homelab"
+```
+
+*Declared by:*
+ - [modules/server/homepage/services\.nix](../modules/server/homepage/services.nix)
 
 
 
@@ -2635,6 +2634,30 @@ string
 
 *Declared by:*
  - [modules/server/immich/postgres\.nix](../modules/server/immich/postgres.nix)
+
+
+
+## immich\.host
+
+
+
+Hostname for Immich
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"immich.homelab"
+```
+
+*Declared by:*
+ - [modules/server/immich/services\.nix](../modules/server/immich/services.nix)
 
 
 
@@ -3490,6 +3513,30 @@ true
 
 
 
+## longhorn\.host
+
+
+
+Hostname for Longhorn
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"longhorn.homelab"
+```
+
+*Declared by:*
+ - [modules/server/longhorn/services\.nix](../modules/server/longhorn/services.nix)
+
+
+
 ## longhorn\.loadBalancerIP
 
 
@@ -3623,6 +3670,30 @@ string
 
 *Declared by:*
  - [modules/server/media/audiobookshelf/persistence\.nix](../modules/server/media/audiobookshelf/persistence.nix)
+
+
+
+## media-server\.audiobookshelf\.host
+
+
+
+Hostname for Audiobookshelf
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"audiobookshelf.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/audiobookshelf/services\.nix](../modules/server/media/audiobookshelf/services.nix)
 
 
 
@@ -3827,6 +3898,30 @@ string
 
 
 
+## media-server\.bazarr\.host
+
+
+
+Hostname for Bazarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"bazarr.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/bazarr/services\.nix](../modules/server/media/bazarr/services.nix)
+
+
+
 ## media-server\.bazarr\.loadBalancerIP
 
 
@@ -4025,6 +4120,30 @@ string
 
 *Declared by:*
  - [modules/server/media/calibre-web-automated/persistence\.nix](../modules/server/media/calibre-web-automated/persistence.nix)
+
+
+
+## media-server\.calibre-web-automated\.host
+
+
+
+Hostname for Calibre-Web-Automated
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"calibre-web-automated.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/calibre-web-automated/services\.nix](../modules/server/media/calibre-web-automated/services.nix)
 
 
 
@@ -4406,6 +4525,30 @@ true
 
 
 
+## media-server\.jellyfin\.host
+
+
+
+Hostname for Jellyfin
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"jellyfin.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/jellyfin/services\.nix](../modules/server/media/jellyfin/services.nix)
+
+
+
 ## media-server\.jellyfin\.jellyfinVolumeSize
 
 
@@ -4479,8 +4622,6 @@ signed integer
 
 
 ## media-server\.jellyfin\.resources
-
-
 
 Resource profile for Jellyfin
 
@@ -4577,6 +4718,8 @@ string
 
 ## media-server\.lidarr\.enable
 
+
+
 Whether to enable Lidarr deployment on k3s\.
 
 
@@ -4602,6 +4745,30 @@ true
 
 *Declared by:*
  - [modules/server/media/lidarr/default\.nix](../modules/server/media/lidarr/default.nix)
+
+
+
+## media-server\.lidarr\.host
+
+
+
+Hostname for Lidarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"lidarr.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/lidarr/services\.nix](../modules/server/media/lidarr/services.nix)
 
 
 
@@ -4830,6 +4997,30 @@ true
 
 
 
+## media-server\.prowlarr\.host
+
+
+
+Hostname for Prowlarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"prowlarr.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/prowlarr/services\.nix](../modules/server/media/prowlarr/services.nix)
+
+
+
 ## media-server\.prowlarr\.loadBalancerIP
 
 
@@ -5028,6 +5219,30 @@ true
 
 *Declared by:*
  - [modules/server/media/radarr/default\.nix](../modules/server/media/radarr/default.nix)
+
+
+
+## media-server\.radarr\.host
+
+
+
+Hostname for Radarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"radarr.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/radarr/services\.nix](../modules/server/media/radarr/services.nix)
 
 
 
@@ -5232,6 +5447,30 @@ true
 
 
 
+## media-server\.seerr\.host
+
+
+
+Hostname for Seerr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"seerr.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/seerr/services\.nix](../modules/server/media/seerr/services.nix)
+
+
+
 ## media-server\.seerr\.loadBalancerIP
 
 
@@ -5430,6 +5669,30 @@ true
 
 *Declared by:*
  - [modules/server/media/shelfmark/default\.nix](../modules/server/media/shelfmark/default.nix)
+
+
+
+## media-server\.shelfmark\.host
+
+
+
+Hostname for Shelfmark
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"shelfmark.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/shelfmark/services\.nix](../modules/server/media/shelfmark/services.nix)
 
 
 
@@ -5634,6 +5897,30 @@ true
 
 
 
+## media-server\.sonarr\.host
+
+
+
+Hostname for Sonarr
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"sonarr.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/sonarr/services\.nix](../modules/server/media/sonarr/services.nix)
+
+
+
 ## media-server\.sonarr\.loadBalancerIP
 
 
@@ -5832,6 +6119,30 @@ true
 
 *Declared by:*
  - [modules/server/media/transmission/default\.nix](../modules/server/media/transmission/default.nix)
+
+
+
+## media-server\.transmission\.host
+
+
+
+Hostname for Transmission
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"transmission.homelab"
+```
+
+*Declared by:*
+ - [modules/server/media/transmission/services\.nix](../modules/server/media/transmission/services.nix)
 
 
 
@@ -6174,6 +6485,30 @@ true
 
 
 
+## monitoring\.alloy\.host
+
+
+
+Hostname for Alloy
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"alloy.homelab"
+```
+
+*Declared by:*
+ - [modules/server/monitoring/alloy/services\.nix](../modules/server/monitoring/alloy/services.nix)
+
+
+
 ## monitoring\.alloy\.loadBalancerIP
 
 
@@ -6375,6 +6710,30 @@ string
 
 
 
+## monitoring\.grafana\.host
+
+
+
+Hostname for Grafana
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"grafana.homelab"
+```
+
+*Declared by:*
+ - [modules/server/monitoring/grafana/services\.nix](../modules/server/monitoring/grafana/services.nix)
+
+
+
 ## monitoring\.grafana\.loadBalancerIP
 
 
@@ -6521,8 +6880,6 @@ string
 
 
 ## monitoring\.loki\.enable
-
-
 
 Whether to enable Loki helm chart on k3s\.
 
@@ -6852,6 +7209,8 @@ true
 
 ## monitoring\.prometheus\.alertManagerResources
 
+
+
 Resource profile for Alert Manager
 
 
@@ -6966,6 +7325,30 @@ string
 
 *Declared by:*
  - [modules/server/monitoring/prometheus/persistence\.nix](../modules/server/monitoring/prometheus/persistence.nix)
+
+
+
+## monitoring\.prometheus\.host
+
+
+
+Hostname for Prometheus
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"prometheus.homelab"
+```
+
+*Declared by:*
+ - [modules/server/monitoring/prometheus/services\.nix](../modules/server/monitoring/prometheus/services.nix)
 
 
 
@@ -7711,6 +8094,30 @@ true
 
 
 
+## netbird-operator\.dnsZone
+
+
+
+DNS Zone used by Netbird
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"homelab"
+```
+
+*Declared by:*
+ - [modules/server/netbird-operator/router\.nix](../modules/server/netbird-operator/router.nix)
+
+
+
 ## netbird-operator\.resources
 
 
@@ -8066,6 +8473,30 @@ string
 
 
 
+## nextcloud\.collaboraHost
+
+
+
+Hostname for Collabora
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"collabora.homelab"
+```
+
+*Declared by:*
+ - [modules/server/nextcloud/services\.nix](../modules/server/nextcloud/services.nix)
+
+
+
 ## nextcloud\.collaboraResources
 
 
@@ -8257,6 +8688,30 @@ string
 
 *Declared by:*
  - [modules/server/nextcloud/settings\.nix](../modules/server/nextcloud/settings.nix)
+
+
+
+## nextcloud\.host
+
+
+
+Hostname for Nextcloud
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"nextcloud.homelab"
+```
+
+*Declared by:*
+ - [modules/server/nextcloud/services\.nix](../modules/server/nextcloud/services.nix)
 
 
 
@@ -8477,7 +8932,7 @@ string
 *Default:*
 
 ```nix
-"10Gi"
+"8Gi"
 ```
 
 *Declared by:*
@@ -8543,8 +8998,6 @@ submodule
 
 
 ## nextcloud\.postgresResources\.limits\.cpu
-
-
 
 CPU core percentage limit
 
@@ -8914,6 +9367,8 @@ submodule
 
 
 ## node-feature-discovery\.gcResources\.limits\.cpu
+
+
 
 CPU core percentage limit
 
@@ -10199,6 +10654,30 @@ string
 
 *Declared by:*
  - [modules/server/resource-profiles\.nix](../modules/server/resource-profiles.nix)
+
+
+
+## services\.k3s\.traefikHelmValues
+
+
+
+Values for the Traefik Helm Chart
+
+
+
+*Type:*
+attribute set of anything
+
+
+
+*Default:*
+
+```nix
+{ }
+```
+
+*Declared by:*
+ - [modules/server/traefik\.nix](../modules/server/traefik.nix)
 
 
 

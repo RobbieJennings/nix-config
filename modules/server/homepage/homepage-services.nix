@@ -20,12 +20,12 @@
                 Services = [
                   {
                     Jellyfin = {
-                      href = "http://jellyfin.media.homelab/";
+                      href = "http://${config.media-server.jellyfin.host}";
                       description = "Media Playback";
                       widgets = [
                         {
                           type = "jellyfin";
-                          url = "http://192.168.1.202:8096";
+                          url = "http://jellyfin.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_JELLYFIN_KEY}}";
                           version = 2;
                           enableBlocks = true;
@@ -40,12 +40,12 @@
                   }
                   {
                     Calibre-Web = {
-                      href = "http://calibre-web-automated.media.homelab/";
+                      href = "http://${config.media-server.calibre-web-automated.host}";
                       description = "E-Book Library";
                       widgets = [
                         {
                           type = "calibreweb";
-                          url = "http://192.168.1.202:8083";
+                          url = "http://calibre-web-automated.media.svc.cluster.local";
                           username = "{{HOMEPAGE_VAR_CALIBRE_USERNAME}}";
                           password = "{{HOMEPAGE_VAR_CALIBRE_PASSWORD}}";
                         }
@@ -54,12 +54,12 @@
                   }
                   {
                     Audiobookshelf = {
-                      href = "http://audiobookshelf.media.homelab/";
+                      href = "http://${config.media-server.audiobookshelf.host}";
                       description = "Audiobook Library";
                       widgets = [
                         {
                           type = "audiobookshelf";
-                          url = "http://192.168.1.202:13378";
+                          url = "http://audiobookshelf.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_AUDIOBOOKSHELF_KEY}}";
                         }
                       ];
@@ -67,12 +67,12 @@
                   }
                   {
                     Nextcloud = {
-                      href = "http://nextcloud.nextcloud/";
+                      href = "http://${config.nextcloud.host}";
                       description = "Cloud Storage";
                       widgets = [
                         {
                           type = "nextcloud";
-                          url = "http://192.168.1.203:8080";
+                          url = "http://nextcloud.nextcloud.svc.cluster.local";
                           username = "{{HOMEPAGE_VAR_NEXTCLOUD_USERNAME}}";
                           password = "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}";
                         }
@@ -81,12 +81,12 @@
                   }
                   {
                     Immich = {
-                      href = "http://immich.immich/";
+                      href = "http://${config.immich.host}";
                       description = "Photo & Video Storage";
                       widgets = [
                         {
                           type = "immich";
-                          url = "http://192.168.1.205:2283";
+                          url = "http://immich.immich.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_IMMICH_KEY}}";
                           version = 2;
                         }
@@ -95,12 +95,12 @@
                   }
                   {
                     Forgejo = {
-                      href = "http://forgejo.forgejo/";
+                      href = "http://${config.forgejo.host}";
                       description = "Git Server";
                       widgets = [
                         {
                           type = "gitea";
-                          url = "http://192.168.1.204:3000";
+                          url = "http://forgejo.forgejo.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_FORGEJO_KEY}}";
                         }
                       ];
@@ -108,12 +108,12 @@
                   }
                   {
                     FreshRSS = {
-                      href = "http://freshrss.freshrss/";
+                      href = "http://${config.freshrss.host}";
                       description = "RSS News Aggregator";
                       widgets = [
                         {
                           type = "freshrss";
-                          url = "http://192.168.1.207";
+                          url = "http://freshrss.freshrss.svc.cluster.local";
                           username = "{{HOMEPAGE_VAR_FRESHRSS_USERNAME}}";
                           password = "{{HOMEPAGE_VAR_FRESHRSS_PASSWORD}}";
                         }
@@ -126,24 +126,24 @@
                 Downloads = [
                   {
                     Transmission = {
-                      href = "http://transmission.media.homelab/";
+                      href = "http://${config.media-server.transmission.host}";
                       description = "Torrent Management";
                       widgets = [
                         {
                           type = "transmission";
-                          url = "http://192.168.1.202:9091";
+                          url = "http://transmission.media.svc.cluster.local";
                         }
                       ];
                     };
                   }
                   {
                     Seerr = {
-                      href = "http://seerr.media.homelab/";
+                      href = "http://${config.media-server.seerr.host}";
                       description = "Request Movies & TV Shows";
                       widgets = [
                         {
                           type = "seerr";
-                          url = "http://192.168.1.202:5055";
+                          url = "http://seerr.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_SEERR_KEY}}";
                         }
                       ];
@@ -151,12 +151,12 @@
                   }
                   {
                     Prowlarr = {
-                      href = "http://prowlarr.media.homelab/";
+                      href = "http://${config.media-server.prowlarr.host}";
                       description = "Indexer Management";
                       widgets = [
                         {
                           type = "prowlarr";
-                          url = "http://192.168.1.202:9696";
+                          url = "http://prowlarr.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_PROWLARR_KEY}}";
                         }
                       ];
@@ -164,12 +164,12 @@
                   }
                   {
                     Radarr = {
-                      href = "http://radarr.media.homelab/";
+                      href = "http://${config.media-server.radarr.host}";
                       description = "Movie Management";
                       widgets = [
                         {
                           type = "radarr";
-                          url = "http://192.168.1.202:7878";
+                          url = "http://radarr.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_RADARR_KEY}}";
                         }
                       ];
@@ -177,12 +177,12 @@
                   }
                   {
                     Sonarr = {
-                      href = "http://sonarr.media.homelab/";
+                      href = "http://${config.media-server.sonarr.host}";
                       description = "TV Show Management";
                       widgets = [
                         {
                           type = "sonarr";
-                          url = "http://192.168.1.202:8989";
+                          url = "http://sonarr.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_SONARR_KEY}}";
                         }
                       ];
@@ -190,12 +190,12 @@
                   }
                   {
                     Lidarr = {
-                      href = "http://lidarr.media.homelab/";
+                      href = "http://${config.media-server.lidarr.host}";
                       description = "Music Management";
                       widgets = [
                         {
                           type = "lidarr";
-                          url = "http://192.168.1.202:8686";
+                          url = "http://lidarr.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_LIDARR_KEY}}";
                         }
                       ];
@@ -203,12 +203,12 @@
                   }
                   {
                     Bazarr = {
-                      href = "http://bazarr.media.homelab/";
+                      href = "http://${config.media-server.bazarr.host}";
                       description = "Subtitle Management";
                       widgets = [
                         {
                           type = "bazarr";
-                          url = "http://192.168.1.202:6767";
+                          url = "http://bazarr.media.svc.cluster.local";
                           key = "{{HOMEPAGE_VAR_BAZARR_KEY}}";
                         }
                       ];
@@ -216,7 +216,7 @@
                   }
                   {
                     Shelfmark = {
-                      href = "http://shelfmark.media.homelab/";
+                      href = "http://${config.media-server.shelfmark.host}";
                       description = "E-Book & Audiobook Management";
                     };
                   }
@@ -226,12 +226,12 @@
                 Infrastructure = [
                   {
                     Grafana = {
-                      href = "http://grafana.monitoring/";
+                      href = "http://${config.monitoring.grafana.host}";
                       description = "Dashboards";
                       widgets = [
                         {
                           type = "grafana";
-                          url = "http://192.168.1.210:3000";
+                          url = "http://grafana.monitoring.svc.cluster.local";
                           alerts = "alertmanager";
                           username = "{{HOMEPAGE_VAR_GRAFANA_USERNAME}}";
                           password = "{{HOMEPAGE_VAR_GRAFANA_PASSWORD}}";
@@ -241,31 +241,31 @@
                   }
                   {
                     Prometheus = {
-                      href = "http://prometheus.monitoring/";
+                      href = "http://${config.monitoring.prometheus.host}";
                       description = "Metrics Server";
                       widgets = [
                         {
                           type = "prometheus";
-                          url = "http://192.168.1.210:9090";
+                          url = "http://prometheus.monitoring.svc.cluster.local";
                         }
                       ];
                     };
                   }
                   {
                     Alloy = {
-                      href = "http://alloy.monitoring/";
+                      href = "http://${config.monitoring.alloy.host}";
                       description = "Logging Agent";
                     };
                   }
                   {
                     Longhorn = {
-                      href = "http://longhorn.longhorn-system/";
+                      href = "http://${config.longhorn.host}";
                       description = "Volume Management";
                     };
                   }
                   {
                     Garage = {
-                      href = "http://garage-web-ui.garage/";
+                      href = "http://${config.garage.host}:3903/ui/";
                       description = "S3 Compatible Block Storage";
                     };
                   }

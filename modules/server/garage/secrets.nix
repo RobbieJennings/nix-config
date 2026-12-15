@@ -13,23 +13,23 @@
       config = lib.mkIf (config.garage.enable && config.secrets.enable && config.secrets.garage.enable) {
         sops = {
           secrets = {
-            "garage/api_admin_key" = { };
+            "garage/admin_api_key" = { };
           };
           templates = {
-            garage-web-ui-secrets = {
+            garage-secrets = {
               content = builtins.toJSON {
                 apiVersion = "v1";
                 kind = "Secret";
                 metadata = {
-                  name = "garage-web-ui-secrets";
+                  name = "garage-secrets";
                   namespace = "garage";
                 };
                 type = "Opaque";
                 stringData = {
-                  API_ADMIN_KEY = config.sops.placeholder."garage/api_admin_key";
+                  ADMIN_API_KEY = config.sops.placeholder."garage/admin_api_key";
                 };
               };
-              path = "/var/lib/rancher/k3s/server/manifests/garage-web-ui-secrets.json";
+              path = "/var/lib/rancher/k3s/server/manifests/garage-secrets.json";
             };
           };
         };

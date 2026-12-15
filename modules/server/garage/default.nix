@@ -15,7 +15,6 @@
         self.modules.nixos.garage-settings
         self.modules.nixos.garage-services
         self.modules.nixos.garage-persistence
-        self.modules.nixos.garage-web-ui
         self.modules.nixos.garage-secrets
       ];
 

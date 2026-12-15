@@ -24,7 +24,7 @@
             repository = config._module.args.garageImages.garageImage.imageName;
             tag = config._module.args.garageImages.garageImage.imageTag;
           };
-          service.s3.web.port = 80;
+          service.admin.enabled = true;
           garage.replicationFactor = 1;
           deployment.replicaCount = 1;
           persistence = {
@@ -33,6 +33,15 @@
             data.storageClass = "";
           };
           resources = config.garage.resources;
+          environment = [
+            {
+              name = "GARAGE_ADMIN_TOKEN";
+              valueFrom.secretKeyRef = {
+                name = "garage-secrets";
+                key = "ADMIN_API_KEY";
+              };
+            }
+          ];
         };
       };
     };

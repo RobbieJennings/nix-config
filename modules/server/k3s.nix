@@ -1,4 +1,8 @@
 {
+  self,
+  ...
+}:
+{
   flake.modules.nixos.k3s =
     {
       config,
@@ -6,6 +10,8 @@
       ...
     }:
     {
+      imports = [ self.modules.nixos.traefik-values ];
+
       options = {
         k3s.enable = lib.mkEnableOption "k3s";
         secrets.k3s.enable = lib.mkEnableOption "k3s token secret";
@@ -19,7 +25,6 @@
             extraFlags = [
               "--embedded-registry"
               "--disable servicelb"
-              "--disable traefik"
               "--disable local-storage"
               "--disable metrics-server"
             ];

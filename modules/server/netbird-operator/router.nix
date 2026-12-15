@@ -16,6 +16,11 @@
           default = config.server.resources.profiles.infraLarge;
           description = "Resource profile for Netbird Router";
         };
+        dnsZone = lib.mkOption {
+          type = lib.types.str;
+          default = "homelab";
+          description = "DNS Zone used by Netbird";
+        };
       };
 
       config = lib.mkIf config.netbird-operator.enable {
@@ -28,7 +33,7 @@
               namespace = "netbird";
             };
             spec = {
-              dnsZoneRef.name = "homelab";
+              dnsZoneRef.name = config.netbird-operator.dnsZone;
               workloadOverride = {
                 replicas = 1;
                 podTemplate.spec.containers = [

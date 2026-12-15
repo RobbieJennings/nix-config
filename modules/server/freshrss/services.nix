@@ -17,10 +17,26 @@
           default = 80;
           description = "MetalLB port for FreshRSS";
         };
+        host = lib.mkOption {
+          type = lib.types.str;
+          default = "freshrss.${config.netbird-operator.dnsZone}";
+          description = "Hostname for FreshRSS";
+        };
       };
 
-      config = lib.mkIf config.freshrss.enable {
-        services.k3s.manifests.freshrss.content = [
+      config.services.k3s = lib.mkIf config.freshrss.enable {
+        traefikHelmValues = {
+          ports.freshrss-http = {
+            port = 9084;
+            exposedPort = 80;
+            expose = {
+              default = false;
+              freshrss = true;
+            };
+          };
+          service.additionalServices.freshrss.spec.type = "ClusterIP";
+        };
+        manifests.freshrss.content = [
           {
             apiVersion = "v1";
             kind = "Service";
@@ -35,7 +51,7 @@
               type = "LoadBalancer";
               loadBalancerIP = config.freshrss.loadBalancerIP;
               selector = {
-                "app" = "freshrss";
+                app = "freshrss";
               };
               ports = [
                 {
@@ -57,7 +73,7 @@
             spec = {
               type = "ClusterIP";
               selector = {
-                "app" = "freshrss";
+                app = "freshrss";
               };
               ports = [
                 {
@@ -70,18 +86,43 @@
             };
           }
           {
+            apiVersion = "traefik.io/v1alpha1";
+            kind = "IngressRoute";
+            metadata = {
+              name = "freshrss";
+              namespace = "freshrss";
+            };
+            spec = {
+              entryPoints = [ "freshrss-http" ];
+              routes = [
+                {
+                  match = "Host(`${config.freshrss.host}`)";
+                  kind = "Rule";
+                  # middlewares = [ { name = "your-middleware"; } ];
+                  services = [
+                    {
+                      name = "freshrss";
+                      port = 80;
+                    }
+                  ];
+                }
+              ];
+              # tls.secretName = "your-secret-name";
+            };
+          }
+          {
             apiVersion = "netbird.io/v1alpha1";
             kind = "NetworkResource";
             metadata = {
               name = "freshrss";
-              namespace = "freshrss";
+              namespace = "kube-system";
             };
             spec = {
               networkRouterRef = {
                 name = "homelab";
                 namespace = "netbird";
               };
-              serviceRef.name = "freshrss";
+              serviceRef.name = "traefik-freshrss";
               groups = [ { name = "All"; } ];
             };
           }

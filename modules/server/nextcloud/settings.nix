@@ -35,11 +35,11 @@
             tag = config._module.args.nextcloudImages.nextcloudImage.imageTag;
           };
           nextcloud = {
-            host = "nextcloud.nextcloud";
+            host = config.nextcloud.host;
             trustedDomains = [
               config.nextcloud.loadBalancerIP
-              "nextcloud.nextcloud"
-              "nextcloud.nextcloud.homelab"
+              config.nextcloud.host
+              "nextcloud.nextcloud.svc.cluster.local"
             ];
             existingSecret = {
               enabled = true;
@@ -106,8 +106,9 @@
               type = "ClusterIP";
               port = 80;
             };
+            server_name = config.nextcloud.collaboraHost;
             aliasgroups = [
-              { host = "http://nextcloud.nextcloud:80"; }
+              { host = config.nextcloud.host; }
             ];
             resources = config.nextcloud.collaboraResources;
           };

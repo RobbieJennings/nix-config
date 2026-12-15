@@ -29,8 +29,8 @@
             admin.existingSecret = "forgejo-admin-secrets";
             config = {
               server = {
-                DOMAIN = "forgejo.forgejo.homelab";
-                ROOT_URL = "http://forgejo.forgejo.homelab";
+                DOMAIN = config.forgejo.host;
+                ROOT_URL = "http://${config.forgejo.host}";
               };
               database = {
                 DB_TYPE = "postgres";
