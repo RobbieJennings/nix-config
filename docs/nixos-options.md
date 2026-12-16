@@ -108,7 +108,7 @@ string
 *Default:*
 
 ```nix
-"blog.homelab"
+"blog.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -1054,7 +1054,7 @@ string
 *Default:*
 
 ```nix
-"forgejo.homelab"
+"forgejo.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -1698,7 +1698,7 @@ string
 *Default:*
 
 ```nix
-"freshrss.homelab"
+"freshrss.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -2052,7 +2052,7 @@ string
 *Default:*
 
 ```nix
-"garage.homelab"
+"garage.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -2355,7 +2355,7 @@ string
 *Default:*
 
 ```nix
-"homepage.homelab"
+"homepage.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -2653,7 +2653,7 @@ string
 *Default:*
 
 ```nix
-"immich.homelab"
+"immich.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -3529,7 +3529,7 @@ string
 *Default:*
 
 ```nix
-"longhorn.homelab"
+"longhorn.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -3689,7 +3689,7 @@ string
 *Default:*
 
 ```nix
-"audiobookshelf.homelab"
+"audiobookshelf.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -3914,7 +3914,7 @@ string
 *Default:*
 
 ```nix
-"bazarr.homelab"
+"bazarr.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -4139,7 +4139,7 @@ string
 *Default:*
 
 ```nix
-"calibre-web-automated.homelab"
+"calibre-web-automated.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -4541,7 +4541,7 @@ string
 *Default:*
 
 ```nix
-"jellyfin.homelab"
+"jellyfin.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -4764,7 +4764,7 @@ string
 *Default:*
 
 ```nix
-"lidarr.homelab"
+"lidarr.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -5013,7 +5013,7 @@ string
 *Default:*
 
 ```nix
-"prowlarr.homelab"
+"prowlarr.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -5238,7 +5238,7 @@ string
 *Default:*
 
 ```nix
-"radarr.homelab"
+"radarr.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -5463,7 +5463,7 @@ string
 *Default:*
 
 ```nix
-"seerr.homelab"
+"seerr.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -5688,7 +5688,7 @@ string
 *Default:*
 
 ```nix
-"shelfmark.homelab"
+"shelfmark.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -5913,7 +5913,7 @@ string
 *Default:*
 
 ```nix
-"sonarr.homelab"
+"sonarr.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -6138,7 +6138,7 @@ string
 *Default:*
 
 ```nix
-"transmission.homelab"
+"transmission.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -6501,7 +6501,7 @@ string
 *Default:*
 
 ```nix
-"alloy.homelab"
+"alloy.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -6726,7 +6726,7 @@ string
 *Default:*
 
 ```nix
-"grafana.homelab"
+"grafana.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -7344,7 +7344,7 @@ string
 *Default:*
 
 ```nix
-"prometheus.homelab"
+"prometheus.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -8110,7 +8110,7 @@ string
 *Default:*
 
 ```nix
-"homelab"
+"homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -8489,7 +8489,7 @@ string
 *Default:*
 
 ```nix
-"collabora.homelab"
+"collabora.homelab.robbiejennings.com"
 ```
 
 *Declared by:*
@@ -8707,7 +8707,7 @@ string
 *Default:*
 
 ```nix
-"nextcloud.homelab"
+"nextcloud.homelab.robbiejennings.com"
 ```
 
 *Declared by:*

@@ -35,11 +35,10 @@
             tag = config._module.args.nextcloudImages.nextcloudImage.imageTag;
           };
           nextcloud = {
-            host = config.nextcloud.host;
+            host = "nextcloud.nextcloud.svc.cluster.local";
             trustedDomains = [
-              config.nextcloud.loadBalancerIP
               config.nextcloud.host
-              "nextcloud.nextcloud.svc.cluster.local"
+              config.nextcloud.loadBalancerIP
             ];
             existingSecret = {
               enabled = true;
