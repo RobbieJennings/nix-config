@@ -18,7 +18,7 @@
         };
         dnsZone = lib.mkOption {
           type = lib.types.str;
-          default = "homelab";
+          default = "homelab.robbiejennings.com";
           description = "DNS Zone used by Netbird";
         };
       };
