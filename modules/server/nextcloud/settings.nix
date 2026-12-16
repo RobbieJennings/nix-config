@@ -106,10 +106,19 @@
               type = "ClusterIP";
               port = 80;
             };
-            server_name = config.nextcloud.collaboraHost;
-            aliasgroups = [
-              { host = config.nextcloud.host; }
-            ];
+            collabora = {
+              server_name = config.nextcloud.collaboraHost;
+              aliasgroups = [
+                {
+                  host = "http://${config.nextcloud.host}:80";
+                  aliases = [
+                    "http://${config.nextcloud.loadBalancerIP}:${toString config.nextcloud.loadBalancerPort}"
+                    "http://nextcloud.nextcloud.svc.cluster.local:80"
+                  ];
+                }
+              ];
+              extra_params = "--o:ssl.enable=false";
+            };
             resources = config.nextcloud.collaboraResources;
           };
           cronjob = {

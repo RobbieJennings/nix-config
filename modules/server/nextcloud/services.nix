@@ -166,6 +166,17 @@
               groups = [ { name = "All"; } ];
             };
           }
+          {
+            apiVersion = "v1";
+            kind = "ConfigMap";
+            metadata = {
+              name = "coredns-custom";
+              namespace = "kube-system";
+            };
+            data."nextcloud.override" = ''
+              rewrite name exact ${config.nextcloud.host} nextcloud.nextcloud.svc.cluster.local
+            '';
+          }
         ];
       };
     };
