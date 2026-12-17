@@ -15,6 +15,13 @@
           finalImageTag = "v3.3.3";
           arch = "amd64";
         };
+        immichMachineLearningImage = pkgs.dockerTools.pullImage {
+          imageName = "ghcr.io/immich-app/immich-machine-learning";
+          imageDigest = "sha256:43b6b964c6cc458b624ec9b7ed2af0231e19e3bcfaaa68fba8a2668353c48251";
+          hash = "sha256-Mqtj5887X1TTOiWThegi2rmmOJbSJ0FjTTmUGaV2p0Q=";
+          finalImageTag = "v3.3.3-openvino";
+          arch = "amd64";
+        };
       };
     in
     {

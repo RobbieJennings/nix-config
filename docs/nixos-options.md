@@ -2765,6 +2765,103 @@ signed integer
 
 
 
+## immich\.machineLearningResources
+
+
+
+Resource profile for Immich machine learning container
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "2000m";
+    memory = "2Gi";
+  };
+  requests = {
+    cpu = "100m";
+    memory = "512Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/immich/settings\.nix](../modules/server/immich/settings.nix)
+
+
+
+## immich\.machineLearningResources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/immich/settings\.nix](../modules/server/immich/settings.nix)
+
+
+
+## immich\.machineLearningResources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/immich/settings\.nix](../modules/server/immich/settings.nix)
+
+
+
+## immich\.machineLearningResources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/immich/settings\.nix](../modules/server/immich/settings.nix)
+
+
+
+## immich\.machineLearningResources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/immich/settings\.nix](../modules/server/immich/settings.nix)
+
+
+
 ## immich\.postgresBackupServerName
 
 
@@ -4495,8 +4592,6 @@ string
 
 ## media-server\.jellyfin\.enable
 
-
-
 Whether to enable Jellyfin deployment on k3s\.
 
 
@@ -4622,6 +4717,8 @@ signed integer
 
 
 ## media-server\.jellyfin\.resources
+
+
 
 Resource profile for Jellyfin
 
@@ -6784,8 +6881,6 @@ signed integer
 
 ## monitoring\.grafana\.resources
 
-
-
 Resource profile for Grafana
 
 
@@ -6880,6 +6975,8 @@ string
 
 
 ## monitoring\.loki\.enable
+
+
 
 Whether to enable Loki helm chart on k3s\.
 
@@ -8886,8 +8983,6 @@ string
 
 ## nextcloud\.nextcloudResources\.requests\.cpu
 
-
-
 Requested CPU core percentage
 
 
@@ -8998,6 +9093,8 @@ submodule
 
 
 ## nextcloud\.postgresResources\.limits\.cpu
+
+
 
 CPU core percentage limit
 

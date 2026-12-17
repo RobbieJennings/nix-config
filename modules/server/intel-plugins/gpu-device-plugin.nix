@@ -39,6 +39,7 @@
                 hub = "intel";
                 tag = intelGpuPluginImages.intelGpuPluginImage.imageTag;
               };
+              sharedDevNum = 3;
             };
           };
         };
