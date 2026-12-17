@@ -19,7 +19,7 @@
         };
         host = lib.mkOption {
           type = lib.types.str;
-          default = "homepage.${config.netbird-operator.dnsZone}";
+          default = config.netbird-operator.dnsZone;
           description = "Hostname for Homepage";
         };
       };

@@ -2355,7 +2355,7 @@ string
 *Default:*
 
 ```nix
-"homepage.homelab.robbiejennings.com"
+"homelab.robbiejennings.com"
 ```
 
 *Declared by:*
