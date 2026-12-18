@@ -16,6 +16,7 @@
         self.modules.nixos.nextcloud-postgres
         self.modules.nixos.nextcloud-valkey
         self.modules.nixos.nextcloud-services
+        self.modules.nixos.nextcloud-ingress
         self.modules.nixos.nextcloud-persistence
         self.modules.nixos.nextcloud-secrets
       ];

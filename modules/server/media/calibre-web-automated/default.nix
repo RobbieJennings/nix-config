@@ -14,6 +14,7 @@
         self.modules.nixos.calibre-web-automated-persistence
         self.modules.nixos.calibre-web-automated-deployment
         self.modules.nixos.calibre-web-automated-services
+        self.modules.nixos.calibre-web-automated-ingress
       ];
 
       options.media-server.calibre-web-automated = {

@@ -14,6 +14,7 @@
         self.modules.nixos.grafana-images
         self.modules.nixos.grafana-settings
         self.modules.nixos.grafana-services
+        self.modules.nixos.grafana-ingress
         self.modules.nixos.grafana-persistence
         self.modules.nixos.grafana-secrets
       ];

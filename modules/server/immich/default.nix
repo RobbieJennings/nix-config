@@ -16,6 +16,7 @@
         self.modules.nixos.immich-postgres
         self.modules.nixos.immich-valkey
         self.modules.nixos.immich-services
+        self.modules.nixos.immich-ingress
         self.modules.nixos.immich-persistence
         self.modules.nixos.immich-secrets
       ];

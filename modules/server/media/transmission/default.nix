@@ -14,6 +14,7 @@
         self.modules.nixos.transmission-persistence
         self.modules.nixos.transmission-deployment
         self.modules.nixos.transmission-services
+        self.modules.nixos.transmission-ingress
       ];
 
       options.media-server.transmission = {

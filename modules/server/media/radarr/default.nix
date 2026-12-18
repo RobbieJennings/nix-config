@@ -14,6 +14,7 @@
         self.modules.nixos.radarr-persistence
         self.modules.nixos.radarr-deployment
         self.modules.nixos.radarr-services
+        self.modules.nixos.radarr-ingress
       ];
 
       options.media-server.radarr = {

@@ -16,6 +16,7 @@
         self.modules.nixos.forgejo-postgres
         self.modules.nixos.forgejo-valkey
         self.modules.nixos.forgejo-services
+        self.modules.nixos.forgejo-ingress
         self.modules.nixos.forgejo-persistence
         self.modules.nixos.forgejo-secrets
       ];

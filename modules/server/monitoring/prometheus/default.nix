@@ -15,6 +15,7 @@
         self.modules.nixos.prometheus-settings
         self.modules.nixos.prometheus-persistence
         self.modules.nixos.prometheus-services
+        self.modules.nixos.prometheus-ingress
         self.modules.nixos.prometheus-secrets
         self.modules.nixos.prometheus-thanos-compactor
       ];

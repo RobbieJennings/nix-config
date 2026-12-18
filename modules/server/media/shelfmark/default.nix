@@ -14,6 +14,7 @@
         self.modules.nixos.shelfmark-persistence
         self.modules.nixos.shelfmark-deployment
         self.modules.nixos.shelfmark-services
+        self.modules.nixos.shelfmark-ingress
       ];
 
       options.media-server.shelfmark = {

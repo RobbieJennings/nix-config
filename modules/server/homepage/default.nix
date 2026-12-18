@@ -18,6 +18,7 @@
         self.modules.nixos.homepage-homepage-services
         self.modules.nixos.homepage-homepage-bookmarks
         self.modules.nixos.homepage-services
+        self.modules.nixos.homepage-ingress
         self.modules.nixos.homepage-secrets
       ];
 

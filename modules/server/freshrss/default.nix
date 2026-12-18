@@ -14,6 +14,7 @@
         self.modules.nixos.freshrss-images
         self.modules.nixos.freshrss-deployment
         self.modules.nixos.freshrss-services
+        self.modules.nixos.freshrss-ingress
         self.modules.nixos.freshrss-persistence
         self.modules.nixos.freshrss-secrets
         self.modules.nixos.freshrss-cronjob

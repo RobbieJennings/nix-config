@@ -14,6 +14,7 @@
         self.modules.nixos.seerr-persistence
         self.modules.nixos.seerr-deployment
         self.modules.nixos.seerr-services
+        self.modules.nixos.seerr-ingress
       ];
 
       options.media-server.seerr = {

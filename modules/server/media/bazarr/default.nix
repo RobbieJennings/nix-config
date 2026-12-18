@@ -14,6 +14,7 @@
         self.modules.nixos.bazarr-persistence
         self.modules.nixos.bazarr-deployment
         self.modules.nixos.bazarr-services
+        self.modules.nixos.bazarr-ingress
       ];
 
       options.media-server.bazarr = {

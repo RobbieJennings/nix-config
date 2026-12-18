@@ -14,6 +14,7 @@
         self.modules.nixos.prowlarr-persistence
         self.modules.nixos.prowlarr-deployment
         self.modules.nixos.prowlarr-services
+        self.modules.nixos.prowlarr-ingress
       ];
 
       options.media-server.prowlarr = {

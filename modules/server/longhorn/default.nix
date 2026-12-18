@@ -16,6 +16,7 @@
         self.modules.nixos.longhorn-images
         self.modules.nixos.longhorn-settings
         self.modules.nixos.longhorn-services
+        self.modules.nixos.longhorn-ingress
         self.modules.nixos.longhorn-secrets
         self.modules.nixos.longhorn-backup-job
         self.modules.nixos.longhorn-trim-job

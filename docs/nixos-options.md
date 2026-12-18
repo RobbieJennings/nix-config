@@ -112,7 +112,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/blog/services\.nix](../modules/server/blog/services.nix)
+ - [modules/server/blog/ingress\.nix](../modules/server/blog/ingress.nix)
 
 
 
@@ -1058,7 +1058,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/forgejo/services\.nix](../modules/server/forgejo/services.nix)
+ - [modules/server/forgejo/ingress\.nix](../modules/server/forgejo/ingress.nix)
 
 
 
@@ -1702,7 +1702,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/freshrss/services\.nix](../modules/server/freshrss/services.nix)
+ - [modules/server/freshrss/ingress\.nix](../modules/server/freshrss/ingress.nix)
 
 
 
@@ -2056,7 +2056,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/garage/services\.nix](../modules/server/garage/services.nix)
+ - [modules/server/garage/ingress\.nix](../modules/server/garage/ingress.nix)
 
 
 
@@ -2359,7 +2359,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/homepage/services\.nix](../modules/server/homepage/services.nix)
+ - [modules/server/homepage/ingress\.nix](../modules/server/homepage/ingress.nix)
 
 
 
@@ -2657,7 +2657,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/immich/services\.nix](../modules/server/immich/services.nix)
+ - [modules/server/immich/ingress\.nix](../modules/server/immich/ingress.nix)
 
 
 
@@ -3630,7 +3630,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/longhorn/services\.nix](../modules/server/longhorn/services.nix)
+ - [modules/server/longhorn/ingress\.nix](../modules/server/longhorn/ingress.nix)
 
 
 
@@ -3790,7 +3790,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/audiobookshelf/services\.nix](../modules/server/media/audiobookshelf/services.nix)
+ - [modules/server/media/audiobookshelf/ingress\.nix](../modules/server/media/audiobookshelf/ingress.nix)
 
 
 
@@ -4015,7 +4015,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/bazarr/services\.nix](../modules/server/media/bazarr/services.nix)
+ - [modules/server/media/bazarr/ingress\.nix](../modules/server/media/bazarr/ingress.nix)
 
 
 
@@ -4240,7 +4240,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/calibre-web-automated/services\.nix](../modules/server/media/calibre-web-automated/services.nix)
+ - [modules/server/media/calibre-web-automated/ingress\.nix](../modules/server/media/calibre-web-automated/ingress.nix)
 
 
 
@@ -4640,7 +4640,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/jellyfin/services\.nix](../modules/server/media/jellyfin/services.nix)
+ - [modules/server/media/jellyfin/ingress\.nix](../modules/server/media/jellyfin/ingress.nix)
 
 
 
@@ -4865,7 +4865,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/lidarr/services\.nix](../modules/server/media/lidarr/services.nix)
+ - [modules/server/media/lidarr/ingress\.nix](../modules/server/media/lidarr/ingress.nix)
 
 
 
@@ -5114,7 +5114,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/prowlarr/services\.nix](../modules/server/media/prowlarr/services.nix)
+ - [modules/server/media/prowlarr/ingress\.nix](../modules/server/media/prowlarr/ingress.nix)
 
 
 
@@ -5339,7 +5339,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/radarr/services\.nix](../modules/server/media/radarr/services.nix)
+ - [modules/server/media/radarr/ingress\.nix](../modules/server/media/radarr/ingress.nix)
 
 
 
@@ -5564,7 +5564,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/seerr/services\.nix](../modules/server/media/seerr/services.nix)
+ - [modules/server/media/seerr/ingress\.nix](../modules/server/media/seerr/ingress.nix)
 
 
 
@@ -5789,7 +5789,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/shelfmark/services\.nix](../modules/server/media/shelfmark/services.nix)
+ - [modules/server/media/shelfmark/ingress\.nix](../modules/server/media/shelfmark/ingress.nix)
 
 
 
@@ -6014,7 +6014,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/sonarr/services\.nix](../modules/server/media/sonarr/services.nix)
+ - [modules/server/media/sonarr/ingress\.nix](../modules/server/media/sonarr/ingress.nix)
 
 
 
@@ -6239,7 +6239,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/media/transmission/services\.nix](../modules/server/media/transmission/services.nix)
+ - [modules/server/media/transmission/ingress\.nix](../modules/server/media/transmission/ingress.nix)
 
 
 
@@ -6602,7 +6602,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/monitoring/alloy/services\.nix](../modules/server/monitoring/alloy/services.nix)
+ - [modules/server/monitoring/alloy/ingress\.nix](../modules/server/monitoring/alloy/ingress.nix)
 
 
 
@@ -6827,7 +6827,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/monitoring/grafana/services\.nix](../modules/server/monitoring/grafana/services.nix)
+ - [modules/server/monitoring/grafana/ingress\.nix](../modules/server/monitoring/grafana/ingress.nix)
 
 
 
@@ -7445,7 +7445,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/monitoring/prometheus/services\.nix](../modules/server/monitoring/prometheus/services.nix)
+ - [modules/server/monitoring/prometheus/ingress\.nix](../modules/server/monitoring/prometheus/ingress.nix)
 
 
 
@@ -8590,7 +8590,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/nextcloud/services\.nix](../modules/server/nextcloud/services.nix)
+ - [modules/server/nextcloud/ingress\.nix](../modules/server/nextcloud/ingress.nix)
 
 
 
@@ -8808,7 +8808,7 @@ string
 ```
 
 *Declared by:*
- - [modules/server/nextcloud/services\.nix](../modules/server/nextcloud/services.nix)
+ - [modules/server/nextcloud/ingress\.nix](../modules/server/nextcloud/ingress.nix)
 
 
 
