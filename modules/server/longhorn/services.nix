@@ -14,7 +14,7 @@
         };
         loadBalancerPort = lib.mkOption {
           type = lib.types.int;
-          default = 80;
+          default = 8000;
           description = "MetalLB port for Longhorn";
         };
       };

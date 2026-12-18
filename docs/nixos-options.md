@@ -2379,7 +2379,7 @@ string
 *Default:*
 
 ```nix
-"192.168.1.200"
+"192.168.1.206"
 ```
 
 *Declared by:*
@@ -2403,7 +2403,7 @@ signed integer
 *Default:*
 
 ```nix
-80
+3000
 ```
 
 *Declared by:*
@@ -3674,7 +3674,7 @@ signed integer
 *Default:*
 
 ```nix
-80
+8000
 ```
 
 *Declared by:*

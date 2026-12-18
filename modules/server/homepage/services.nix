@@ -9,12 +9,12 @@
       options.homepage = {
         loadBalancerIP = lib.mkOption {
           type = lib.types.str;
-          default = "192.168.1.200";
+          default = "192.168.1.206";
           description = "MetalLB IP address for Homepage";
         };
         loadBalancerPort = lib.mkOption {
           type = lib.types.int;
-          default = 80;
+          default = 3000;
           description = "MetalLB port for Homepage";
         };
       };
