@@ -16,6 +16,7 @@
           enable = true;
           passwords.enable = true;
           authorizedKeys.enable = true;
+          netbird.enable = true;
         };
       }
       {

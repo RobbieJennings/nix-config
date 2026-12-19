@@ -624,8 +624,8 @@
     "vuescan-source": {
       "flake": false,
       "locked": {
-        "lastModified": 1796663782,
-        "narHash": "sha256-o9mXWP7Z1HEwm73njjJNpBBL47B2e+RriFK5069lsS8=",
+        "lastModified": 1797261684,
+        "narHash": "sha256-qwh5NHNrgjBq6v/KErcg7dGr9ZxuivGQTj+xf7408B0=",
         "type": "tarball",
         "url": "https://www.hamrick.com/files/vuex6498.tgz"
       },

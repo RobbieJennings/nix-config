@@ -16,7 +16,7 @@
           {
             sops = {
               secrets = {
-                "netbird/key" = { };
+                "netbird/management-api-key" = { };
               };
               templates = {
                 netbirdMgmtApiKey = {
@@ -30,7 +30,7 @@
                     type = "Opaque";
                     immutable = true;
                     stringData = {
-                      NB_API_KEY = config.sops.placeholder."netbird/key";
+                      NB_API_KEY = config.sops.placeholder."netbird/management-api-key";
                     };
                   };
                   path = "/var/lib/rancher/k3s/server/manifests/netbird-mgmt-api-key.json";

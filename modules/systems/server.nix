@@ -15,6 +15,7 @@
           enable = true;
           passwords.enable = true;
           authorizedKeys.enable = true;
+          netbird.enable = true;
           k3s.enable = true;
           homepage.enable = true;
           longhorn.enable = true;

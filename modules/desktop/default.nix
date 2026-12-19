@@ -75,7 +75,6 @@
               "/var/lib/nixos"
               "/var/lib/systemd/coredump"
               "/var/lib/libvirt"
-              "/var/lib/netbird"
               "/etc/NetworkManager/system-connections"
               "/etc/nixos"
               "/etc/ssh"

@@ -10427,6 +10427,38 @@ true
 
 
 
+## secrets\.netbird\.enable
+
+
+
+Whether to enable netbird setup key\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/core/netbird\.nix](../modules/core/netbird.nix)
+
+
+
 ## secrets\.netbird-operator\.enable
 
 
