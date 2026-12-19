@@ -63,6 +63,7 @@
               "/var/lib/systemd/coredump"
               "/var/lib/rancher/k3s"
               "/var/lib/longhorn"
+              "/var/lib/netbird"
               "/etc/NetworkManager/system-connections"
               "/etc/nixos"
               "/etc/ssh"
