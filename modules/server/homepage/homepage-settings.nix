@@ -24,6 +24,7 @@
               blockStyle = "refined";
               useEqualHeights = true;
               statusStyle = "dot";
+              hideVersion = true;
               layout = [
                 {
                   Services = {
