@@ -44,11 +44,11 @@
           statix.enable = true;
           nil.enable = true;
           deadnix.enable = true;
-          # flake-checker.enable = true;
+          flake-checker.enable = true;
           check-options-docs = {
             enable = true;
             name = "Check options documentation";
-            entry = "nix run .#check-options-docs";
+            entry = "${self'.packages.check-options-docs}/bin/check-options-docs";
             language = "system";
             pass_filenames = false;
           };
