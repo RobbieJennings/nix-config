@@ -18,6 +18,7 @@
               secrets = {
                 "nextcloud/username" = { };
                 "nextcloud/password" = { };
+                "nextcloud/key" = { };
                 "nextcloud/postgres_password" = { };
                 "nextcloud/valkey_password" = { };
                 "nextcloud/aws_secret_key" = { };

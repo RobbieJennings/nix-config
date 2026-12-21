@@ -61,18 +61,10 @@
                           };
                         }
                         {
-                          name = "HOMEPAGE_VAR_NEXTCLOUD_USERNAME";
+                          name = "HOMEPAGE_VAR_NEXTCLOUD_KEY";
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";
-                            key = "NEXTCLOUD_USERNAME";
-                            optional = true;
-                          };
-                        }
-                        {
-                          name = "HOMEPAGE_VAR_NEXTCLOUD_PASSWORD";
-                          valueFrom.secretKeyRef = {
-                            name = "homepage-secrets";
-                            key = "NEXTCLOUD_PASSWORD";
+                            key = "NEXTCLOUD_KEY";
                             optional = true;
                           };
                         }

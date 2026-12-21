@@ -58,7 +58,7 @@
               namespace = "kube-system";
             };
             data."nextcloud.override" = ''
-              rewrite name exact ${config.nextcloud.host} nextcloud.nextcloud.svc.cluster.local
+              rewrite name exact ${config.nextcloud.host} traefik-nextcloud.kube-system.svc.cluster.local
             '';
           }
         ];

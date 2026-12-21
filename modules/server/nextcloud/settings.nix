@@ -133,6 +133,10 @@
             initialDelaySeconds = 300;
             periodSeconds = 30;
           };
+          phpClientHttpsFix = {
+            enabled = true;
+            protocol = "https";
+          };
         };
       };
     };

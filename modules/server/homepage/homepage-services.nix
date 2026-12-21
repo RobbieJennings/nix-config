@@ -75,14 +75,13 @@
                     Nextcloud = {
                       icon = "sh-nextcloud";
                       href = "https://${config.nextcloud.host}";
-                      siteMonitor = "http://nextcloud.nextcloud.svc.cluster.local";
+                      siteMonitor = "http://nextcloud.nextcloud.svc.cluster.local/status.php";
                       description = "Cloud Storage";
                       widgets = [
                         {
                           type = "nextcloud";
                           url = "http://nextcloud.nextcloud.svc.cluster.local";
-                          username = "{{HOMEPAGE_VAR_NEXTCLOUD_USERNAME}}";
-                          password = "{{HOMEPAGE_VAR_NEXTCLOUD_PASSWORD}}";
+                          key = "{{HOMEPAGE_VAR_NEXTCLOUD_KEY}}";
                         }
                       ];
                     };

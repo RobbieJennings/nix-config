@@ -39,8 +39,7 @@
                         AUDIOBOOKSHELF_KEY = config.sops.placeholder."audiobookshelf/key";
                       }
                   // lib.optionalAttrs (config.nextcloud.enable && config.secrets.nextcloud.enable) {
-                    NEXTCLOUD_USERNAME = config.sops.placeholder."nextcloud/username";
-                    NEXTCLOUD_PASSWORD = config.sops.placeholder."nextcloud/password";
+                    NEXTCLOUD_KEY = config.sops.placeholder."nextcloud/key";
                   }
                   // lib.optionalAttrs (config.immich.enable && config.secrets.immich.enable) {
                     IMMICH_KEY = config.sops.placeholder."immich/key";
