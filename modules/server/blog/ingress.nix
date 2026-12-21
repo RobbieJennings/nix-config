@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.blog.enable {
         traefikHelmValues = {
-          ports.blog-http = {
+          ports.blog-https = {
             port = 9081;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               blog = true;
@@ -28,6 +28,23 @@
         };
         manifests.blog.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "blog-tls";
+              namespace = "website";
+            };
+            spec = {
+              secretName = "blog-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.blog.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "website";
             };
             spec = {
-              entryPoints = [ "blog-http" ];
+              entryPoints = [ "blog-https" ];
               routes = [
                 {
                   match = "Host(`${config.blog.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "blog";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "blog-tls";
             };
           }
           {

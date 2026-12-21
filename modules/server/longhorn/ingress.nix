@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.longhorn.enable {
         traefikHelmValues = {
-          ports.longhorn-http = {
+          ports.longhorn-https = {
             port = 9089;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               longhorn = true;
@@ -28,6 +28,23 @@
         };
         autoDeployCharts.longhorn.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "longhorn-tls";
+              namespace = "longhorn-system";
+            };
+            spec = {
+              secretName = "longhorn-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.longhorn.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "longhorn-system";
             };
             spec = {
-              entryPoints = [ "longhorn-http" ];
+              entryPoints = [ "longhorn-https" ];
               routes = [
                 {
                   match = "Host(`${config.longhorn.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "longhorn";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "longhorn-tls";
             };
           }
           {

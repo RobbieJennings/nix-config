@@ -18,9 +18,9 @@
         lib.mkIf (config.media-server.enable && config.media-server.shelfmark.enable)
           {
             traefikHelmValues = {
-              ports.shelfmark-http = {
+              ports.shelfmark-https = {
                 port = 9203;
-                exposedPort = 80;
+                exposedPort = 443;
                 expose = {
                   default = false;
                   shelfmark = true;
@@ -30,6 +30,23 @@
             };
             manifests.shelfmark.content = [
               {
+                apiVersion = "cert-manager.io/v1";
+                kind = "Certificate";
+                metadata = {
+                  name = "shelfmark-tls";
+                  namespace = "media";
+                };
+                spec = {
+                  secretName = "shelfmark-tls";
+                  issuerRef = {
+                    name = "letsencrypt-cloudflare";
+                    kind = "ClusterIssuer";
+                    group = "cert-manager.io";
+                  };
+                  dnsNames = [ config.media-server.shelfmark.host ];
+                };
+              }
+              {
                 apiVersion = "traefik.io/v1alpha1";
                 kind = "IngressRoute";
                 metadata = {
@@ -37,12 +54,12 @@
                   namespace = "media";
                 };
                 spec = {
-                  entryPoints = [ "shelfmark-http" ];
+                  entryPoints = [ "shelfmark-https" ];
                   routes = [
                     {
                       match = "Host(`${config.media-server.shelfmark.host}`)";
                       kind = "Rule";
-                      # middlewares = [ { name = "your-middleware"; } ];
+                      middlewares = [ ];
                       services = [
                         {
                           name = "shelfmark";
@@ -51,7 +68,7 @@
                       ];
                     }
                   ];
-                  # tls.secretName = "your-secret-name";
+                  tls.secretName = "shelfmark-tls";
                 };
               }
               {

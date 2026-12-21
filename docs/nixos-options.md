@@ -583,6 +583,54 @@ string
 
 
 
+## cert-manager\.cloudflare\.dnsZone
+
+
+
+Cloudflare DNS zone used for ACME DNS-01 challenges
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"robbiejennings.com"
+```
+
+*Declared by:*
+ - [modules/server/cert-manager/cluster-issuer\.nix](../modules/server/cert-manager/cluster-issuer.nix)
+
+
+
+## cert-manager\.cloudflare\.email
+
+
+
+Email address used for Let’s Encrypt ACME account registration
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"robbie.jennings97@gmail.com"
+```
+
+*Declared by:*
+ - [modules/server/cert-manager/cluster-issuer\.nix](../modules/server/cert-manager/cluster-issuer.nix)
+
+
+
 ## cert-manager\.webhookResources
 
 
@@ -2263,8 +2311,6 @@ string
 
 ## garage\.resources\.requests\.memory
 
-
-
 Requested memory
 
 
@@ -2310,6 +2356,8 @@ true
 
 
 ## homepage\.enable
+
+
 
 Whether to enable Homepage deployment on k3s\.
 
@@ -4560,8 +4608,6 @@ string
 
 ## media-server\.flaresolverr\.resources\.requests\.cpu
 
-
-
 Requested CPU core percentage
 
 
@@ -4591,6 +4637,8 @@ string
 
 
 ## media-server\.jellyfin\.enable
+
+
 
 Whether to enable Jellyfin deployment on k3s\.
 
@@ -6833,8 +6881,6 @@ string
 
 ## monitoring\.grafana\.loadBalancerIP
 
-
-
 MetalLB IP address for Grafana
 
 
@@ -6880,6 +6926,8 @@ signed integer
 
 
 ## monitoring\.grafana\.resources
+
+
 
 Resource profile for Grafana
 
@@ -8951,8 +8999,6 @@ submodule
 
 ## nextcloud\.nextcloudResources\.limits\.cpu
 
-
-
 CPU core percentage limit
 
 
@@ -8982,6 +9028,8 @@ string
 
 
 ## nextcloud\.nextcloudResources\.requests\.cpu
+
+
 
 Requested CPU core percentage
 
@@ -10104,6 +10152,38 @@ true
 
 *Declared by:*
  - [modules/core/secrets\.nix](../modules/core/secrets.nix)
+
+
+
+## secrets\.cert-manager\.enable
+
+
+
+Whether to enable cert-manager secrets\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/cert-manager/secrets\.nix](../modules/server/cert-manager/secrets.nix)
 
 
 
@@ -11327,8 +11407,6 @@ string
 
 
 ## valkey-operator\.operatorResources\.requests\.memory
-
-
 
 Requested memory
 

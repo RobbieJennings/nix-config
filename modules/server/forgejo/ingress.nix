@@ -17,9 +17,9 @@
       config.services.k3s = lib.mkIf config.forgejo.enable {
         traefikHelmValues = {
           ports = {
-            forgejo-http = {
+            forgejo-https = {
               port = 9082;
-              exposedPort = 80;
+              exposedPort = 443;
               expose = {
                 default = false;
                 forgejo = true;
@@ -38,6 +38,23 @@
         };
         autoDeployCharts.forgejo.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "forgejo-tls";
+              namespace = "forgejo";
+            };
+            spec = {
+              secretName = "forgejo-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.forgejo.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -45,12 +62,12 @@
               namespace = "forgejo";
             };
             spec = {
-              entryPoints = [ "forgejo-http" ];
+              entryPoints = [ "forgejo-https" ];
               routes = [
                 {
                   match = "Host(`${config.forgejo.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "forgejo";
@@ -59,7 +76,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "forgejo-tls";
             };
           }
           {

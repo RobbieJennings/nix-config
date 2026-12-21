@@ -109,14 +109,14 @@
               server_name = config.nextcloud.collaboraHost;
               aliasgroups = [
                 {
-                  host = "http://${config.nextcloud.host}:80";
+                  host = "https://${config.nextcloud.host}:443";
                   aliases = [
                     "http://${config.nextcloud.loadBalancerIP}:${toString config.nextcloud.loadBalancerPort}"
                     "http://nextcloud.nextcloud.svc.cluster.local:80"
                   ];
                 }
               ];
-              extra_params = "--o:ssl.enable=false";
+              extra_params = "--o:ssl.enable=false --o:ssl.termination=true";
             };
             resources = config.nextcloud.collaboraResources;
           };

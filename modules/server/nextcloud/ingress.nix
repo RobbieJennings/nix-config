@@ -22,17 +22,17 @@
       config.services.k3s = lib.mkIf config.nextcloud.enable {
         traefikHelmValues = {
           ports = {
-            nextcloud-http = {
+            nextcloud-https = {
               port = 9090;
-              exposedPort = 80;
+              exposedPort = 443;
               expose = {
                 default = false;
                 nextcloud = true;
               };
             };
-            nextcloud-collabora-http = {
+            nextcloud-collabora-https = {
               port = 9091;
-              exposedPort = 80;
+              exposedPort = 443;
               expose = {
                 default = false;
                 nextcloud-collabora = true;
@@ -46,6 +46,40 @@
         };
         autoDeployCharts.nextcloud.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "nextcloud-tls";
+              namespace = "nextcloud";
+            };
+            spec = {
+              secretName = "nextcloud-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.nextcloud.host ];
+            };
+          }
+          {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "nextcloud-collabora-tls";
+              namespace = "nextcloud";
+            };
+            spec = {
+              secretName = "nextcloud-collabora-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.nextcloud.collaboraHost ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -53,12 +87,12 @@
               namespace = "nextcloud";
             };
             spec = {
-              entryPoints = [ "nextcloud-http" ];
+              entryPoints = [ "nextcloud-https" ];
               routes = [
                 {
                   match = "Host(`${config.nextcloud.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "nextcloud";
@@ -67,7 +101,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "nextcloud-tls";
             };
           }
           {
@@ -78,12 +112,12 @@
               namespace = "nextcloud";
             };
             spec = {
-              entryPoints = [ "nextcloud-collabora-http" ];
+              entryPoints = [ "nextcloud-collabora-https" ];
               routes = [
                 {
                   match = "Host(`${config.nextcloud.collaboraHost}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "nextcloud-collabora";
@@ -92,7 +126,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "nextcloud-collabora-tls";
             };
           }
           {

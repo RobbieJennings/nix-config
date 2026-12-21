@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.sonarr.enable) {
         traefikHelmValues = {
-          ports.sonarr-http = {
+          ports.sonarr-https = {
             port = 9204;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               sonarr = true;
@@ -28,6 +28,23 @@
         };
         manifests.sonarr.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "sonarr-tls";
+              namespace = "media";
+            };
+            spec = {
+              secretName = "sonarr-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.media-server.sonarr.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "media";
             };
             spec = {
-              entryPoints = [ "sonarr-http" ];
+              entryPoints = [ "sonarr-https" ];
               routes = [
                 {
                   match = "Host(`${config.media-server.sonarr.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "sonarr";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "sonarr-tls";
             };
           }
           {

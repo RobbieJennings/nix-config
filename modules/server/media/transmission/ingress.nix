@@ -18,9 +18,9 @@
         lib.mkIf (config.media-server.enable && config.media-server.transmission.enable)
           {
             traefikHelmValues = {
-              ports.transmission-http = {
+              ports.transmission-https = {
                 port = 9205;
-                exposedPort = 80;
+                exposedPort = 443;
                 expose = {
                   default = false;
                   transmission = true;
@@ -30,6 +30,23 @@
             };
             manifests.transmission.content = [
               {
+                apiVersion = "cert-manager.io/v1";
+                kind = "Certificate";
+                metadata = {
+                  name = "transmission-tls";
+                  namespace = "media";
+                };
+                spec = {
+                  secretName = "transmission-tls";
+                  issuerRef = {
+                    name = "letsencrypt-cloudflare";
+                    kind = "ClusterIssuer";
+                    group = "cert-manager.io";
+                  };
+                  dnsNames = [ config.media-server.transmission.host ];
+                };
+              }
+              {
                 apiVersion = "traefik.io/v1alpha1";
                 kind = "IngressRoute";
                 metadata = {
@@ -37,12 +54,12 @@
                   namespace = "media";
                 };
                 spec = {
-                  entryPoints = [ "transmission-http" ];
+                  entryPoints = [ "transmission-https" ];
                   routes = [
                     {
                       match = "Host(`${config.media-server.transmission.host}`)";
                       kind = "Rule";
-                      # middlewares = [ { name = "your-middleware"; } ];
+                      middlewares = [ ];
                       services = [
                         {
                           name = "transmission";
@@ -51,7 +68,7 @@
                       ];
                     }
                   ];
-                  # tls.secretName = "your-secret-name";
+                  tls.secretName = "transmission-tls";
                 };
               }
               {

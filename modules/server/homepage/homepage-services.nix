@@ -21,7 +21,7 @@
                   {
                     Jellyfin = {
                       icon = "sh-jellyfin";
-                      href = "http://${config.media-server.jellyfin.host}";
+                      href = "https://${config.media-server.jellyfin.host}/Moonfin/Web";
                       siteMonitor = "http://jellyfin.media.svc.cluster.local";
                       description = "Media Playback";
                       widgets = [
@@ -43,7 +43,7 @@
                   {
                     Calibre-Web-Automated = {
                       icon = "sh-calibre-web-automated-book-downloader";
-                      href = "http://${config.media-server.calibre-web-automated.host}";
+                      href = "https://${config.media-server.calibre-web-automated.host}";
                       siteMonitor = "http://calibre-web-automated.media.svc.cluster.local";
                       description = "E-Book Library";
                       widgets = [
@@ -59,7 +59,7 @@
                   {
                     Audiobookshelf = {
                       icon = "sh-audiobookshelf";
-                      href = "http://${config.media-server.audiobookshelf.host}";
+                      href = "https://${config.media-server.audiobookshelf.host}";
                       siteMonitor = "http://audiobookshelf.media.svc.cluster.local";
                       description = "Audiobook Library";
                       widgets = [
@@ -74,7 +74,7 @@
                   {
                     Nextcloud = {
                       icon = "sh-nextcloud";
-                      href = "http://${config.nextcloud.host}";
+                      href = "https://${config.nextcloud.host}";
                       siteMonitor = "http://nextcloud.nextcloud.svc.cluster.local";
                       description = "Cloud Storage";
                       widgets = [
@@ -90,7 +90,7 @@
                   {
                     Immich = {
                       icon = "sh-immich";
-                      href = "http://${config.immich.host}";
+                      href = "https://${config.immich.host}";
                       siteMonitor = "http://immich.immich.svc.cluster.local";
                       description = "Photo & Video Storage";
                       widgets = [
@@ -106,7 +106,7 @@
                   {
                     Forgejo = {
                       icon = "sh-forgejo";
-                      href = "http://${config.forgejo.host}";
+                      href = "https://${config.forgejo.host}";
                       siteMonitor = "http://forgejo.forgejo.svc.cluster.local";
                       description = "Git Server";
                       widgets = [
@@ -121,7 +121,7 @@
                   {
                     FreshRSS = {
                       icon = "sh-freshrss";
-                      href = "http://${config.freshrss.host}";
+                      href = "https://${config.freshrss.host}";
                       siteMonitor = "http://freshrss.freshrss.svc.cluster.local";
                       description = "RSS News Aggregator";
                       widgets = [
@@ -141,7 +141,7 @@
                   {
                     Transmission = {
                       icon = "sh-transmission";
-                      href = "http://${config.media-server.transmission.host}";
+                      href = "https://${config.media-server.transmission.host}";
                       siteMonitor = "http://transmission.media.svc.cluster.local";
                       description = "Torrent Management";
                       widgets = [
@@ -155,7 +155,7 @@
                   {
                     Seerr = {
                       icon = "sh-seerr";
-                      href = "http://${config.media-server.seerr.host}";
+                      href = "https://${config.media-server.seerr.host}";
                       siteMonitor = "http://seerr.media.svc.cluster.local";
                       description = "Request Movies & TV Shows";
                       widgets = [
@@ -170,7 +170,7 @@
                   {
                     Prowlarr = {
                       icon = "sh-prowlarr";
-                      href = "http://${config.media-server.prowlarr.host}";
+                      href = "https://${config.media-server.prowlarr.host}";
                       siteMonitor = "http://prowlarr.media.svc.cluster.local";
                       description = "Indexer Management";
                       widgets = [
@@ -185,7 +185,7 @@
                   {
                     Radarr = {
                       icon = "sh-radarr";
-                      href = "http://${config.media-server.radarr.host}";
+                      href = "https://${config.media-server.radarr.host}";
                       siteMonitor = "http://radarr.media.svc.cluster.local";
                       description = "Movie Management";
                       widgets = [
@@ -200,7 +200,7 @@
                   {
                     Sonarr = {
                       icon = "sh-sonarr";
-                      href = "http://${config.media-server.sonarr.host}";
+                      href = "https://${config.media-server.sonarr.host}";
                       siteMonitor = "http://sonarr.media.svc.cluster.local";
                       description = "TV Show Management";
                       widgets = [
@@ -215,7 +215,7 @@
                   {
                     Lidarr = {
                       icon = "sh-lidarr";
-                      href = "http://${config.media-server.lidarr.host}";
+                      href = "https://${config.media-server.lidarr.host}";
                       siteMonitor = "http://lidarr.media.svc.cluster.local";
                       description = "Music Management";
                       widgets = [
@@ -230,7 +230,7 @@
                   {
                     Bazarr = {
                       icon = "sh-bazarr";
-                      href = "http://${config.media-server.bazarr.host}";
+                      href = "https://${config.media-server.bazarr.host}";
                       siteMonitor = "http://bazarr.media.svc.cluster.local";
                       description = "Subtitle Management";
                       widgets = [
@@ -245,7 +245,7 @@
                   {
                     Shelfmark = {
                       icon = "sh-shelfmark";
-                      href = "http://${config.media-server.shelfmark.host}";
+                      href = "https://${config.media-server.shelfmark.host}";
                       siteMonitor = "http://shelfmark.media.svc.cluster.local";
                       description = "E-Book & Audiobook Management";
                     };
@@ -257,7 +257,7 @@
                   {
                     Grafana = {
                       icon = "sh-grafana";
-                      href = "http://${config.monitoring.grafana.host}";
+                      href = "https://${config.monitoring.grafana.host}";
                       siteMonitor = "http://grafana.monitoring.svc.cluster.local";
                       description = "Dashboards";
                       widgets = [
@@ -274,7 +274,7 @@
                   {
                     Prometheus = {
                       icon = "sh-prometheus";
-                      href = "http://${config.monitoring.prometheus.host}";
+                      href = "https://${config.monitoring.prometheus.host}";
                       siteMonitor = "http://prometheus.monitoring.svc.cluster.local";
                       description = "Metrics Server";
                       widgets = [
@@ -288,7 +288,7 @@
                   {
                     Alloy = {
                       icon = "sh-grafana-alloy";
-                      href = "http://${config.monitoring.alloy.host}";
+                      href = "https://${config.monitoring.alloy.host}";
                       siteMonitor = "http://alloy.monitoring.svc.cluster.local";
                       description = "Logging Agent";
                     };
@@ -296,7 +296,7 @@
                   {
                     Longhorn = {
                       icon = "sh-rancher-longhorn";
-                      href = "http://${config.longhorn.host}";
+                      href = "https://${config.longhorn.host}";
                       siteMonitor = "http://longhorn.longhorn-system.svc.cluster.local";
                       description = "Volume Management";
                     };
@@ -304,7 +304,7 @@
                   {
                     Garage = {
                       icon = "sh-garage";
-                      href = "http://${config.garage.host}:3903/ui/";
+                      href = "https://${config.garage.host}:3903/ui/";
                       siteMonitor = "http://garage.garage.svc.cluster.local:3900";
                       description = "S3 Compatible Block Storage";
                     };

@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.monitoring.grafana.enable {
         traefikHelmValues = {
-          ports.grafana-http = {
+          ports.grafana-https = {
             port = 9093;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               grafana = true;
@@ -28,6 +28,23 @@
         };
         autoDeployCharts.grafana.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "grafana-tls";
+              namespace = "monitoring";
+            };
+            spec = {
+              secretName = "grafana-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.monitoring.grafana.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "monitoring";
             };
             spec = {
-              entryPoints = [ "grafana-http" ];
+              entryPoints = [ "grafana-https" ];
               routes = [
                 {
                   match = "Host(`${config.monitoring.grafana.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "grafana";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "grafana-tls";
             };
           }
           {

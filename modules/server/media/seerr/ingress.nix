@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.seerr.enable) {
         traefikHelmValues = {
-          ports.seerr-http = {
+          ports.seerr-https = {
             port = 9202;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               seerr = true;
@@ -28,6 +28,23 @@
         };
         manifests.seerr.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "seerr-tls";
+              namespace = "media";
+            };
+            spec = {
+              secretName = "seerr-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.media-server.seerr.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "media";
             };
             spec = {
-              entryPoints = [ "seerr-http" ];
+              entryPoints = [ "seerr-https" ];
               routes = [
                 {
                   match = "Host(`${config.media-server.seerr.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "seerr";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "seerr-tls";
             };
           }
           {

@@ -46,6 +46,23 @@
         };
         autoDeployCharts.garage.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "garage-tls";
+              namespace = "garage";
+            };
+            spec = {
+              secretName = "garage-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.garage.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -58,6 +75,7 @@
                 {
                   match = "Host(`${config.garage.host}`)";
                   kind = "Rule";
+                  middlewares = [ ];
                   services = [
                     {
                       name = "garage";
@@ -66,6 +84,7 @@
                   ];
                 }
               ];
+              tls.secretName = "garage-tls";
             };
           }
           {
@@ -81,6 +100,7 @@
                 {
                   match = "Host(`${config.garage.host}`)";
                   kind = "Rule";
+                  middlewares = [ ];
                   services = [
                     {
                       name = "garage";
@@ -89,6 +109,7 @@
                   ];
                 }
               ];
+              tls.secretName = "garage-tls";
             };
           }
           {
@@ -104,6 +125,7 @@
                 {
                   match = "Host(`${config.garage.host}`)";
                   kind = "Rule";
+                  middlewares = [ ];
                   services = [
                     {
                       name = "garage-admin";
@@ -112,6 +134,7 @@
                   ];
                 }
               ];
+              tls.secretName = "garage-tls";
             };
           }
           {

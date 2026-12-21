@@ -30,7 +30,7 @@
             config = {
               server = {
                 DOMAIN = config.forgejo.host;
-                ROOT_URL = "http://${config.forgejo.host}";
+                ROOT_URL = "https://${config.forgejo.host}";
               };
               database = {
                 DB_TYPE = "postgres";

@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.lidarr.enable) {
         traefikHelmValues = {
-          ports.lidarr-http = {
+          ports.lidarr-https = {
             port = 9099;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               lidarr = true;
@@ -28,6 +28,23 @@
         };
         manifests.lidarr.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "lidarr-tls";
+              namespace = "media";
+            };
+            spec = {
+              secretName = "lidarr-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.media-server.lidarr.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "media";
             };
             spec = {
-              entryPoints = [ "lidarr-http" ];
+              entryPoints = [ "lidarr-https" ];
               routes = [
                 {
                   match = "Host(`${config.media-server.lidarr.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "lidarr";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "lidarr-tls";
             };
           }
           {

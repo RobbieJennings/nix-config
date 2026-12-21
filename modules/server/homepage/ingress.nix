@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.homepage.enable {
         traefikHelmValues = {
-          ports.homepage-http = {
+          ports.homepage-https = {
             port = 9080;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               homepage = true;
@@ -28,6 +28,23 @@
         };
         manifests.homepage.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "homepage-tls";
+              namespace = "homepage";
+            };
+            spec = {
+              secretName = "homepage-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.homepage.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "homepage";
             };
             spec = {
-              entryPoints = [ "homepage-http" ];
+              entryPoints = [ "homepage-https" ];
               routes = [
                 {
                   match = "Host(`${config.homepage.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "homepage";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "homepage-tls";
             };
           }
           {

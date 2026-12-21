@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.bazarr.enable) {
         traefikHelmValues = {
-          ports.bazarr-http = {
+          ports.bazarr-https = {
             port = 9096;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               bazarr = true;
@@ -28,6 +28,23 @@
         };
         manifests.bazarr.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "bazarr-tls";
+              namespace = "media";
+            };
+            spec = {
+              secretName = "bazarr-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.media-server.bazarr.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "media";
             };
             spec = {
-              entryPoints = [ "bazarr-http" ];
+              entryPoints = [ "bazarr-https" ];
               routes = [
                 {
                   match = "Host(`${config.media-server.bazarr.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "bazarr";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "bazarr-tls";
             };
           }
           {

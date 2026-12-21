@@ -18,9 +18,9 @@
         lib.mkIf (config.media-server.enable && config.media-server.calibre-web-automated.enable)
           {
             traefikHelmValues = {
-              ports.calibre-web-automated-http = {
+              ports.calibre-web-automated-https = {
                 port = 9097;
-                exposedPort = 80;
+                exposedPort = 443;
                 expose = {
                   default = false;
                   calibre-web-automated = true;
@@ -30,6 +30,23 @@
             };
             manifests.calibre-web-automated.content = [
               {
+                apiVersion = "cert-manager.io/v1";
+                kind = "Certificate";
+                metadata = {
+                  name = "calibre-web-automated-tls";
+                  namespace = "media";
+                };
+                spec = {
+                  secretName = "calibre-web-automated-tls";
+                  issuerRef = {
+                    name = "letsencrypt-cloudflare";
+                    kind = "ClusterIssuer";
+                    group = "cert-manager.io";
+                  };
+                  dnsNames = [ config.media-server.calibre-web-automated.host ];
+                };
+              }
+              {
                 apiVersion = "traefik.io/v1alpha1";
                 kind = "IngressRoute";
                 metadata = {
@@ -37,12 +54,12 @@
                   namespace = "media";
                 };
                 spec = {
-                  entryPoints = [ "calibre-web-automated-http" ];
+                  entryPoints = [ "calibre-web-automated-https" ];
                   routes = [
                     {
                       match = "Host(`${config.media-server.calibre-web-automated.host}`)";
                       kind = "Rule";
-                      # middlewares = [ { name = "your-middleware"; } ];
+                      middlewares = [ ];
                       services = [
                         {
                           name = "calibre-web-automated";
@@ -51,7 +68,7 @@
                       ];
                     }
                   ];
-                  # tls.secretName = "your-secret-name";
+                  tls.secretName = "calibre-web-automated-tls";
                 };
               }
               {

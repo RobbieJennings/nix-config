@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.monitoring.prometheus.enable {
         traefikHelmValues = {
-          ports.prometheus-http = {
+          ports.prometheus-https = {
             port = 9094;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               prometheus = true;
@@ -28,6 +28,23 @@
         };
         autoDeployCharts.prometheus.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "prometheus-tls";
+              namespace = "monitoring";
+            };
+            spec = {
+              secretName = "prometheus-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.monitoring.prometheus.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "monitoring";
             };
             spec = {
-              entryPoints = [ "prometheus-http" ];
+              entryPoints = [ "prometheus-https" ];
               routes = [
                 {
                   match = "Host(`${config.monitoring.prometheus.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "prometheus";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "prometheus-tls";
             };
           }
           {

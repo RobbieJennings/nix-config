@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.monitoring.alloy.enable {
         traefikHelmValues = {
-          ports.alloy-http = {
+          ports.alloy-https = {
             port = 9092;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               alloy = true;
@@ -28,6 +28,23 @@
         };
         autoDeployCharts.alloy.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "alloy-tls";
+              namespace = "monitoring";
+            };
+            spec = {
+              secretName = "alloy-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.monitoring.alloy.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "monitoring";
             };
             spec = {
-              entryPoints = [ "alloy-http" ];
+              entryPoints = [ "alloy-https" ];
               routes = [
                 {
                   match = "Host(`${config.monitoring.alloy.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "alloy";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "alloy-tls";
             };
           }
           {

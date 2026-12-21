@@ -34,7 +34,7 @@
               }
               {
                 longhorn = {
-                  url = "http://192.168.1.201";
+                  url = "http://longhorn.longhorn-system.svc.cluster.local";
                   expanded = true;
                   nodes = true;
                   total = false;

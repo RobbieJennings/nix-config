@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.prowlarr.enable) {
         traefikHelmValues = {
-          ports.prowlarr-http = {
+          ports.prowlarr-https = {
             port = 9200;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               prowlarr = true;
@@ -28,6 +28,23 @@
         };
         manifests.prowlarr.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "prowlarr-tls";
+              namespace = "media";
+            };
+            spec = {
+              secretName = "prowlarr-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.media-server.prowlarr.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "media";
             };
             spec = {
-              entryPoints = [ "prowlarr-http" ];
+              entryPoints = [ "prowlarr-https" ];
               routes = [
                 {
                   match = "Host(`${config.media-server.prowlarr.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "prowlarr";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "prowlarr-tls";
             };
           }
           {

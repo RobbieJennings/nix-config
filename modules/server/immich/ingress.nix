@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf config.immich.enable {
         traefikHelmValues = {
-          ports.immich-http = {
+          ports.immich-https = {
             port = 9088;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               immich = true;
@@ -28,6 +28,23 @@
         };
         autoDeployCharts.immich.extraDeploy = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "immich-tls";
+              namespace = "immich";
+            };
+            spec = {
+              secretName = "immich-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.immich.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "immich";
             };
             spec = {
-              entryPoints = [ "immich-http" ];
+              entryPoints = [ "immich-https" ];
               routes = [
                 {
                   match = "Host(`${config.immich.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "immich";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "immich-tls";
             };
           }
           {

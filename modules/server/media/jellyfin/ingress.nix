@@ -16,9 +16,9 @@
 
       config.services.k3s = lib.mkIf (config.media-server.enable && config.media-server.jellyfin.enable) {
         traefikHelmValues = {
-          ports.jellyfin-http = {
+          ports.jellyfin-https = {
             port = 9098;
-            exposedPort = 80;
+            exposedPort = 443;
             expose = {
               default = false;
               jellyfin = true;
@@ -28,6 +28,23 @@
         };
         manifests.jellyfin.content = [
           {
+            apiVersion = "cert-manager.io/v1";
+            kind = "Certificate";
+            metadata = {
+              name = "jellyfin-tls";
+              namespace = "media";
+            };
+            spec = {
+              secretName = "jellyfin-tls";
+              issuerRef = {
+                name = "letsencrypt-cloudflare";
+                kind = "ClusterIssuer";
+                group = "cert-manager.io";
+              };
+              dnsNames = [ config.media-server.jellyfin.host ];
+            };
+          }
+          {
             apiVersion = "traefik.io/v1alpha1";
             kind = "IngressRoute";
             metadata = {
@@ -35,12 +52,12 @@
               namespace = "media";
             };
             spec = {
-              entryPoints = [ "jellyfin-http" ];
+              entryPoints = [ "jellyfin-https" ];
               routes = [
                 {
                   match = "Host(`${config.media-server.jellyfin.host}`)";
                   kind = "Rule";
-                  # middlewares = [ { name = "your-middleware"; } ];
+                  middlewares = [ ];
                   services = [
                     {
                       name = "jellyfin";
@@ -49,7 +66,7 @@
                   ];
                 }
               ];
-              # tls.secretName = "your-secret-name";
+              tls.secretName = "jellyfin-tls";
             };
           }
           {
