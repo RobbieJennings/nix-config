@@ -84,7 +84,7 @@
                     namespace = "netbird";
                   };
                   serviceRef.name = "traefik-calibre-web-automated";
-                  groups = [ { name = "All"; } ];
+                  groups = [ { name = "Homelab"; } ];
                 };
               }
             ];

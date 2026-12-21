@@ -114,7 +114,7 @@
                 namespace = "netbird";
               };
               serviceRef.name = "traefik-forgejo";
-              groups = [ { name = "All"; } ];
+              groups = [ { name = "Homelab"; } ];
             };
           }
         ];

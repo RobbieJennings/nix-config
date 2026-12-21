@@ -84,7 +84,7 @@
                     namespace = "netbird";
                   };
                   serviceRef.name = "traefik-audiobookshelf";
-                  groups = [ { name = "All"; } ];
+                  groups = [ { name = "Homelab"; } ];
                 };
               }
             ];

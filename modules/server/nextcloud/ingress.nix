@@ -142,7 +142,7 @@
                 namespace = "netbird";
               };
               serviceRef.name = "traefik-nextcloud";
-              groups = [ { name = "All"; } ];
+              groups = [ { name = "Homelab"; } ];
             };
           }
           {
@@ -158,7 +158,7 @@
                 namespace = "netbird";
               };
               serviceRef.name = "traefik-nextcloud-collabora";
-              groups = [ { name = "All"; } ];
+              groups = [ { name = "Homelab"; } ];
             };
           }
         ];

@@ -82,7 +82,7 @@
                 namespace = "netbird";
               };
               serviceRef.name = "traefik-jellyfin";
-              groups = [ { name = "All"; } ];
+              groups = [ { name = "Homelab"; } ];
             };
           }
         ];

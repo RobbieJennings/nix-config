@@ -82,7 +82,7 @@
                 namespace = "netbird";
               };
               serviceRef.name = "traefik-lidarr";
-              groups = [ { name = "All"; } ];
+              groups = [ { name = "Homelab"; } ];
             };
           }
         ];

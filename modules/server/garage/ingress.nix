@@ -150,7 +150,7 @@
                 namespace = "netbird";
               };
               serviceRef.name = "traefik-garage";
-              groups = [ { name = "All"; } ];
+              groups = [ { name = "Homelab"; } ];
             };
           }
         ];
