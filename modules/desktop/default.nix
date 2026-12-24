@@ -22,6 +22,7 @@
         self.modules.nixos.steam
         self.modules.nixos.virtualisation
         self.modules.nixos.qmk
+        self.modules.nixos.mtp
       ];
 
       options = {
@@ -49,6 +50,7 @@
           steam.enable = lib.mkDefault true;
           virtualisation.enable = lib.mkDefault true;
           qmk.enable = lib.mkDefault true;
+          mtp.enable = lib.mkDefault true;
 
           home-manager.sharedModules = [
             {

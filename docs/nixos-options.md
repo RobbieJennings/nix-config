@@ -8175,6 +8175,38 @@ string
 
 
 
+## mtp\.enable
+
+
+
+Whether to enable MTP file transfer protocol\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/desktop/mtp\.nix](../modules/desktop/mtp.nix)
+
+
+
 ## netbird\.enable
 
 
@@ -8966,8 +8998,6 @@ string
 
 ## nextcloud\.nextcloudResources
 
-
-
 Resource profile for Nextcloud
 
 
@@ -8998,6 +9028,8 @@ submodule
 
 
 ## nextcloud\.nextcloudResources\.limits\.cpu
+
+
 
 CPU core percentage limit
 
@@ -11392,8 +11424,6 @@ string
 
 ## valkey-operator\.operatorResources\.requests\.cpu
 
-
-
 Requested CPU core percentage
 
 
@@ -11407,6 +11437,8 @@ string
 
 
 ## valkey-operator\.operatorResources\.requests\.memory
+
+
 
 Requested memory
 
