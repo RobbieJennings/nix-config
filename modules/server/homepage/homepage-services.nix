@@ -319,7 +319,7 @@
                   {
                     Garage = {
                       icon = "sh-garage";
-                      href = "https://${config.garage.host}:3903/ui/";
+                      href = "https://${config.garage.host}/ui/";
                       siteMonitor = "http://garage.garage.svc.cluster.local:3900";
                       description = "S3 Compatible Block Storage";
                     };

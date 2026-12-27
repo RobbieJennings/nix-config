@@ -35,7 +35,7 @@
             };
             garage-admin = {
               port = 9087;
-              exposedPort = 3903;
+              exposedPort = 443;
               expose = {
                 default = false;
                 garage = true;
