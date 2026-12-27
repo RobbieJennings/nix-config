@@ -79,7 +79,7 @@
             apiVersion = "v1";
             kind = "Service";
             metadata = {
-              name = "adguard-home";
+              name = "adguard-home-dns";
               namespace = "adguard-home";
             };
             spec = {
@@ -100,6 +100,22 @@
                   targetPort = 53;
                   protocol = "UDP";
                 }
+              ];
+            };
+          }
+          {
+            apiVersion = "v1";
+            kind = "Service";
+            metadata = {
+              name = "adguard-home";
+              namespace = "adguard-home";
+            };
+            spec = {
+              type = "ClusterIP";
+              selector = {
+                app = "adguard-home";
+              };
+              ports = [
                 {
                   name = "web-setup";
                   port = 3000;

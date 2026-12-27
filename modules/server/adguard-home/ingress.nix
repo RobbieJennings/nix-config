@@ -116,7 +116,7 @@
                 name = "homelab";
                 namespace = "netbird";
               };
-              serviceRef.name = "adguard-home";
+              serviceRef.name = "adguard-home-dns";
               groups = [ { name = "Homelab"; } ];
             };
           }
