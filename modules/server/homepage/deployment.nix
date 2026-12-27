@@ -101,6 +101,22 @@
                           };
                         }
                         {
+                          name = "HOMEPAGE_VAR_ADGUARD_HOME_USERNAME";
+                          valueFrom.secretKeyRef = {
+                            name = "homepage-secrets";
+                            key = "ADGUARD_HOME_USERNAME";
+                            optional = true;
+                          };
+                        }
+                        {
+                          name = "HOMEPAGE_VAR_ADGUARD_HOME_PASSWORD";
+                          valueFrom.secretKeyRef = {
+                            name = "homepage-secrets";
+                            key = "ADGUARD_HOME_PASSWORD";
+                            optional = true;
+                          };
+                        }
+                        {
                           name = "HOMEPAGE_VAR_JELLYFIN_KEY";
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";

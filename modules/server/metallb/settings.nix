@@ -9,7 +9,7 @@
       options.metallb = {
         addresses = lib.mkOption {
           type = lib.types.listOf lib.types.str;
-          default = [ "192.168.1.200-192.168.1.210" ];
+          default = [ "192.168.1.200-192.168.1.220" ];
           description = "List of IP addresses for MetalLB's IP address pool.";
         };
       };

@@ -133,6 +133,22 @@
                       ];
                     };
                   }
+                  {
+                    "AdGuard Home" = {
+                      icon = "sh-adguard-home";
+                      href = "https://${config.adguard-home.host}";
+                      siteMonitor = "http://adguard-home.adguard-home.svc.cluster.local";
+                      description = "DNS Ad Blocking";
+                      widgets = [
+                        {
+                          type = "adguard";
+                          url = "http://adguard-home.adguard-home.svc.cluster.local";
+                          username = "{{HOMEPAGE_VAR_ADGUARD_HOME_USERNAME}}";
+                          password = "{{HOMEPAGE_VAR_ADGUARD_HOME_PASSWORD}}";
+                        }
+                      ];
+                    };
+                  }
                 ];
               }
               {

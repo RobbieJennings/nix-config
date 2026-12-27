@@ -18,6 +18,7 @@
           netbird.enable = true;
           k3s.enable = true;
           cert-manager.enable = true;
+          adguard-home.enable = true;
           homepage.enable = true;
           longhorn.enable = true;
           garage.enable = true;

@@ -1,4 +1,277 @@
+## adguard-home\.enable
+
+
+
+Whether to enable AdGuard Home deployment on k3s\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/default\.nix](../modules/server/adguard-home/default.nix)
+
+
+
+## adguard-home\.adguardHomeVolumeSize
+
+Volume size for AdGuard Home
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"5Gi"
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/persistence\.nix](../modules/server/adguard-home/persistence.nix)
+
+
+
+## adguard-home\.host
+
+
+
+Hostname for AdGuard Home
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"adguard-home.homelab.robbiejennings.com"
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/ingress\.nix](../modules/server/adguard-home/ingress.nix)
+
+
+
+## adguard-home\.loadBalancerDnsPort
+
+
+
+MetalLB DNS port for AdGuard Home
+
+
+
+*Type:*
+signed integer
+
+
+
+*Default:*
+
+```nix
+53
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/services\.nix](../modules/server/adguard-home/services.nix)
+
+
+
+## adguard-home\.loadBalancerHttpPort
+
+
+
+MetalLB AdGuard Home web dashboard
+
+
+
+*Type:*
+signed integer
+
+
+
+*Default:*
+
+```nix
+80
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/services\.nix](../modules/server/adguard-home/services.nix)
+
+
+
+## adguard-home\.loadBalancerIP
+
+
+
+MetalLB IP address for AdGuard Home DNS
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"192.168.1.211"
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/services\.nix](../modules/server/adguard-home/services.nix)
+
+
+
+## adguard-home\.loadBalancerWebSetupPort
+
+
+
+MetalLB AdGuard Home initial web setup port
+
+
+
+*Type:*
+signed integer
+
+
+
+*Default:*
+
+```nix
+3000
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/services\.nix](../modules/server/adguard-home/services.nix)
+
+
+
+## adguard-home\.resources
+
+
+
+Resource profile for AdGuard Home
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "500m";
+    memory = "256Mi";
+  };
+  requests = {
+    cpu = "25m";
+    memory = "64Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/deployment\.nix](../modules/server/adguard-home/deployment.nix)
+
+
+
+## adguard-home\.resources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/adguard-home/deployment\.nix](../modules/server/adguard-home/deployment.nix)
+
+
+
+## adguard-home\.resources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/adguard-home/deployment\.nix](../modules/server/adguard-home/deployment.nix)
+
+
+
+## adguard-home\.resources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/adguard-home/deployment\.nix](../modules/server/adguard-home/deployment.nix)
+
+
+
+## adguard-home\.resources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/adguard-home/deployment\.nix](../modules/server/adguard-home/deployment.nix)
+
+
+
 ## audio\.enable
+
+
 
 Whether to enable audio using pipewire\.
 
@@ -2062,8 +2335,6 @@ true
 
 ## garage\.dataVolumeSize
 
-
-
 Volume size for Garage data
 
 
@@ -2310,6 +2581,8 @@ string
 
 
 ## garage\.resources\.requests\.memory
+
+
 
 Requested memory
 
@@ -4375,8 +4648,6 @@ submodule
 
 ## media-server\.calibre-web-automated\.resources\.limits\.cpu
 
-
-
 CPU core percentage limit
 
 
@@ -4607,6 +4878,8 @@ string
 
 
 ## media-server\.flaresolverr\.resources\.requests\.cpu
+
+
 
 Requested CPU core percentage
 
@@ -6557,7 +6830,7 @@ list of string
 
 ```nix
 [
-  "192.168.1.200-192.168.1.210"
+  "192.168.1.200-192.168.1.220"
 ]
 ```
 
@@ -6631,8 +6904,6 @@ true
 
 
 ## monitoring\.alloy\.host
-
-
 
 Hostname for Alloy
 
@@ -6880,6 +7151,8 @@ string
 
 
 ## monitoring\.grafana\.loadBalancerIP
+
+
 
 MetalLB IP address for Grafana
 
@@ -8757,8 +9030,6 @@ string
 
 ## nextcloud\.collaboraResources\.requests\.memory
 
-
-
 Requested memory
 
 
@@ -8997,6 +9268,8 @@ string
 
 
 ## nextcloud\.nextcloudResources
+
+
 
 Resource profile for Nextcloud
 
@@ -10155,6 +10428,38 @@ true
 
 
 
+## secrets\.adguard-home\.enable
+
+
+
+Whether to enable AdGuard Home login secrets\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/adguard-home/secrets\.nix](../modules/server/adguard-home/secrets.nix)
+
+
+
 ## secrets\.authorizedKeys\.enable
 
 
@@ -11172,8 +11477,6 @@ package
 
 ## theme\.fonts\.interface\.name
 
-
-
 The name to use for the interface font
 
 
@@ -11423,6 +11726,8 @@ string
 
 
 ## valkey-operator\.operatorResources\.requests\.cpu
+
+
 
 Requested CPU core percentage
 

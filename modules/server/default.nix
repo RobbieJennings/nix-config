@@ -20,6 +20,7 @@
         self.modules.nixos.valkey-operator
         self.modules.nixos.node-feature-discovery
         self.modules.nixos.cert-manager
+        self.modules.nixos.adguard-home
         self.modules.nixos.intel-device-plugins
         self.modules.nixos.monitoring
         self.modules.nixos.nextcloud
@@ -42,6 +43,7 @@
           valkey-operator.enable = lib.mkDefault true;
           node-feature-discovery.enable = lib.mkDefault true;
           cert-manager.enable = lib.mkDefault true;
+          adguard-home.enable = lib.mkDefault true;
           intel-device-plugins.enable = lib.mkDefault true;
           monitoring.enable = lib.mkDefault true;
           nextcloud.enable = lib.mkDefault true;

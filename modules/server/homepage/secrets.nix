@@ -51,6 +51,10 @@
                     FRESHRSS_USERNAME = config.sops.placeholder."freshrss/username";
                     FRESHRSS_PASSWORD = config.sops.placeholder."freshrss/password";
                   }
+                  // lib.optionalAttrs (config.adguard-home.enable && config.secrets.adguard-home.enable) {
+                    ADGUARD_HOME_USERNAME = config.sops.placeholder."adguard-home/username";
+                    ADGUARD_HOME_PASSWORD = config.sops.placeholder."adguard-home/password";
+                  }
                   // lib.optionalAttrs (config.media-server.seerr.enable && config.secrets.media-server.enable) {
                     SEERR_KEY = config.sops.placeholder."seerr/key";
                   }
