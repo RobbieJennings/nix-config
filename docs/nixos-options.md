@@ -11004,6 +11004,38 @@ true
 
 
 
+## secrets\.vaultwarden\.enable
+
+
+
+Whether to enable vaultwarden secrets\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/secrets\.nix](../modules/server/vaultwarden/secrets.nix)
+
+
+
 ## server\.resources\.profiles
 
 
@@ -11437,8 +11469,6 @@ string
 
 ## theme\.fonts\.interface
 
-
-
 The font to use for the interface
 
 
@@ -11476,6 +11506,8 @@ package
 
 
 ## theme\.fonts\.interface\.name
+
+
 
 The name to use for the interface font
 
@@ -11754,6 +11786,255 @@ string
 
 *Declared by:*
  - [modules/server/database/valkey-operator\.nix](../modules/server/database/valkey-operator.nix)
+
+
+
+## vaultwarden\.enable
+
+
+
+Whether to enable Vaultwarden deployment on k3s\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/default\.nix](../modules/server/vaultwarden/default.nix)
+
+
+
+## vaultwarden\.host
+
+
+
+Hostname for Vaultwarden
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"vaultwarden.homelab.robbiejennings.com"
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/ingress\.nix](../modules/server/vaultwarden/ingress.nix)
+
+
+
+## vaultwarden\.loadBalancerIP
+
+
+
+MetalLB IP address for Vaultwarden
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"192.168.1.212"
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/services\.nix](../modules/server/vaultwarden/services.nix)
+
+
+
+## vaultwarden\.loadBalancerPort
+
+
+
+MetalLB port for Vaultwarden
+
+
+
+*Type:*
+signed integer
+
+
+
+*Default:*
+
+```nix
+80
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/services\.nix](../modules/server/vaultwarden/services.nix)
+
+
+
+## vaultwarden\.resources
+
+
+
+Resource profile for Vaultwarden
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "1000m";
+    memory = "512Mi";
+  };
+  requests = {
+    cpu = "20m";
+    memory = "128Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/deployment\.nix](../modules/server/vaultwarden/deployment.nix)
+
+
+
+## vaultwarden\.resources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/vaultwarden/deployment\.nix](../modules/server/vaultwarden/deployment.nix)
+
+
+
+## vaultwarden\.resources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/vaultwarden/deployment\.nix](../modules/server/vaultwarden/deployment.nix)
+
+
+
+## vaultwarden\.resources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/vaultwarden/deployment\.nix](../modules/server/vaultwarden/deployment.nix)
+
+
+
+## vaultwarden\.resources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/vaultwarden/deployment\.nix](../modules/server/vaultwarden/deployment.nix)
+
+
+
+## vaultwarden\.signupsAllowed
+
+
+
+Allow new user registrations
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/deployment\.nix](../modules/server/vaultwarden/deployment.nix)
+
+
+
+## vaultwarden\.vaultwardenVolumeSize
+
+
+
+Volume size for Vaultwarden
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"5Gi"
+```
+
+*Declared by:*
+ - [modules/server/vaultwarden/persistence\.nix](../modules/server/vaultwarden/persistence.nix)
 
 
 

@@ -134,19 +134,11 @@
                     };
                   }
                   {
-                    "AdGuard Home" = {
-                      icon = "sh-adguard-home";
-                      href = "https://${config.adguard-home.host}";
-                      siteMonitor = "http://adguard-home.adguard-home.svc.cluster.local";
-                      description = "DNS Ad Blocking";
-                      widgets = [
-                        {
-                          type = "adguard";
-                          url = "http://adguard-home.adguard-home.svc.cluster.local";
-                          username = "{{HOMEPAGE_VAR_ADGUARD_HOME_USERNAME}}";
-                          password = "{{HOMEPAGE_VAR_ADGUARD_HOME_PASSWORD}}";
-                        }
-                      ];
+                    Vaultwarden = {
+                      icon = "sh-vaultwarden";
+                      href = "https://${config.vaultwarden.host}";
+                      siteMonitor = "http://vaultwarden.vaultwarden.svc.cluster.local/alive";
+                      description = "Password Management";
                     };
                   }
                 ];
@@ -269,6 +261,22 @@
               }
               {
                 Infrastructure = [
+                  {
+                    "AdGuard Home" = {
+                      icon = "sh-adguard-home";
+                      href = "https://${config.adguard-home.host}";
+                      siteMonitor = "http://adguard-home.adguard-home.svc.cluster.local";
+                      description = "DNS Ad Blocking";
+                      widgets = [
+                        {
+                          type = "adguard";
+                          url = "http://adguard-home.adguard-home.svc.cluster.local";
+                          username = "{{HOMEPAGE_VAR_ADGUARD_HOME_USERNAME}}";
+                          password = "{{HOMEPAGE_VAR_ADGUARD_HOME_PASSWORD}}";
+                        }
+                      ];
+                    };
+                  }
                   {
                     Grafana = {
                       icon = "sh-grafana";
