@@ -13,7 +13,7 @@
       options.linkwarden = {
         resources = lib.mkOption {
           type = self.lib.types.resourceProfile;
-          default = config.server.resources.profiles.appSmall;
+          default = config.server.resources.profiles.appLarge;
           description = "Resource profile for Linkwarden";
         };
         signupsAllowed = lib.mkOption {
