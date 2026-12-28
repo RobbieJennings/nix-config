@@ -55,6 +55,9 @@
                     ADGUARD_HOME_USERNAME = config.sops.placeholder."adguard-home/username";
                     ADGUARD_HOME_PASSWORD = config.sops.placeholder."adguard-home/password";
                   }
+                  // lib.optionalAttrs (config.linkwarden.enable && config.secrets.linkwarden.enable) {
+                    LINKWARDEN_KEY = config.sops.placeholder."linkwarden/key";
+                  }
                   // lib.optionalAttrs (config.media-server.seerr.enable && config.secrets.media-server.enable) {
                     SEERR_KEY = config.sops.placeholder."seerr/key";
                   }

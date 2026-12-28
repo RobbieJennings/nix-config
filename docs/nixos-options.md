@@ -3867,9 +3867,675 @@ true
 
 
 
+## linkwarden\.enable
+
+
+
+Whether to enable Linkwarden deployment on k3s\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/default\.nix](../modules/server/linkwarden/default.nix)
+
+
+
+## linkwarden\.barmanResources
+
+
+
+Resource profile for Linkwarden’s Barman backup sidecar
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "500m";
+    memory = "256Mi";
+  };
+  requests = {
+    cpu = "25m";
+    memory = "64Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.barmanResources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.barmanResources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.barmanResources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.barmanResources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.host
+
+
+
+Hostname for Linkwarden
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"linkwarden.homelab.robbiejennings.com"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/ingress\.nix](../modules/server/linkwarden/ingress.nix)
+
+
+
+## linkwarden\.initdb\.enable
+
+
+
+Whether to enable initialize fresh postgres database for Linkwarden\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.linkwardenVolumeSize
+
+
+
+Volume size for Linkwarden application data
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"10Gi"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/persistence\.nix](../modules/server/linkwarden/persistence.nix)
+
+
+
+## linkwarden\.loadBalancerIP
+
+
+
+MetalLB IP address for Linkwarden
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"192.168.1.213"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/services\.nix](../modules/server/linkwarden/services.nix)
+
+
+
+## linkwarden\.loadBalancerPort
+
+
+
+MetalLB port for Linkwarden
+
+
+
+*Type:*
+signed integer
+
+
+
+*Default:*
+
+```nix
+3000
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/services\.nix](../modules/server/linkwarden/services.nix)
+
+
+
+## linkwarden\.meilisearchResources
+
+
+
+Resource profile for Linkwarden’s Meilisearch instance
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "1000m";
+    memory = "512Mi";
+  };
+  requests = {
+    cpu = "20m";
+    memory = "128Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/meilisearch\.nix](../modules/server/linkwarden/meilisearch.nix)
+
+
+
+## linkwarden\.meilisearchResources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/meilisearch\.nix](../modules/server/linkwarden/meilisearch.nix)
+
+
+
+## linkwarden\.meilisearchResources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/meilisearch\.nix](../modules/server/linkwarden/meilisearch.nix)
+
+
+
+## linkwarden\.meilisearchResources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/meilisearch\.nix](../modules/server/linkwarden/meilisearch.nix)
+
+
+
+## linkwarden\.meilisearchResources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/meilisearch\.nix](../modules/server/linkwarden/meilisearch.nix)
+
+
+
+## linkwarden\.meilisearchVolumeSize
+
+
+
+Volume size for Linkwarden Meilisearch data
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"5Gi"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/persistence\.nix](../modules/server/linkwarden/persistence.nix)
+
+
+
+## linkwarden\.postgresBackupServerName
+
+
+
+Name of Barman backup server (must change before each restore)
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"linkwarden-postgres-backup-1"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresResources
+
+
+
+Resource profile for Linkwarden’s CNPG database
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "1000m";
+    memory = "512Mi";
+  };
+  requests = {
+    cpu = "20m";
+    memory = "128Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresResources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresResources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresResources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresResources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresSourceServerName
+
+
+
+Name of Barman source server (must match previous backup server name)
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"linkwarden-postgres-backup-0"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/postgres\.nix](../modules/server/linkwarden/postgres.nix)
+
+
+
+## linkwarden\.postgresVolumeSize
+
+
+
+Volume size for Linkwarden PostgreSQL database
+
+
+
+*Type:*
+string
+
+
+
+*Default:*
+
+```nix
+"8Gi"
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/persistence\.nix](../modules/server/linkwarden/persistence.nix)
+
+
+
+## linkwarden\.resources
+
+
+
+Resource profile for Linkwarden
+
+
+
+*Type:*
+submodule
+
+
+
+*Default:*
+
+```nix
+{
+  limits = {
+    cpu = "1000m";
+    memory = "512Mi";
+  };
+  requests = {
+    cpu = "20m";
+    memory = "128Mi";
+  };
+}
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/deployment\.nix](../modules/server/linkwarden/deployment.nix)
+
+
+
+## linkwarden\.resources\.limits\.cpu
+
+
+
+CPU core percentage limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/deployment\.nix](../modules/server/linkwarden/deployment.nix)
+
+
+
+## linkwarden\.resources\.limits\.memory
+
+
+
+Memory limit
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/deployment\.nix](../modules/server/linkwarden/deployment.nix)
+
+
+
+## linkwarden\.resources\.requests\.cpu
+
+
+
+Requested CPU core percentage
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/deployment\.nix](../modules/server/linkwarden/deployment.nix)
+
+
+
+## linkwarden\.resources\.requests\.memory
+
+
+
+Requested memory
+
+
+
+*Type:*
+string
+
+*Declared by:*
+ - [modules/server/linkwarden/deployment\.nix](../modules/server/linkwarden/deployment.nix)
+
+
+
+## linkwarden\.signupsAllowed
+
+
+
+Allow new user registrations
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/deployment\.nix](../modules/server/linkwarden/deployment.nix)
+
+
+
 ## localisation\.enable
-
-
 
 Whether to enable localisation settings for Dublin\.
 
@@ -4647,6 +5313,8 @@ submodule
 
 
 ## media-server\.calibre-web-automated\.resources\.limits\.cpu
+
+
 
 CPU core percentage limit
 
@@ -6164,8 +6832,6 @@ signed integer
 
 ## media-server\.shelfmark\.resources
 
-
-
 Resource profile for Shelfmark
 
 
@@ -6904,6 +7570,8 @@ true
 
 
 ## monitoring\.alloy\.host
+
+
 
 Hostname for Alloy
 
@@ -8329,8 +8997,6 @@ string
 
 ## monitoring\.prometheus\.thanosCompactorVolumeSize
 
-
-
 Volume size for Prometheus’s Thanos compactor
 
 
@@ -9029,6 +9695,8 @@ string
 
 
 ## nextcloud\.collaboraResources\.requests\.memory
+
+
 
 Requested memory
 
@@ -10398,8 +11066,6 @@ true
 
 ## secrets\.enable
 
-
-
 Whether to enable importing secrets using sops-nix\.
 
 
@@ -10745,6 +11411,38 @@ true
 
 *Declared by:*
  - [modules/server/k3s\.nix](../modules/server/k3s.nix)
+
+
+
+## secrets\.linkwarden\.enable
+
+
+
+Whether to enable Linkwarden secrets\.
+
+
+
+*Type:*
+boolean
+
+
+
+*Default:*
+
+```nix
+false
+```
+
+
+
+*Example:*
+
+```nix
+true
+```
+
+*Declared by:*
+ - [modules/server/linkwarden/secrets\.nix](../modules/server/linkwarden/secrets.nix)
 
 
 
@@ -11468,6 +12166,8 @@ string
 
 
 ## theme\.fonts\.interface
+
+
 
 The font to use for the interface
 

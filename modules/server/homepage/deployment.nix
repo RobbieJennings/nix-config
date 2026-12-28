@@ -117,6 +117,14 @@
                           };
                         }
                         {
+                          name = "HOMEPAGE_VAR_LINKWARDEN_KEY";
+                          valueFrom.secretKeyRef = {
+                            name = "homepage-secrets";
+                            key = "LINKWARDEN_KEY";
+                            optional = true;
+                          };
+                        }
+                        {
                           name = "HOMEPAGE_VAR_JELLYFIN_KEY";
                           valueFrom.secretKeyRef = {
                             name = "homepage-secrets";

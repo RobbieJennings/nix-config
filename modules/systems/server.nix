@@ -20,6 +20,7 @@
           cert-manager.enable = true;
           adguard-home.enable = true;
           vaultwarden.enable = true;
+          linkwarden.enable = true;
           homepage.enable = true;
           longhorn.enable = true;
           garage.enable = true;

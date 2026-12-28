@@ -134,11 +134,18 @@
                     };
                   }
                   {
-                    Vaultwarden = {
-                      icon = "sh-vaultwarden";
-                      href = "https://${config.vaultwarden.host}";
-                      siteMonitor = "http://vaultwarden.vaultwarden.svc.cluster.local/alive";
-                      description = "Password Management";
+                    Linkwarden = {
+                      icon = "sh-linkwarden";
+                      href = "https://${config.linkwarden.host}";
+                      siteMonitor = "http://linkwarden.linkwarden.svc.cluster.local";
+                      description = "Bookmark Management";
+                      widgets = [
+                        {
+                          type = "linkwarden";
+                          url = "http://linkwarden.linkwarden.svc.cluster.local";
+                          key = "{{HOMEPAGE_VAR_LINKWARDEN_KEY}}";
+                        }
+                      ];
                     };
                   }
                 ];
@@ -330,6 +337,14 @@
                       href = "https://${config.garage.host}/ui/";
                       siteMonitor = "http://garage.garage.svc.cluster.local:3900";
                       description = "S3 Compatible Block Storage";
+                    };
+                  }
+                  {
+                    Vaultwarden = {
+                      icon = "sh-vaultwarden";
+                      href = "https://${config.vaultwarden.host}";
+                      siteMonitor = "http://vaultwarden.vaultwarden.svc.cluster.local/alive";
+                      description = "Password Management";
                     };
                   }
                   {
