@@ -4432,12 +4432,12 @@ submodule
 ```nix
 {
   limits = {
-    cpu = "1000m";
-    memory = "512Mi";
+    cpu = "2000m";
+    memory = "2Gi";
   };
   requests = {
-    cpu = "20m";
-    memory = "128Mi";
+    cpu = "100m";
+    memory = "512Mi";
   };
 }
 ```

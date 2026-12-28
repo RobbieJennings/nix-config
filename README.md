@@ -53,6 +53,7 @@
 - 🪣 [Forgejo](https://forgejo.org)
 - ☁️ [Nextcloud](https://nextcloud.com)
 - 📷 [Immich](https://immich.app)
+- 🔖 [Linkwarken](https://linkwarden.app)
 - 📰 [FreshRSS](https://freshrss.org)
 - 📼 [Jellyfin](https://jellyfin.org)
 - 📖 [Calibre-Web-Automated](https://github.com/crocodilestick/calibre-web-automated)
