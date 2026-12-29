@@ -29,19 +29,19 @@
                 {
                   Services = {
                     style = "row";
-                    columns = 2;
+                    columns = 4;
                   };
                 }
                 {
                   Downloads = {
                     style = "row";
-                    columns = 2;
+                    columns = 4;
                   };
                 }
                 {
                   Infrastructure = {
                     style = "row";
-                    columns = 2;
+                    columns = 4;
                   };
                 }
               ];
