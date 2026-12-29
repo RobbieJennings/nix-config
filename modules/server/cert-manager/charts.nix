@@ -9,8 +9,8 @@
       certManagerChart = {
         name = "cert-manager";
         repo = "oci://quay.io/jetstack/charts/cert-manager";
-        version = "v1.21.2";
-        hash = "sha256-c6VuFyjt1smfHzEIJhjDJZ0nmna369PUvcVHXCRC00o=";
+        version = "v1.22.0";
+        hash = "sha256-Migqd3rWpXGZYNyXkod1IL+iCd1TROJ/ZChg8ovRkwE=";
       };
     in
     {
