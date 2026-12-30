@@ -10,9 +10,9 @@
       radarrImages = {
         radarrImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/radarr";
-          imageDigest = "sha256:ea6822c956d26db648b237919f41340318f32e5b7dcc4ba702cf256a0f5f3c12";
-          hash = "sha256-gB0EwhkcwYzSGtJGLN4+ZctXcHPC8uh8DgyaFba2T5E=";
-          finalImageTag = "6.4.4.10685-ls321";
+          imageDigest = "sha256:19c62708aa10459ab1a71261e0b3d4827f619a08a6b0d9b10deea854b587f25a";
+          hash = "sha256-Fazlpfpi0W5KzxDxrhpQdnB3GBVfNaDDEulmO4pW3d4=";
+          finalImageTag = "7.1.2.11103-ls333";
           arch = "amd64";
         };
       };
