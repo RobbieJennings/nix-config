@@ -10,9 +10,9 @@
       calibreWebAutomatedImages = {
         calibreWebAutomatedImage = pkgs.dockerTools.pullImage {
           imageName = "crocodilestick/calibre-web-automated";
-          imageDigest = "sha256:5e00373854247750cc3e4479b492ae09293ff5e06ed10177f226634d97888679";
-          hash = "sha256-BC8oAA0aZ49IWGNwRFBPo42nSfhF1xx/HD0Xz7TPO8Q=";
-          finalImageTag = "v4.0.8";
+          imageDigest = "sha256:96b653d693a644ef3d6daae5705b363df7db859ba0cc9c486467ee0c96262dec";
+          hash = "sha256-Al8gS40qIDMKpzH8/K+veq/4u+p6POrScC95E8RaS1A=";
+          finalImageTag = "v5.0.0";
           arch = "amd64";
         };
       };
