@@ -9,8 +9,8 @@
       longhornChart = {
         name = "longhorn";
         repo = "https://charts.longhorn.io";
-        version = "1.13.0";
-        hash = "sha256-5X8BDSqLzw2luLA//s9Jxbw13cJmNYjOjyK3VnthM+0=";
+        version = "1.13.1";
+        hash = "sha256-jx/OaVnLb9kAIT1WormuOXZDAr/CbwjfboHRLH+DT00=";
       };
     in
     {

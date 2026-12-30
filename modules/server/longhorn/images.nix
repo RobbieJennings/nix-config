@@ -10,79 +10,79 @@
       longhornImages = {
         csiAttacherImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/csi-attacher";
-          imageDigest = "sha256:fef34c2d823b78da7d6c29fdf0f80d236293b0ac06944d14e8c366add880a4c8";
-          hash = "sha256-7fNB7q9Er6Kt+h9CpKkWc5q2vTFh7P/20RvFwJFVJwg=";
-          finalImageTag = "v4.13.0";
+          imageDigest = "sha256:636220028d0d9237af3e81d1d19d3ca2b2def1563b0619ade4f80437403a72c7";
+          hash = "sha256-NZLh7yRFyXJh3C1dutDi8K4MCHfSAYzgNEBYVDsbe0U=";
+          finalImageTag = "v4.13.1-20261210";
           arch = "amd64";
         };
         csiNodeDriverRegistrarImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/csi-node-driver-registrar";
-          imageDigest = "sha256:085f63e62fea391734f5668d9cbb20ac8788a8e7faea83ce2c994f0cc1834fce";
-          hash = "sha256-G3o/PNGbulTUJRV6Y5JN8PrZhZjlQAAArkmqKwtSs9M=";
-          finalImageTag = "v2.18.0";
+          imageDigest = "sha256:3bf669e6d40f92a84696454036129693fe91d9a2678fab4ee122f358d4039bdc";
+          hash = "sha256-zYyYh6epqB05xTWCz4jMq1/CNxs9h0T1ZcwtmmDb1LQ=";
+          finalImageTag = "v2.18.1-20261210";
           arch = "amd64";
         };
         csiProvisionerImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/csi-provisioner";
-          imageDigest = "sha256:2d2694540109d2e8887f62a0bc711aca8d3033e52dddf1c39bb5c65600d9c5af";
-          hash = "sha256-cCLgyH9NklND+2eo1YbLnumPhfh7BEEkpmwkvs9ZnJM=";
-          finalImageTag = "v6.3.0";
+          imageDigest = "sha256:b31cce2b41b8871bb3f59a64d69a508b4f51ac5792a810842cb80e004b5bf558";
+          hash = "sha256-FioGOJoGuOfYw/ZKzVcCzdy27uj++XpLUW7KS1G+Fgo=";
+          finalImageTag = "v6.4.1-20261210";
           arch = "amd64";
         };
         csiResizerImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/csi-resizer";
-          imageDigest = "sha256:63d0aef25114d4a682b25afa6d9623a3cfcc19aca910269124408476bbe2c6fd";
-          hash = "sha256-jpdQ4qN6cuWMN8chSGDbQ0GRiswmMmlF4e5TX+wTdfE=";
-          finalImageTag = "v2.2.1";
+          imageDigest = "sha256:92fdd70b7a1dd0abec56e60a484a1a3de0aaef4e8360bd516d8366596202a746";
+          hash = "sha256-VkarSD8v+K37yTBvMcwDjUq6+h11am/Y4AY6LQP5v8k=";
+          finalImageTag = "v2.3.1-20261210";
           arch = "amd64";
         };
         csiSnapshotterImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/csi-snapshotter";
-          imageDigest = "sha256:2bca9ac55170efa61dc50e5cc8d9550373db2e3e5161d82d3fdaac5c25150360";
-          hash = "sha256-vhpFElDccyMVGB4XtiZ04iT8mbaW88FzEn/Ccc+ZlhE=";
-          finalImageTag = "v8.6.0";
+          imageDigest = "sha256:97b8c8e099ae4609a0ba678c9237ac0a7b892431ef4417041966be0b71e05bb3";
+          hash = "sha256-4EHNAuzwRDb+t1dIMnUgr/ccUj18a++ud1geO1C/o2E=";
+          finalImageTag = "v8.7.1-20261210";
           arch = "amd64";
         };
         csiLivenessProbeImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/livenessprobe";
-          imageDigest = "sha256:d1199b77452bfc11cfc62feb8a266758fe8d72953e97faac8065941e3767f1a3";
-          hash = "sha256-IDAapl0yUAZq9UmftCFrkX7tjYEB+S7Nzteil6B18pE=";
-          finalImageTag = "v2.20.0";
+          imageDigest = "sha256:a2f279bac96ebefc6268ae78e2e593bc09e11e60a3bb96112398fb89624b6913";
+          hash = "sha256-nLI7GknL6FO1L6y+jaaZWCEC0NNctEVMZxyXheEFBcc=";
+          finalImageTag = "v2.20.1-20261210";
           arch = "amd64";
         };
         longhornEngineImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/longhorn-engine";
-          imageDigest = "sha256:b0cc5090889d57705acd69c5106492992e84560170ac3bec4a1cc8dd3fe83ca6";
-          hash = "sha256-4NSQfj+z5CFxxAyisw0kKyoWZgPACYOq4/CgJ2XQrdY=";
-          finalImageTag = "v1.13.0";
+          imageDigest = "sha256:292e7aedc43c47c5a8d2625b8ec84287cce455c1d864c8a869d0a10b38d0342d";
+          hash = "sha256-FzpEBoGp24/aJ1l39PSG1cEB3IAaUyC9iDbwGLRtNiE=";
+          finalImageTag = "v1.13.1";
           arch = "amd64";
         };
         longhornInstanceManagerImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/longhorn-instance-manager";
-          imageDigest = "sha256:fc9e1c15e81988b04c146866ce7010b6df3a70f88302809bf53e19b27d1658a3";
-          hash = "sha256-m/d98c6o9pJf3kwO4g0MwDv4rrQrss46qdFvCCl2NoE=";
-          finalImageTag = "v1.13.0";
+          imageDigest = "sha256:3525ad5b64c8de32d8d2f72a0660884140c4ea21adc0a6913f910cb7ae0475ce";
+          hash = "sha256-W1hBwyLDdFkssQ2QmJiLxrzd7mV/WLU1pz5CkJ1L+qw=";
+          finalImageTag = "v1.13.1";
           arch = "amd64";
         };
         longhornManagerImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/longhorn-manager";
-          imageDigest = "sha256:7372f3c59239e9a67c0017b3af32fabdf08c4dcc0631140161da9a47e3b142f0";
-          hash = "sha256-y+kQF/ZD/OhxH/ykmwenzGkKVYCl7eg0I+JUkzILFXE=";
-          finalImageTag = "v1.13.0";
+          imageDigest = "sha256:3f09dedea6a8615ec696c934361d0c152494d1e6336da92e1f90d748b20e5ff9";
+          hash = "sha256-LCEeWGdakEIg72MhskbpPtYGH8p46l5xDjnfHqOGtZ0=";
+          finalImageTag = "v1.13.1";
           arch = "amd64";
         };
         longhornShareManagerImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/longhorn-share-manager";
-          imageDigest = "sha256:53950f78b7af38b8a943c298cd3020622191a4661a13036f69d83c154cc8690d";
-          hash = "sha256-N4NLHZbP6CRJiaIu/7OuuTxoiGBbzkLgmGDbXJ5vXKA=";
-          finalImageTag = "v1.13.0";
+          imageDigest = "sha256:54a09fa3b02e19e6307ac2aaf7f6f03bd6b7ed0924efd45b8b2c7be72290ecba";
+          hash = "sha256-liySM0+sQSLCc2U+VWGY/o+3R0AUA6RCi8cUy4ADH4g=";
+          finalImageTag = "v1.13.1";
           arch = "amd64";
         };
         longhornUiImage = pkgs.dockerTools.pullImage {
           imageName = "longhornio/longhorn-ui";
-          imageDigest = "sha256:f22fb0254ae50195c1635ce428dfae26375956b3d7bd39640fae8fe33a236023";
-          hash = "sha256-PjI+Xeos9J4Js2XnAU1XaapdIcwLiOZtFxZFkPuHbZc=";
-          finalImageTag = "v1.13.0";
+          imageDigest = "sha256:9fd7f90c9fbd2720b7ca8787833a10199271edae51b2cb4c8efd8e45daa87c97";
+          hash = "sha256-MsnAa05QVFQUKOtlQGtgO3oKnDjMu8ro9hftNNYk8/8=";
+          finalImageTag = "v1.13.1";
           arch = "amd64";
         };
       };
