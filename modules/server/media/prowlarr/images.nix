@@ -10,9 +10,9 @@
       prowlarrImages = {
         prowlarrImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/prowlarr";
-          imageDigest = "sha256:f9151e5bc1025c6d0a630d503210cdcb6bb55a7cc098562609d96a408d838902";
-          hash = "sha256-XM8R2hmuA+OXKA+zLyYqFd6KWj3rEpMI7tVoR/Mt0jQ=";
-          finalImageTag = "2.6.5.5623-ls163";
+          imageDigest = "sha256:e89b1e7cabe90c1764742170febaaf01bb8feb2e59c1bbcdb76a3db20fd33c3f";
+          hash = "sha256-N+GBW4qVn/e0p/icC2G+aVmbyhQE4EnPXX56lH7H6Qg=";
+          finalImageTag = "3.2.1.5871-ls174";
           arch = "amd64";
         };
       };
