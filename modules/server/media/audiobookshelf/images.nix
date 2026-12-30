@@ -10,9 +10,9 @@
       audiobookshelfImages = {
         audiobookshelfImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/advplyr/audiobookshelf";
-          imageDigest = "sha256:b897c33f05972fb1bf484f7487bc878fa91ec8691335c1db6e2929c3a7658efa";
-          hash = "sha256-yNWGvI0+W91r8wl63zK/ebdWFrwmR/3+KsUABmluksI=";
-          finalImageTag = "2.37.2";
+          imageDigest = "sha256:75bb72d40f0bc36791f24c3a1aef95cd4ddab3e1e39ad5eab9ea4fca91a9ef69";
+          hash = "sha256-yF7UjVcrRuGcUVHJJFym8OniiPl2CFlVxIGzmx3gdwg=";
+          finalImageTag = "3.0.1";
           arch = "amd64";
         };
       };
