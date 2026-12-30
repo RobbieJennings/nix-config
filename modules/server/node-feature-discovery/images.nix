@@ -10,9 +10,9 @@
       nodeFeatureDiscoveryImages = {
         nodeFeatureDiscoveryImage = pkgs.dockerTools.pullImage {
           imageName = "registry.k8s.io/nfd/node-feature-discovery";
-          imageDigest = "sha256:3f600513a463712aaab33cf525e20be0b5718e57da50d0ac2e092b86bcfc4812";
-          hash = "sha256-qJPEuIuUrhbU3V/Idclab46l6fMoXJC5X4UhsjSozlk=";
-          finalImageTag = "v0.20.0";
+          imageDigest = "sha256:6fc5c9af9176e1acb5ce57a4a1d0c0d3eb25cd34f5bdd0efefebf0efe45a8379";
+          hash = "sha256-lb/te9GW6lt3Yrh+NWCmel6MJ70YfMiaAycUsG52nuo=";
+          finalImageTag = "v0.20.1";
           arch = "amd64";
         };
       };
