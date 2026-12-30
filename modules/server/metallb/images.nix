@@ -10,16 +10,16 @@
       metallbImages = {
         controllerImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/metallb/controller";
-          imageDigest = "sha256:f51ab515de9ccd20dc3dccb093e48df8adddac019326c456f449e55ba91b6420";
-          hash = "sha256-xMUYC0LdL0WR3lJHAfRcd70v4AXr3xW3IJaaYm1P9fo=";
-          finalImageTag = "v0.16.1";
+          imageDigest = "sha256:34a6f107f29c4fc6e9d084a7f3bdb781aae7b5ee2b534195a2775ab68c09c503";
+          hash = "sha256-+QO/3S86IkeQ33/rCMqAjxjZEhe164zKJsH7rqHKkYU=";
+          finalImageTag = "v0.16.2";
           arch = "amd64";
         };
         speakerImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/metallb/speaker";
-          imageDigest = "sha256:16561e96531e1852d5c229ad7fae6e994dcfa983ff7f4de6b6208b34a4e2ddbc";
-          hash = "sha256-8Zt86xIoSeF3TkftWQjKioIDQOB7KTArbzDTU40gxG0=";
-          finalImageTag = "v0.16.1";
+          imageDigest = "sha256:01666518b091a6651d68891c802db84b2219495d7e0e41c2e61c46f9976be231";
+          hash = "sha256-iew8up5+OHMX7Whh4xeIGUgo/W/CNtXBHHawGU8BpG8=";
+          finalImageTag = "v0.16.2";
           arch = "amd64";
         };
       };

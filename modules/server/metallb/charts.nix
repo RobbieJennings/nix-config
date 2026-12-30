@@ -9,8 +9,8 @@
       metallbChart = {
         name = "metallb";
         repo = "https://metallb.github.io/metallb";
-        version = "0.16.1";
-        hash = "sha256-+wa7WE/LeFbxVzOypqKv9bYbXDUGh+NBwWOuJKWTitw=";
+        version = "0.16.2";
+        hash = "sha256-lmZ6gQvfm50ebTIK8WpOZsY7pWMBvCEAXmRc16HCmKQ=";
       };
     in
     {
