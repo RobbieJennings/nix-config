@@ -63,9 +63,7 @@ edit-secret secret:
 # Generate docs
 # Usage: $ just docs
 docs:
-  mkdir -p docs
-  nix build .#nixos-options-doc && cat result/nixos-options-doc.md > ./docs/nixos-options.md && rm -r result
-  nix build .#home-manager-options-doc && cat result/home-manager-options-doc.md > ./docs/home-manager-options.md && rm -r result
+  nix run .#update-options-docs
 
 # Generate git-hooks
 # Usage: $ just hooks
@@ -82,10 +80,10 @@ repl:
 history:
   nix profile history --profile /nix/var/nix/profiles/system
 
-# Remove all generations older than 7 days
+# Remove all previous generations
 # Usage: $ sudo just clean
 clean:
-  nix profile wipe-history --profile /nix/var/nix/profiles/system --older-than 7d
+  nix profile wipe-history --profile /nix/var/nix/profiles/system
 
 # Garbage collect all unused nix store entries
 # Usage: $ sudo just gc

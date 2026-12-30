@@ -84,11 +84,26 @@
             -e 's+, via option flake[^])]*++g' \
             $out/${name}.md
         '';
+
+      nixos-options-doc = mkOptionsDoc "nixos-options-doc" nixosEval.options;
+      home-manager-options-doc = mkOptionsDoc "home-manager-options-doc" homeManagerEval.options;
     in
     {
       packages = {
-        nixos-options-doc = mkOptionsDoc "nixos-options-doc" nixosEval.options;
-        home-manager-options-doc = mkOptionsDoc "home-manager-options-doc" homeManagerEval.options;
+        update-options-docs = pkgs.writeShellApplication {
+          name = "update-options-docs";
+          runtimeInputs = [ pkgs.coreutils ];
+          text = ''
+            set -euo pipefail
+            mkdir -p docs
+            cp \
+              "${nixos-options-doc}/nixos-options-doc.md" \
+              docs/nixos-options.md
+            cp \
+              "${home-manager-options-doc}/home-manager-options-doc.md" \
+              docs/home-manager-options.md
+          '';
+        };
       };
     };
 }
