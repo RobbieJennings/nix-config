@@ -9,8 +9,8 @@
       forgejoChart = {
         name = "forgejo";
         repo = "oci://code.forgejo.org/forgejo-helm/forgejo";
-        version = "17.3.1";
-        hash = "sha256-WBbq1M8UhYIiVmS6U994KM+tE2ryo2x+URYDEV8QPWI=";
+        version = "17.3.5";
+        hash = "sha256-WMzFrF171+r1sZURigQGWsLsfIdO6qDUyCW2BYWE3Ww=";
       };
     in
     {

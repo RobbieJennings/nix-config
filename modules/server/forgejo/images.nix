@@ -10,9 +10,9 @@
       forgejoImages = {
         forgejoImage = pkgs.dockerTools.pullImage {
           imageName = "code.forgejo.org/forgejo/forgejo";
-          imageDigest = "sha256:6554520f7574602100b7d6620c6ac5b18cec30325f823777497eac36234f5cf8";
-          hash = "sha256-eQJ3tJ+NVSZNx9+l+AGBHD/sR/wKAWRepyJpBdkTU/Y=";
-          finalImageTag = "17.0.0-rootless";
+          imageDigest = "sha256:721c0b67b67233cb5055ecd9203867aeb96a55d6a40b9011636649ee709ca9c9";
+          hash = "sha256-V4i0rFRdt3PiAd/xjcXsmtNelfurpLJIyirUW8erlE8=";
+          finalImageTag = "17.0.5-rootless";
           arch = "amd64";
         };
       };
