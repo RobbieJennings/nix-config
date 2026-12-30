@@ -10,9 +10,9 @@
       alloyImages = {
         alloyImage = pkgs.dockerTools.pullImage {
           imageName = "grafana/alloy";
-          imageDigest = "sha256:2aa2099af76c0098d4af7a4d6e48f86cb66dc1a000222ad927a1c67c6542d13f";
-          hash = "sha256-Sq0EhPJaumWzPytwNjmLEBlS+CTMuGDB6f0LexWphgQ=";
-          finalImageTag = "v1.20.1";
+          imageDigest = "sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74";
+          hash = "sha256-DVRxvpmRQ2QB9WeLe0cR2KQSZFZgbHqbov5TMdT4T1c=";
+          finalImageTag = "v1.23.0";
           arch = "amd64";
         };
       };
