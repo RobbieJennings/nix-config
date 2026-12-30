@@ -14,29 +14,29 @@
       chart = {
         name = "valkey-operator";
         repo = "https://valkey.io/valkey-helm";
-        version = "0.7.0";
-        hash = "sha256-EbBMwxR4AXmwAewS2E4rtCIguAgAkyq3ethoysZ79i0=";
+        version = "0.10.1";
+        hash = "sha256-0nE0lzbne0zNRSPtP3uPNkgkLKeiqNPY958KI/fYkaE=";
       };
       valkeyImages = {
         operatorImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/valkey-io/valkey-operator";
-          imageDigest = "sha256:bfa3be0b1173b64c94ad0ffd26282d9b5c392c4548a4bec379d715c7085ce120";
-          hash = "sha256-MhotKM9IRTs1ZzmqepNgzg2r9PPZn9WUw63fSkiElFM=";
-          finalImageTag = "v0.7.1";
+          imageDigest = "sha256:677e1b9e3e4a97291a256128eb69eaf88e059fb747c302e3466cdbb53eb23367";
+          hash = "sha256-51aRvkvVGEB8snJNL7vYutDUfRlOKVcvDPx51ceka98=";
+          finalImageTag = "v0.10.0";
           arch = "amd64";
         };
         valkeyImage = pkgs.dockerTools.pullImage {
           imageName = "valkey/valkey";
-          imageDigest = "sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd";
-          hash = "sha256-AvNRZ8yuT3fqBx2PVJBFjsUq0WApHWn2kFC96U4sofc=";
-          finalImageTag = "9.1.2";
+          imageDigest = "sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d";
+          hash = "sha256-O9lG637ePP2auCfnJKFkaWYz4KoXJqU5LdBM45AttOo=";
+          finalImageTag = "9.2.2";
           arch = "amd64";
         };
         exporterImage = pkgs.dockerTools.pullImage {
           imageName = "oliver006/redis_exporter";
-          imageDigest = "sha256:0842ef7110e62b40bbde2d5c11f38c6fbd99f7100c75e3866637c1b335a1eff7";
-          hash = "sha256-OGq22ZmasEMRuHWhppvvS5m/W5OnGIwDYIjoVEZl7Wg=";
-          finalImageTag = "v1.94.0";
+          imageDigest = "sha256:84e03303fc739516f5c91f8f7fb272d8976188830dcbb89c4e37eef67333d92a";
+          hash = "sha256-WmM5GEcDxHXRkCNeg6FU5ObL9nNsPrz2zgbaqdrTG8g=";
+          finalImageTag = "v1.101.0";
           arch = "amd64";
         };
       };

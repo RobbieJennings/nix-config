@@ -16,8 +16,8 @@
       chart = {
         name = "valkey";
         repo = "https://valkey.io/valkey-helm";
-        version = "0.12.0";
-        hash = "sha256-ZNQ0M9a4Ct2wEt18IaG/Z0vwNNxRIQtr+Orp3a+DdA8=";
+        version = "1.1.1";
+        hash = "sha256-ibeY7KnpqsOnzV4Wi9THkTEhD7z/sQqFSPisRmZb8QY=";
       };
     in
     {
