@@ -14,15 +14,15 @@
       chart = {
         name = "intel-device-plugins-operator";
         repo = "https://intel.github.io/helm-charts";
-        version = "0.37.1";
-        hash = "sha256-q87Ax/Nd2IdZ2BvLdk1AyKMDlmdLPT7nVAoCY+VTAXw=";
+        version = "0.37.3";
+        hash = "sha256-11N6qfAfxa/fuB/6KJEEzkNS7ehe3dhZbS1P4QKQ0Ds=";
       };
       intelDevicePluginOperatorImages = {
         intelDevicePluginOperatorImage = pkgs.dockerTools.pullImage {
           imageName = "intel/intel-deviceplugin-operator";
-          imageDigest = "sha256:1e60686c2170c8316cc0fdc3f0f2058384d4a94064d2f8508eac605a013e05d9";
-          hash = "sha256-On+4jvcvYoepFwLxTk8bSDN+HG4OO9hm4LWhiG8Qv6Q=";
-          finalImageTag = "0.37.1";
+          imageDigest = "sha256:101d61aa9573a451c4fb1274a4032f20eae95022f7a880ebaf947d7204d98f53";
+          hash = "sha256-2PH+jJRbQU9BCEFxgUj9s0qYDZsiDVCm7k0vdJ5etCM=";
+          finalImageTag = "0.37.3";
           arch = "amd64";
         };
       };
