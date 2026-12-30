@@ -10,9 +10,9 @@
       bazarrImages = {
         bazarrImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/bazarr";
-          imageDigest = "sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6";
-          hash = "sha256-Lc71SmWWbug6KyI0Yu9hIZodJs8lxyZg8Ihu07ut4PQ=";
-          finalImageTag = "v1.6.2-ls375";
+          imageDigest = "sha256:492fc7168d647b0e01d4b1ebe4189f5d860aa67f58672cb91ea92bfd450831d9";
+          hash = "sha256-K0rz7HTspx2imJEgYhkWra2QtHJgDi4k37vc5hAcK1E=";
+          finalImageTag = "v1.6.3-ls379";
           arch = "amd64";
         };
       };
