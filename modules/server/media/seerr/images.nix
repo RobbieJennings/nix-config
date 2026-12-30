@@ -10,9 +10,9 @@
       seerrImages = {
         seerrImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/seerr-team/seerr";
-          imageDigest = "sha256:27602401178d54f1964442287b9f23f67a3fa2252645ee8065839ea1c3f69e45";
-          hash = "sha256-nqGf7CP5pJpIZm4/W4jklAQj4NojBrXL0ckNwYtFXBE=";
-          finalImageTag = "v3.5.0";
+          imageDigest = "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2";
+          hash = "sha256-DnUr31XtTkQql3dnshSwdbH5en+ywYT8ab83ApAq8oA=";
+          finalImageTag = "v3.5.2";
           arch = "amd64";
         };
       };
