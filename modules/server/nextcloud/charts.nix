@@ -9,8 +9,8 @@
       nextcloudChart = {
         name = "nextcloud";
         repo = "https://nextcloud.github.io/helm";
-        version = "9.4.1";
-        hash = "sha256-49dohkgAvMI+tm5vZcv18FRbFQbPjGX1WpHSGvO61L8=";
+        version = "9.4.7";
+        hash = "sha256-uV/4WVoNkFCauf41EpYaFFvd2hiYXSRTaRn0ymlh3GE=";
       };
     in
     {

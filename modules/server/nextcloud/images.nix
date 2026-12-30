@@ -10,16 +10,16 @@
       nextcloudImages = {
         nextcloudImage = pkgs.dockerTools.pullImage {
           imageName = "nextcloud";
-          imageDigest = "sha256:a588aa5353703b44106a6129adaaf7bf22521b7a4754f9f529b3228d6aa390c5";
-          hash = "sha256-ju9KdwboD2+UMhjn5rvCBXSM8a2CzTKpRYuDTH4TlHM=";
-          finalImageTag = "35.0.2";
+          imageDigest = "sha256:8c1f902eaa3790823facb734357a6697d606ef483a19a9db2b4999635085cfe1";
+          hash = "sha256-Bj3pFQSnOvJnL+qngkPe4wuJ5afKEYlkUje0wo5TAIE=";
+          finalImageTag = "35.0.4";
           arch = "amd64";
         };
         collaboraImage = pkgs.dockerTools.pullImage {
           imageName = "collabora/code";
-          imageDigest = "sha256:fe49c08c27e102c1877ad4ef2ac1a7bd8ccd2dfaa6641d4533389c204a92bb88";
-          hash = "sha256-mX5g7B3mbJVnUdt2WeDoHzK/FyYL7h+MOye0SB0fKZg=";
-          finalImageTag = "25.04.9.4.1";
+          imageDigest = "sha256:4bd55e0ce1d019bd491c661136c69eac51d8e2d0b273ce3d3da33f54f2fc798d";
+          hash = "sha256-ifflbbjWA0Paxi76iTudH3hHb7SYU7i4/ZF3GIC44wo=";
+          finalImageTag = "26.04.7.1.1";
           arch = "amd64";
         };
       };
