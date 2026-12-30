@@ -10,9 +10,9 @@
       homepageImages = {
         homepageImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/gethomepage/homepage";
-          imageDigest = "sha256:3e38fe788223cb46a3ce1f046ef11667b40f7707fdca0dcbfa3f86c5c42bf1e8";
-          hash = "sha256-yJ38+OoptYzlXo8zKpGoySn8QfCH9Duof+ZmDQgEGwQ=";
-          finalImageTag = "v2.6.0";
+          imageDigest = "sha256:4a82cc6e2cd63d709039a9ea8827274751a1bb04575ef354b8f7295c1d5403b3";
+          hash = "sha256-arko5+N3Yq31tcwCDIJr6D8W2xm6R04tfz1qb5+pRuI=";
+          finalImageTag = "v2.11.0";
           arch = "amd64";
         };
       };
