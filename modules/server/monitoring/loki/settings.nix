@@ -92,7 +92,7 @@
               };
             };
           };
-          loki-canary = {
+          lokiCanary = {
             image = {
               repository = config._module.args.lokiImages.lokiCanaryImage.imageName;
               tag = config._module.args.lokiImages.lokiCanaryImage.imageTag;

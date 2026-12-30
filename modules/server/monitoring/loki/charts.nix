@@ -9,8 +9,8 @@
       lokiChart = {
         name = "loki";
         repo = "https://grafana-community.github.io/helm-charts";
-        version = "18.17.1";
-        hash = "sha256-N/mSdPZx89YC7bSQyvAoETDh0UqJYizLthps8Brwmws=";
+        version = "22.8.1";
+        hash = "sha256-7IT1IT+vxhEDBhpcIU6LJdBPquij766CYjT9gAiNom8=";
       };
     in
     {
