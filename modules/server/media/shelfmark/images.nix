@@ -10,9 +10,9 @@
       shelfmarkImages = {
         shelfmarkImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/calibrain/shelfmark";
-          imageDigest = "sha256:0b400a5d58951b35bfede3d9943b632551259c31e130316fe56c5cc0e2e4faea";
-          hash = "sha256-NFqasgbQ9H+236j4mHv/rNtLLO0yxbFOI3PDEt5caes=";
-          finalImageTag = "v1.6.2";
+          imageDigest = "sha256:6dfa08d02fa72876f3420d39ab482dbe9613a09998d00048dd9ae26b5a297267";
+          hash = "sha256-2x0Zr+wxFqc02J5qT5eop2Np/l0XTdLBh0jgtVSVsgg=";
+          finalImageTag = "v1.9.1";
           arch = "amd64";
         };
       };
