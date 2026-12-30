@@ -10,16 +10,16 @@
       netbirdImages = {
         operatorImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/netbirdio/netbird-operator";
-          imageDigest = "sha256:ae2c26cfc54762723c50cb7df1178452807fa265c1acddec1debf83503fabe59";
-          hash = "sha256-pRu6DbZs2cjeRREjQDQTn0xyIskQkES+j0LBs16nELI=";
-          finalImageTag = "v0.8.0";
+          imageDigest = "sha256:e169c9ad4f144cef928030b5ec2076d7ed812bdb18a51452979c8ee72a088d25";
+          hash = "sha256-szxcbUwSonUTJnRaVWjoAawrCz0gDlnoans0ry9bGBY=";
+          finalImageTag = "v0.10.0";
           arch = "amd64";
         };
         routerImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/netbirdio/netbird";
-          imageDigest = "sha256:6c6c20baffae4a3ec50f29ec9361608a420625185505e8cd6f0c44d71c5d4798";
-          hash = "sha256-RT1cQtdTmMx+1GiVBZg4npy19OyrXsgUNJe43uGX+Lw=";
-          finalImageTag = "0.72.4";
+          imageDigest = "sha256:bcdc996fb0435aecc41f9cd25862424e899ede8842b9d71ea85b89e35796a74c";
+          hash = "sha256-VTP//jl5F/gw70a+9/pdk2T1MGCwEUIJc3SwiJKBTEU=";
+          finalImageTag = "0.85.1";
           arch = "amd64";
         };
       };

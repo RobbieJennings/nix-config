@@ -9,8 +9,8 @@
       netbirdOperatorChart = {
         name = "netbird-operator";
         repo = "oci://ghcr.io/netbirdio/helm-charts/netbird-operator";
-        version = "0.8.0";
-        hash = "sha256-YbxJ6Nd1mA9SomYrTFZV8Xf/PovnGJaUzmpXCUg1mdE=";
+        version = "0.10.0";
+        hash = "sha256-NO2IFLb9IKErc8VIcjwHG9vpfEnevUWTTr0zCLTJJEw=";
       };
     in
     {
