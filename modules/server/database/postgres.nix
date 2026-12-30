@@ -14,49 +14,49 @@
       cnpgChart = {
         name = "cloudnative-pg";
         repo = "https://cloudnative-pg.github.io/charts";
-        version = "0.29.1";
-        hash = "sha256-tT05kf6EvPOHZ+dwLK54ZmJlQnoSeib/8WirQgfSsd8=";
+        version = "0.30.0";
+        hash = "sha256-mT2oMfbvjdOLjSLaiKTCH8TVpSDAKhzu5M3k9ZPnfDw=";
       };
       barmanPluginChart = {
         name = "plugin-barman-cloud";
         repo = "https://cloudnative-pg.github.io/charts";
-        version = "0.8.1";
-        hash = "sha256-mtC55W2id3oaAmn+r3IV4YKX6ci1cw4ErLJ7XUYulFY=";
+        version = "0.9.0";
+        hash = "sha256-f7eOifJcGHN+VkmuPF6EAGUFL4l1fVQerzEKFwbr190=";
       };
       postgresImages = {
         operatorImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/cloudnative-pg/cloudnative-pg";
-          imageDigest = "sha256:923c267ec29636db3bee20f993d0ec4973fa22998e1adad37da79e4d32b5bc07";
-          hash = "sha256-RMFrp/WKFCRqya08mKu4CPTk2fPl0sgTXdSoVIr0sqA=";
-          finalImageTag = "1.30.1";
+          imageDigest = "sha256:6ed63fb1eabc68487e1abdc5ca70973ccb8caced885f887a8953f0260ca9293e";
+          hash = "sha256-BJrIwnGyzTcFEAnz6c4P/GfegqGuAUiuX2F7MC3iGlU=";
+          finalImageTag = "1.31.0";
           arch = "amd64";
         };
         barmanPluginImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/cloudnative-pg/plugin-barman-cloud";
-          imageDigest = "sha256:c75acad19a36e8176cfe2885761ff1b836c6ef977d7257e298c99a28b5c302ef";
-          hash = "sha256-yA6v6LNfu9/l6ft/tzQdKLpuO5aA8vyEqoO6JJydv28=";
-          finalImageTag = "v0.15.1";
+          imageDigest = "sha256:6404a416718bd7aad943c67a25a7bb20d0558b43edfeab0bf167f013ca435882";
+          hash = "sha256-vvNHKKomVGd+W5wSIPBY3omMAJXv2F7ZcJJcR3MDY6o=";
+          finalImageTag = "v0.16.0";
           arch = "amd64";
         };
         postgresImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/cloudnative-pg/postgresql";
-          imageDigest = "sha256:c7747d8d1049fff9cf30d9cd83d14d609c957afb5ffbcd114145f393ea1850e1";
-          hash = "sha256-Ggijl5weMGktrpDOFY7moKvAbvH2R7oazNygB+Z79SQ=";
-          finalImageTag = "18.6-standard-trixie";
+          imageDigest = "sha256:d4d779d419b39affea1877ef054e387c2738eef11e22d87ef8f0658b9fa48cf0";
+          hash = "sha256-2FJfCyExfdXSQZJJg6QpBRNdEJ2lOfOjt7/iSQTjvkE=";
+          finalImageTag = "19.0-standard-trixie";
           arch = "amd64";
         };
         pgvectorImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/cloudnative-pg/pgvector";
-          imageDigest = "sha256:aa637d323d4f11df5f319228836b20254d9e9285a128b51f77ab0d10682ca76f";
-          hash = "sha256-GzvTR8FNaNPYObgJIvKB1cjsTAhcwDSxPNciZu6vYwE=";
-          finalImageTag = "0.8.7-18-trixie";
+          imageDigest = "sha256:ecbda7ca906eb1901d5db0cf6bfdd8029a6ff1b2a5179a1a81e514a6333ba7c7";
+          hash = "sha256-T87ZLel93DwofYe3yWxVBxhm3HCdFap3GzypDbN/MQ8=";
+          finalImageTag = "1.0.0-19-trixie";
           arch = "amd64";
         };
         vchordImage = pkgs.dockerTools.pullImage {
-          imageName = "ghcr.io/tensorchord/vchord-scratch";
-          imageDigest = "sha256:bdea43bed2a414e21bbf71767bf6f0739747ac480b267b51772dc214ac28dcb3";
-          hash = "sha256-UYwrm7z7+B3eX0t0hrplSIdIjx6NXydVhpEMUIbOsks=";
-          finalImageTag = "pg18-v1.1.1";
+          imageName = "ghcr.io/pgsty/cnpg/vchord";
+          imageDigest = "sha256:b153163e0c6d131f946849c9fb18b4e40bd5da375d83585a0bcc45af84c0893f";
+          hash = "sha256-BWbk07gufOHWnSoP56btJlSM3/lJSYjvxVZ4RaUmG/o=";
+          finalImageTag = "1.5.0-19";
           arch = "amd64";
         };
       };
@@ -101,7 +101,7 @@
                   spec = {
                     images = [
                       {
-                        major = 18;
+                        major = 19;
                         image = "${postgresImages.postgresImage.imageName}:${postgresImages.postgresImage.imageTag}";
                         extensions = [
                           {
@@ -111,8 +111,6 @@
                           {
                             name = "vchord";
                             image.reference = "${postgresImages.vchordImage.imageName}:${postgresImages.vchordImage.imageTag}";
-                            dynamic_library_path = [ "/usr/lib/postgresql/18/lib/" ];
-                            extension_control_path = [ "/usr/share/postgresql/18/" ];
                           }
                         ];
                       }

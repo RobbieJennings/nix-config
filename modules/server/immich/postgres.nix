@@ -49,7 +49,7 @@
                 apiGroup = "postgresql.cnpg.io";
                 kind = "ClusterImageCatalog";
                 name = "postgresql-global";
-                major = 18;
+                major = 19;
               };
               storage = {
                 pvcTemplate = {
