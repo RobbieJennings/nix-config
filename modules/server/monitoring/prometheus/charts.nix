@@ -9,8 +9,8 @@
       prometheusChart = {
         name = "kube-prometheus-stack";
         repo = "https://prometheus-community.github.io/helm-charts";
-        version = "92.10.1";
-        hash = "sha256-DRbETpQTckAO6LzcIy6+6Vfu/MkQ+IM3Z9i5QUXyAJQ=";
+        version = "96.13.1";
+        hash = "sha256-WUiUo7+5UUozS6Pur8YJRvx+pUZpI2n/ZceP1itc4yw=";
       };
     in
     {

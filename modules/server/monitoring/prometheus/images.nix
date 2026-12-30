@@ -10,51 +10,51 @@
       prometheusImages = {
         prometheusImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/prometheus/prometheus";
-          imageDigest = "sha256:b2a413d5a03ea6a76782a508d1c7947440bba3b973931a25676e278431891b01";
-          hash = "sha256-vtY2BUBiPZbW05yqnDncYLy4t9S7+M/xW9kHHgy+H9s=";
-          finalImageTag = "v3.15.0-distroless";
+          imageDigest = "sha256:733d21052814f68f8d65a336342f7f6e946a9c0575cf5a61da8a5f81dec9dba7";
+          hash = "sha256-mjzdFR8ZilPEx3NFblmC4E2EIkZTgWK7g/WIhb2C/Q4=";
+          finalImageTag = "v3.17.0-distroless";
           arch = "amd64";
         };
         alertmanagerImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/prometheus/alertmanager";
-          imageDigest = "sha256:e9733bafb1bdef9b00e25a21f8f99dc26a22224bf16641ad754d1649f4c3357a";
-          hash = "sha256-2zicb4HPcfHdN0Cx1BXvRADGCrA7qL5w0XjoxuP+Rmc=";
-          finalImageTag = "v0.34.1";
+          imageDigest = "sha256:5d57a25a99ac084a36319709404298a93cfe6f04b676724828457059aeb82983";
+          hash = "sha256-DYWyDNLeeU/gVeAlySckn1NNzGQ8s5iVcQ0tOENjsV4=";
+          finalImageTag = "v0.35.1-distroless";
           arch = "amd64";
         };
         nodeExporterImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/prometheus/node-exporter";
-          imageDigest = "sha256:1b4e4438faca4dd7e001dd445d161a4a2091b0fededa84093b3a8dfeae1f1be0";
-          hash = "sha256-e+TLRHo1P9iHagwM6nOiLvCS+I3WisEcUJhp/XN7zTA=";
-          finalImageTag = "v1.12.1";
+          imageDigest = "sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3";
+          hash = "sha256-h0IbxOZoQ6Wh1LdRkPC5mkBdnjavgldi1cKcCzseJnA=";
+          finalImageTag = "v1.13.1-distroless";
           arch = "amd64";
         };
         kubeStateMetricsImage = pkgs.dockerTools.pullImage {
           imageName = "registry.k8s.io/kube-state-metrics/kube-state-metrics";
-          imageDigest = "sha256:42cfe3723a5f058171c627537fb57a3ea0f26e4380fa18555a95cb1a1b4cfc5b";
-          hash = "sha256-zOoIuPRb20ooHG8Np/kN0SjYagvvVTCukGZ0jaO7O8k=";
-          finalImageTag = "v2.20.0";
+          imageDigest = "sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47";
+          hash = "sha256-7QdWIvy7A+nlIfuRrVLFS6GxEhHDEFTrFXs4ivlfUCM=";
+          finalImageTag = "v2.21.0";
           arch = "amd64";
         };
         prometheusOperatorImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/prometheus-operator/prometheus-operator";
-          imageDigest = "sha256:7c88d4e7bae63bd8d0f8da986054337c23b4472fa8d3c6817f5bc4b8407a2d6a";
-          hash = "sha256-KQTsBMu1bXT2VnTzRU+aADslcsua+UtVE/cAx8Cm984=";
-          finalImageTag = "v0.94.1";
+          imageDigest = "sha256:a723905fc35f36f63aad2cfbf2487d284fc0f5250ab64995581798a4750aabb0";
+          hash = "sha256-tinKnSl6+kRK9Rdf25YN2qAyN8wMFRo/qhX+3xFnIG0=";
+          finalImageTag = "v0.96.0";
           arch = "amd64";
         };
         prometheusConfigReloaderImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/prometheus-operator/prometheus-config-reloader";
-          imageDigest = "sha256:06b52bd4dbe3ed6dd5905aadaf8b9987d9da4c31d37bb86deaadae68cee2d26b";
-          hash = "sha256-x/OTka/LLjdFtRNrh6oLphBU5reEAAinUTvYafw/kf8=";
-          finalImageTag = "v0.94.1";
+          imageDigest = "sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d";
+          hash = "sha256-4BO8fHiWbj8+hxjo9y4tnm/fuiW6M7urlV5H6Vg3HWg=";
+          finalImageTag = "v0.96.0";
           arch = "amd64";
         };
         thanosImage = pkgs.dockerTools.pullImage {
           imageName = "quay.io/thanos/thanos";
-          imageDigest = "sha256:b567818fe608067eb0f1d7c2c4fe361e7ad83c8a256234c97685f1d0bf670cc8";
-          hash = "sha256-T1ph9yDUFmSV09j2jRh8ehzQ65jxD3xVytfoba89zxE=";
-          finalImageTag = "v0.42.4";
+          imageDigest = "sha256:0a546b98a8dd47735456ab389983675ee363d68127e334937a9fceeea10da5e7";
+          hash = "sha256-1trFiWWuxTlxiIyAH3h6tm+1qTDyI9Eu9oPwQnneHcU=";
+          finalImageTag = "v0.42.5";
           arch = "amd64";
         };
       };

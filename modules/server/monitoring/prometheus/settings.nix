@@ -112,6 +112,7 @@
               registry = "quay.io";
               repository = "prometheus/node-exporter";
               tag = config._module.args.prometheusImages.nodeExporterImage.imageTag;
+              distroless = false;
             };
             resources = config.monitoring.prometheus.nodeExporterResources;
           };
