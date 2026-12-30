@@ -10,9 +10,9 @@
       transmissionImages = {
         transmissionImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/transmission";
-          imageDigest = "sha256:d6caecad406774a18511be7bfa99ba5070c17a3bdd7a5d73091651841603273c";
-          hash = "sha256-/f007hhdkFTQvUUTOk/L0aAi9BSZOCl+r9dkmU31+xU=";
-          finalImageTag = "4.1.3-r0-ls364";
+          imageDigest = "sha256:53e08c2847a9208e8b94c554d92c115b1b4f0c72a74918b980ed8e6b1471ed62";
+          hash = "sha256-d4cazLAOeDdhO4/mLSouXHKWxESSD50ba0yfy3F8M3g=";
+          finalImageTag = "4.1.5-r0-ls378";
           arch = "amd64";
         };
       };
