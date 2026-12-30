@@ -10,9 +10,9 @@
       sonarrImages = {
         sonarrImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/sonarr";
-          imageDigest = "sha256:44b06045a98bc1f237b9ffefc4b28dab64cb29305e4a2a94875ae93b5224e4cc";
-          hash = "sha256-ESaiPX+5oAUr8N5YJLCJqCwkwRInyo05Fh7T+F7lcFk=";
-          finalImageTag = "4.0.20.3014-ls329";
+          imageDigest = "sha256:d6bac2bcea29983e4588289bfcea8264639a7f2fce5d2a71af2c4283c15e9293";
+          hash = "sha256-mPtrBsu1GPPrLXh60HV3mD+THVJEvOtfzW32AnisdYM=";
+          finalImageTag = "4.0.20.3014-ls11";
           arch = "amd64";
         };
       };
