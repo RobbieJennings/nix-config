@@ -10,9 +10,9 @@
       jellyfinImages = {
         jellyfinImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/jellyfin";
-          imageDigest = "sha256:799509f8ef3be7037478699cc6fd14d19dd75faac5e474ed219e98ae78a5b3e4";
-          hash = "sha256-BA31Wg5T6ps7vKF+OXWQ0qxn7stM5j32FWsXdS5RtsA=";
-          finalImageTag = "12.2ubu2604-ls54";
+          imageDigest = "sha256:934dee66596a9e6c81ea838cb9c436ca22f6fa34642c2b87ca1b36c8e975e924";
+          hash = "sha256-EuPob+FhUN/StUsqpN6kN7/R02OSe2A2zlhUIaGu0Pg=";
+          finalImageTag = "12.4ubu2604-ls66";
           arch = "amd64";
         };
       };
