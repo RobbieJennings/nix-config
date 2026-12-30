@@ -9,8 +9,8 @@
       immichChart = {
         name = "immich";
         repo = "oci://ghcr.io/immich-app/immich-charts/immich";
-        version = "0.13.4";
-        hash = "sha256-p3Q9Qz/pnSNQPHunp0l5ndl+MstRfRS1l2/CPi6QHys=";
+        version = "0.14.0";
+        hash = "sha256-zC5xuyLW8+SpoQ8jimH+pXxvQK3sDCLP0dHsIrS6GBo=";
       };
     in
     {

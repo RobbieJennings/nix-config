@@ -10,16 +10,16 @@
       immichImages = {
         immichImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/immich-app/immich-server";
-          imageDigest = "sha256:bae7664ff3aa4c2c1fcbdcdd86b40b105643c5f861f3e6a770fc760089f25862";
-          hash = "sha256-tFFSRi5Z1lEtVBCJyd5zuRPLU4dFK2r7I0EpfD8aPgQ=";
-          finalImageTag = "v3.3.3";
+          imageDigest = "sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907";
+          hash = "sha256-QShffS6jCqVqGnD2Q+1j/XEyyV0i12wIRnuce/1wmd0=";
+          finalImageTag = "v4.0.1";
           arch = "amd64";
         };
         immichMachineLearningImage = pkgs.dockerTools.pullImage {
           imageName = "ghcr.io/immich-app/immich-machine-learning";
-          imageDigest = "sha256:43b6b964c6cc458b624ec9b7ed2af0231e19e3bcfaaa68fba8a2668353c48251";
-          hash = "sha256-Mqtj5887X1TTOiWThegi2rmmOJbSJ0FjTTmUGaV2p0Q=";
-          finalImageTag = "v3.3.3-openvino";
+          imageDigest = "sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5";
+          hash = "sha256-wVspRLra/HGAKuwgzawLdTDhT+SbZo3u4xKkleJhu0Q=";
+          finalImageTag = "v4.0.1-openvino";
           arch = "amd64";
         };
       };
