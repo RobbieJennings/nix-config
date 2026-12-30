@@ -10,9 +10,9 @@
       freshrssImages = {
         freshrssImage = pkgs.dockerTools.pullImage {
           imageName = "linuxserver/freshrss";
-          imageDigest = "sha256:699594b0bccd029e655052e18d69abd235dd5ddc071f44f3af3b407f01138954";
-          hash = "sha256-uN38aSJbe96vpKYwTmP25Pk87b+x2H1PBzosad9fo0U=";
-          finalImageTag = "1.29.1";
+          imageDigest = "sha256:f54cd78fc48507fe330383e998189b40b33643e31983ac36072a4f569b36c96e";
+          hash = "sha256-MSonI5/ozJSB+aVQpCka4lr9vS/gGpDOiWkShZEc4/Y=";
+          finalImageTag = "1.31.1";
           arch = "amd64";
         };
       };
