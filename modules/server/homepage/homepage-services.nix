@@ -41,7 +41,7 @@
                     };
                   }
                   {
-                    Calibre-Web-Automated = {
+                    "Calibre-Web Automated" = {
                       icon = "sh-calibre-web-automated-book-downloader";
                       href = "https://${config.media-server.calibre-web-automated.host}";
                       siteMonitor = "http://calibre-web-automated.media.svc.cluster.local";
