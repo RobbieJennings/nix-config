@@ -48,6 +48,28 @@
               ];
             };
           }
+          {
+            apiVersion = "v1";
+            kind = "Service";
+            metadata = {
+              name = "flaresolverr";
+              namespace = "media";
+            };
+            spec = {
+              type = "ClusterIP";
+              selector = {
+                app = "flaresolverr";
+              };
+              ports = [
+                {
+                  name = "http";
+                  port = 80;
+                  targetPort = 8191;
+                  protocol = "TCP";
+                }
+              ];
+            };
+          }
         ];
       };
     };
